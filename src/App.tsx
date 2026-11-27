@@ -3,12 +3,15 @@ import { Analytics } from "@vercel/analytics/react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { filterAnalyticsEvent, shouldRecordAnalytics } from "./lib/analytics";
 import { isOwnerDevice } from "./lib/device";
+import { usePageMeta } from "./lib/meta";
+import { pageUrl } from "./lib/site";
 import { EditorialWash } from "./components/EditorialWash";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { CaseArticle } from "./pages/CaseArticle";
 import { Cases } from "./pages/Cases";
 import { Home } from "./pages/Home";
+import { LegalNotice } from "./pages/Legal";
 import { Method } from "./pages/Method";
 import { Prepare } from "./pages/Prepare";
 import { Pricing } from "./pages/Pricing";
@@ -39,6 +42,13 @@ function ScrollManager() {
 }
 
 function Missing() {
+  usePageMeta(
+    "Page not found — Helix Growth",
+    "This page is not on Helix Growth.",
+    pageUrl("/"),
+    undefined,
+    { robots: "noindex, follow" },
+  );
   return (
     <main id="main" className="mx-auto max-w-page px-5 py-24 md:px-8">
       <h1 className="font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-[0.95] tracking-[-0.03em]">This page isn't here.</h1>
@@ -67,6 +77,9 @@ export function App() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/growth-sprint" element={<Sprint />} />
         <Route path="/preparing-for-a-growth-review" element={<Prepare />} />
+        <Route path="/privacy" element={<LegalNotice />} />
+        <Route path="/terms" element={<LegalNotice />} />
+        <Route path="/legal" element={<LegalNotice />} />
         <Route path="/blog" element={<Suspense fallback={<main id="main" className="min-h-[50vh]" />}><Blog /></Suspense>} />
         <Route path="/blog/:slug" element={<Suspense fallback={<main id="main" className="min-h-[50vh]" />}><BlogArticle /></Suspense>} />
         <Route path="*" element={<Missing />} />

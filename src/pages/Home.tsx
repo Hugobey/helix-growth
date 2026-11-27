@@ -11,6 +11,7 @@ import {
   signals,
 } from "../content";
 import { usePageMeta } from "../lib/meta";
+import { pageUrl } from "../lib/site";
 import { OfferArt } from "../components/Glyphs";
 import { HelixField, HelixMark, StrandField, useHelixWash } from "../components/Helix";
 import { iconForLine, PointIcon } from "../components/PointIcon";
@@ -23,7 +24,7 @@ export function Home() {
   usePageMeta(
     "Helix Growth — Turn more users into revenue",
     "Mobile app growth agency for founders. App monetization, onboarding optimization, paywall optimization, conversion, and subscription retention.",
-    "https://helixgrowth.io/",
+    pageUrl("/"),
   );
 
   const heroRef = useHelixWash<HTMLElement>();

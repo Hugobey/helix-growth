@@ -4,6 +4,7 @@ import { CAL } from "../content";
 import { HelixMark, StrandField } from "../components/Helix";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
+import { pageUrl } from "../lib/site";
 
 const where = [
   ["First screen", "Did they understand the product before they started?"],
@@ -23,7 +24,7 @@ const pageLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Growth starts with understanding user behavior.",
-  url: "https://helixgrowth.io/methodology/",
+  url: pageUrl("/methodology"),
   description: "How Helix Growth investigates mobile app behavior beyond the dashboard, and connects a product decision to revenue.",
 };
 
@@ -32,7 +33,7 @@ export function Method() {
   usePageMeta(
     "Mobile app growth methodology — Helix Growth",
     "How we investigate user behavior beyond the dashboard. Funnels, time, segmentation, and the revenue effect of a product decision.",
-    "https://helixgrowth.io/methodology/",
+    pageUrl("/methodology"),
     jsonLd,
   );
 

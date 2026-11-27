@@ -1,0 +1,137 @@
+[
+  {
+    "path": "/privacy",
+    "title": "Privacy — Helix Growth",
+    "description": "What Helix Growth keeps when you email, book a call, or open a page, and how to ask for it to be deleted.",
+    "h1": "Privacy",
+    "kicker": "Legal",
+    "updated": "27 November 2026",
+    "dateModified": "2026-11-27",
+    "sections": [
+      {
+        "heading": "Who this covers",
+        "paragraphs": [
+          "This notice covers the Helix Growth website. Helix Growth is the name Hugo Blanchart uses for this consulting practice. Questions go to hello@helixgrowth.io."
+        ]
+      },
+      {
+        "heading": "Messages and bookings",
+        "paragraphs": [
+          "If you email that address, the message and your email address are kept so a reply can be sent. If you book a call, Cal.com processes the form, and the booking details come through so the call can be held. This site has no account, no newsletter, and no payment form."
+        ]
+      },
+      {
+        "heading": "Analytics",
+        "paragraphs": [
+          "Vercel Web Analytics records that a page was opened, which page, the referring site, an approximate country, and the type of browser and device. It does not set an analytics cookie, it does not attach the visit to your name, and the numbers are not sold or used for advertising."
+        ]
+      },
+      {
+        "heading": "Fonts and hosting",
+        "paragraphs": [
+          "The page requests its typefaces from Fontshare and Google Fonts. Those services see the request, including the IP address of the connection. Vercel hosts the site and sees the request in order to deliver the page."
+        ]
+      },
+      {
+        "heading": "How long it is kept",
+        "paragraphs": [
+          "Email is kept while the conversation is still useful, and deleted when you ask. Analytics stays in Vercel's aggregated reports. A note to hello@helixgrowth.io is enough to ask what was kept from your emails or bookings, to correct it, or to delete it."
+        ]
+      },
+      {
+        "heading": "If you are in the EEA or the UK",
+        "paragraphs": [
+          "You can also take a complaint to your local data protection authority. Start with the same email address. The terms of an engagement are at /terms, and the publisher notice is at /legal."
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/terms",
+    "title": "Terms — Helix Growth",
+    "description": "The published terms for an App Growth Review, a Growth Sprint, and Growth Advisory. Work starts when both sides confirm it in writing.",
+    "h1": "Terms",
+    "kicker": "Legal",
+    "updated": "27 November 2026",
+    "dateModified": "2026-11-27",
+    "sections": [
+      {
+        "heading": "The practice",
+        "paragraphs": [
+          "Helix Growth is consulting on mobile app growth, done by Hugo Blanchart. Using this website does not create a contract."
+        ]
+      },
+      {
+        "heading": "What is published",
+        "paragraphs": [
+          "An App Growth Review is published at $350. A Growth Sprint is published at $2,000. Growth Advisory has no fixed price on this site. None of the three promises a revenue figure, a store ranking, or a growth rate. Building the recommended changes stays with you and your team."
+        ]
+      },
+      {
+        "heading": "When work starts",
+        "paragraphs": [
+          "Work starts when both sides confirm the scope in writing. An email is enough. That confirmation states the fee, the timing, and what happens if either side stops. This page does not replace it."
+        ]
+      },
+      {
+        "heading": "Materials",
+        "paragraphs": [
+          "What you share about your product stays yours. You may use the written recommendations inside your own product. The words, the name, and the mark on this site stay with Helix Growth."
+        ]
+      },
+      {
+        "heading": "Responsibility",
+        "paragraphs": [
+          "The advice is a judgment made from the access and the data you provide. Where the law allows a limit, liability for an engagement is limited to the fees paid for that engagement."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Questions about these terms go to hello@helixgrowth.io. Privacy is at /privacy. The publisher notice is at /legal."
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/legal",
+    "title": "Legal notice — Helix Growth",
+    "description": "Who publishes Helix Growth, how to reach Hugo Blanchart, and who hosts the site.",
+    "h1": "Legal notice",
+    "kicker": "Legal",
+    "updated": "27 November 2026",
+    "dateModified": "2026-11-27",
+    "sections": [
+      {
+        "heading": "Publisher",
+        "paragraphs": [
+          "Hugo Blanchart publishes this site under the name Helix Growth."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Email hello@helixgrowth.io. The site address is https://www.helixgrowth.io."
+        ]
+      },
+      {
+        "heading": "Director of publication",
+        "paragraphs": [
+          "Hugo Blanchart."
+        ]
+      },
+      {
+        "heading": "Host",
+        "paragraphs": [
+          "The site is hosted by Vercel Inc. The host's site is https://vercel.com."
+        ]
+      },
+      {
+        "heading": "Language and prices",
+        "paragraphs": [
+          "The site is written in English. Prices shown on it are in US dollars. Privacy is at /privacy. The terms are at /terms."
+        ]
+      }
+    ]
+  }
+]

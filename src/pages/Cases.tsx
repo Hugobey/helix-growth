@@ -5,17 +5,18 @@ import { CaseDiagram } from "../components/CaseDiagrams";
 import { HelixMark, StrandField } from "../components/Helix";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
+import { pageUrl } from "../lib/site";
 
 const indexLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "Growth challenges. Real product decisions.",
-  url: "https://helixgrowth.io/case-studies",
+  url: pageUrl("/case-studies"),
   description: "Product insights, behavioral analysis, and the decisions behind app monetization, onboarding conversion, and paywall optimization.",
   hasPart: caseStudies.map((item) => ({
     "@type": "Article",
     headline: item.headline,
-    url: `https://helixgrowth.io/case-studies/${item.slug}`,
+    url: pageUrl(`/case-studies/${item.slug}`),
     about: item.category,
   })),
 };
@@ -25,7 +26,7 @@ export function Cases() {
   usePageMeta(
     "Mobile app growth case studies — Helix Growth",
     "Growth challenges and the product decisions behind them. App monetization, onboarding conversion, and paywall optimization.",
-    "https://helixgrowth.io/case-studies",
+    pageUrl("/case-studies"),
     jsonLd,
   );
 

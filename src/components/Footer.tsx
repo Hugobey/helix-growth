@@ -31,9 +31,14 @@ export function Footer() {
           <Link to="/pricing#advisory">Advisory · let's discuss</Link>
         </nav>
       </div>
-      <div className="mx-auto flex max-w-page items-center justify-between border-t border-ink/10 px-6 py-5 font-mono text-[12px] text-mute md:px-10">
+      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink/10 px-6 py-5 font-mono text-[12px] text-mute md:px-10">
         <span>Helix Growth · 2026</span>
-        <span>English</span>
+        <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/legal">Legal notice</Link>
+          <span>English</span>
+        </nav>
       </div>
     </footer>
   );

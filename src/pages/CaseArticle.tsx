@@ -5,6 +5,7 @@ import { CaseDiagram } from "../components/CaseDiagrams";
 import { HelixMark, StrandField } from "../components/Helix";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
+import { SITE_ORIGIN, pageUrl } from "../lib/site";
 
 export function CaseArticle() {
   const { slug } = useParams();
@@ -14,8 +15,9 @@ export function CaseArticle() {
   usePageMeta(
     study?.seoTitle ?? "Case study — Helix Growth",
     study?.seoDescription ?? "Case studies in app monetization, onboarding conversion, and paywall optimization.",
-    study ? `https://helixgrowth.io/case-studies/${study.slug}` : "https://helixgrowth.io/case-studies",
+    study ? pageUrl(`/case-studies/${study.slug}`) : pageUrl("/case-studies"),
     jsonLd,
+    study ? undefined : { robots: "noindex, follow" },
   );
 
   if (!study) {
@@ -171,18 +173,18 @@ function articleLd(study: CaseStudy) {
         "@type": "Article",
         headline: study.headline,
         description: study.seoDescription,
-        url: `https://helixgrowth.io/case-studies/${study.slug}`,
-        mainEntityOfPage: `https://helixgrowth.io/case-studies/${study.slug}`,
-        image: study.image ? `https://helixgrowth.io${study.image.src}` : undefined,
+        url: pageUrl(`/case-studies/${study.slug}`),
+        mainEntityOfPage: pageUrl(`/case-studies/${study.slug}`),
+        image: study.image ? `${SITE_ORIGIN}${study.image.src}` : undefined,
         author: { "@type": "Person", "name": "Hugo Blanchart" },
-        publisher: { "@type": "Organization", "name": "Helix Growth", "url": "https://helixgrowth.io/" },
+        publisher: { "@type": "Organization", "name": "Helix Growth", "url": pageUrl("/") },
         about: study.category,
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", "position": 1, "name": "Case studies", "item": "https://helixgrowth.io/case-studies" },
-          { "@type": "ListItem", "position": 2, "name": study.name, "item": `https://helixgrowth.io/case-studies/${study.slug}` },
+          { "@type": "ListItem", "position": 1, "name": "Case studies", "item": pageUrl("/case-studies") },
+          { "@type": "ListItem", "position": 2, "name": study.name, "item": pageUrl(`/case-studies/${study.slug}`) },
         ],
       },
     ],

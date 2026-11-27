@@ -5,12 +5,13 @@ import { HelixMark, StrandField } from "../components/Helix";
 import { iconForLine, PointIcon } from "../components/PointIcon";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
+import { pageUrl } from "../lib/site";
 
 const pageLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "Find the right way to grow your app.",
-  url: "https://helixgrowth.io/pricing/",
+  url: pageUrl("/pricing"),
   description: "A $350 App Growth Review, a $2,000 Growth Sprint, and monthly Growth Advisory. Strategic support for mobile apps. No guaranteed revenue.",
 };
 
@@ -40,7 +41,7 @@ export function Pricing() {
   usePageMeta(
     "App growth pricing — Helix Growth",
     "Find the right way to grow your app. A $350 review, a $2,000 growth sprint, and monthly advisory. No guaranteed revenue increase.",
-    "https://helixgrowth.io/pricing/",
+    pageUrl("/pricing"),
     jsonLd,
   );
 

@@ -4,12 +4,13 @@ import { CAL_SPRINT, pricingFaqs } from "../content";
 import { HelixMark, StrandField } from "../components/Helix";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
+import { pageUrl } from "../lib/site";
 
 const pageLd = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Growth Sprint",
-  url: "https://helixgrowth.io/growth-sprint/",
+  url: pageUrl("/growth-sprint"),
   provider: { "@type": "Organization", name: "Helix Growth" },
   description: "A seven-day strategic engagement for mobile apps that already generate revenue. A direction for the next 90 days. Implementation stays with the team.",
   offers: { "@type": "Offer", price: "2000", priceCurrency: "USD" },
@@ -61,7 +62,7 @@ export function Sprint() {
   usePageMeta(
     "Growth Sprint — Helix Growth",
     "Find your next growth opportunity and a strategy to capture it. A $2,000 engagement of about seven days. Your team implements the changes.",
-    "https://helixgrowth.io/growth-sprint/",
+    pageUrl("/growth-sprint"),
     jsonLd,
   );
 

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { lexer } from "marked";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const origin = "https://helixgrowth.io";
+const origin = "https://www.helixgrowth.io";
 
 const captions = {
   "growth-models": "Two ways to build a growing business.",
@@ -264,7 +264,7 @@ function applyHead(html, meta) {
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" data-page-ld="true">${ld}</script>`,
   );
-  if (!next.includes('rel="alternate"')) {
+  if (meta.rss && !next.includes('rel="alternate"')) {
     next = next.replace(
       "</head>",
       `    <link rel="alternate" type="application/rss+xml" title="Helix Growth blog" href="${origin}/blog/rss.xml" />\n  </head>`,
@@ -282,13 +282,27 @@ function writeBoth(relativePath, contents) {
   }
 }
 
-function sitemap(posts) {
-  const urls = ["/", "/case-studies", "/case-studies/wizz", "/case-studies/prose", "/case-studies/perifit", "/pricing", "/methodology", "/growth-sprint", "/blog"];
+function sitemap(posts, legalPages) {
+  const urls = [
+    "/",
+    "/case-studies",
+    "/case-studies/wizz",
+    "/case-studies/prose",
+    "/case-studies/perifit",
+    "/pricing",
+    "/methodology",
+    "/growth-sprint",
+    "/preparing-for-a-growth-review",
+    "/blog",
+  ];
   const body = [
-    ...urls.map((path) => `  <url><loc>${origin}${path}</loc></url>`),
+    ...urls.map((path) => `  <url><loc>${origin}${path === "/" ? "/" : path}</loc></url>`),
     ...posts.map((post) => `  <url><loc>${origin}/blog/${post.slug}</loc><lastmod>${post.dateModified}</lastmod></url>`),
+    ...legalPages.map((page) => `  <url><loc>${origin}${page.path}</loc><lastmod>${page.dateModified}</lastmod></url>`),
   ].join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  if (xml.includes("https://helixgrowth.io")) throw new Error("Sitemap still points at the apex.");
+  return xml;
 }
 
 function rss(posts, blog) {
@@ -318,7 +332,148 @@ function assertPage(html, expectations) {
   if (h1.length !== 1) throw new Error(`Expected one H1, found ${h1.length}.`);
 }
 
+function metaFromPage(file, expectedPath) {
+  const source = readFileSync(join(root, file), "utf8");
+  const meta = source.match(/usePageMeta\(\s*"([^"]+)",\s*"([^"]+)",\s*pageUrl\("([^"]+)"\)/);
+  if (!meta) throw new Error(`No page meta in ${file}.`);
+  if (meta[3] !== expectedPath) throw new Error(`${file} canonical is ${meta[3]}, expected ${expectedPath}.`);
+  const heading = source.match(/<h1[^>]*>\s*([^<{]+?)\s*<\/h1>/);
+  if (!heading) throw new Error(`No static h1 in ${file}.`);
+  return {
+    path: expectedPath,
+    title: meta[1],
+    description: meta[2],
+    h1: heading[1].replace(/\s+/g, " ").trim(),
+  };
+}
+
+function marketingPages() {
+  return [
+    ["src/pages/Cases.tsx", "/case-studies"],
+    ["src/pages/Pricing.tsx", "/pricing"],
+    ["src/pages/Method.tsx", "/methodology"],
+    ["src/pages/Sprint.tsx", "/growth-sprint"],
+    ["src/pages/Prepare.tsx", "/preparing-for-a-growth-review"],
+  ].map(([file, path]) => metaFromPage(file, path));
+}
+
+function casePages() {
+  const source = readFileSync(join(root, "src/content.ts"), "utf8");
+  const pattern = /slug: "(wizz|prose|perifit)"[\s\S]*?name: "([^"]+)"[\s\S]*?headline: "([^"]+)"[\s\S]*?src: "([^"]+)"[\s\S]*?seoTitle: "([^"]+)",\s*seoDescription: "([^"]+)"/g;
+  const pages = [];
+  for (const match of source.matchAll(pattern)) {
+    const [, slug, name, headline, image, title, description] = match;
+    const canonical = `${origin}/case-studies/${slug}`;
+    pages.push({
+      path: `/case-studies/${slug}`,
+      title,
+      description,
+      h1: headline,
+      jsonLd: {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            headline,
+            description,
+            url: canonical,
+            mainEntityOfPage: canonical,
+            image: `${origin}${image}`,
+            author: { "@type": "Person", name: "Hugo Blanchart" },
+            publisher: { "@type": "Organization", name: "Helix Growth", url: `${origin}/` },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Case studies", item: `${origin}/case-studies` },
+              { "@type": "ListItem", position: 2, name, item: canonical },
+            ],
+          },
+        ],
+      },
+      body: `<main id="main"><article><p><a href="/case-studies">Case studies</a></p><h1>${esc(headline)}</h1><p>${esc(description)}</p></article></main>`,
+    });
+  }
+  if (pages.length !== 3) throw new Error(`Expected three case studies, found ${pages.length}.`);
+  return pages;
+}
+
+function linkify(text) {
+  const token = /(hello@helixgrowth\.io|\/privacy|\/terms|\/legal|https:\/\/www\.helixgrowth\.io|https:\/\/vercel\.com)/g;
+  return esc(text)
+    .split(token)
+    .map((part) => {
+      if (part === "hello@helixgrowth.io") return `<a href="mailto:hello@helixgrowth.io">${part}</a>`;
+      if (part === "/privacy" || part === "/terms" || part === "/legal") return `<a href="${part}">${part}</a>`;
+      if (part === "https://www.helixgrowth.io" || part === "https://vercel.com") return `<a href="${part}">${part}</a>`;
+      return part;
+    })
+    .join("");
+}
+
+function legalPage(page) {
+  const sections = page.sections
+    .map((section) => `<section><h2>${esc(section.heading)}</h2>${section.paragraphs.map((paragraph) => `<p>${linkify(paragraph)}</p>`).join("")}</section>`)
+    .join("");
+  return {
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    h1: page.h1,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.h1,
+      description: page.description,
+      url: `${origin}${page.path}`,
+      dateModified: page.dateModified,
+      publisher: { "@type": "Organization", name: "Helix Growth", url: `${origin}/` },
+    },
+    body: `<main id="main"><p>${esc(page.kicker)}</p><h1>${esc(page.h1)}</h1><p>Updated ${esc(page.updated)}</p><div class="article-body">${sections}</div></main>`,
+  };
+}
+
+function writeStatic(page) {
+  const canonical = `${origin}${page.path}`;
+  const html = applyHead(shell, {
+    title: page.title,
+    description: page.description,
+    canonical,
+    robots: "index,follow",
+    properties: {
+      "og:type": "website",
+      "og:title": page.title,
+      "og:description": page.description,
+      "og:url": canonical,
+      "og:image": `${origin}/assets/og.jpg`,
+      "og:site_name": "Helix Growth",
+    },
+    names: {
+      "twitter:card": "summary_large_image",
+      "twitter:title": page.title,
+      "twitter:description": page.description,
+      "twitter:image": `${origin}/assets/og.jpg`,
+    },
+    jsonLd: page.jsonLd ?? {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.h1,
+      description: page.description,
+      url: canonical,
+      isPartOf: { "@type": "WebSite", name: "Helix Growth", url: `${origin}/` },
+    },
+    body: page.body ?? `<main id="main"><h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p></main>`,
+  });
+  assertPage(html, [page.title, canonical, page.h1]);
+  if (html.includes("https://helixgrowth.io")) throw new Error(`Prerender for ${page.path} still points at the apex.`);
+  const dir = join(root, "dist", page.path.replace(/^\//, ""));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html);
+}
+
 const shell = readFileSync(join(root, "dist/index.html"), "utf8");
+if (shell.includes("https://helixgrowth.io")) throw new Error("Built home still points at the apex.");
+if (!shell.includes('window.va("beforeSend"')) throw new Error("Built home is missing the analytics opt-out.");
 const seo = JSON.parse(readFileSync(join(root, "src/blog/seo.json"), "utf8"));
 const posts = loadPosts();
 const { cal, studies } = loadSite();
@@ -361,6 +516,7 @@ const indexHtml = applyHead(shell, {
   },
   jsonLd: indexLd,
   body: indexDocument(posts, seo.blogIndex),
+  rss: true,
 });
 
 mkdirSync(join(root, "dist/blog"), { recursive: true });
@@ -397,6 +553,7 @@ for (const post of posts) {
     },
     jsonLd: article.jsonLd,
     body: articleDocument(post, studies, cal),
+    rss: true,
   });
   const dir = join(root, "dist/blog", post.slug);
   mkdirSync(dir, { recursive: true });
@@ -421,7 +578,13 @@ for (const post of posts) {
   ]);
 }
 
+const legalPages = JSON.parse(readFileSync(join(root, "src/legal/pages.json"), "utf8"));
+for (const page of [...marketingPages(), ...casePages(), ...legalPages.map(legalPage)]) writeStatic(page);
+
 const robots = `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
-writeBoth("sitemap.xml", sitemap(posts));
+writeBoth("sitemap.xml", sitemap(posts, legalPages));
 writeBoth("robots.txt", robots);
 writeBoth("blog/rss.xml", rss(posts, seo.blogIndex));
+if (readFileSync(join(root, "public/sitemap.xml"), "utf8").includes("https://helixgrowth.io")) {
+  throw new Error("public/sitemap.xml still points at the apex.");
+}

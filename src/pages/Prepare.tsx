@@ -5,12 +5,13 @@ import { StrandField } from "../components/Helix";
 import { iconForLine, PointIcon } from "../components/PointIcon";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
+import { pageUrl } from "../lib/site";
 
 const pageLd = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: "Preparing your mobile app for a growth review.",
-  url: "https://helixgrowth.io/preparing-for-a-growth-review/",
+  url: pageUrl("/preparing-for-a-growth-review"),
   description: "What to gather before an App Growth Review: objectives, analytics, monetization, onboarding, retention, access, and the question you already have.",
   author: { "@type": "Organization", name: "Helix Growth" },
 };
@@ -20,7 +21,7 @@ export function Prepare() {
   usePageMeta(
     "Preparing your mobile app for a growth review — Helix Growth",
     "A checklist for the day of an App Growth Review: objectives, analytics, monetization, the onboarding funnel, retention, product access, and the question you want answered.",
-    "https://helixgrowth.io/preparing-for-a-growth-review/",
+    pageUrl("/preparing-for-a-growth-review"),
     jsonLd,
   );
 

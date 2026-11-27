@@ -34,6 +34,12 @@ describe("local hosts", () => {
     assert.equal(shouldRecordAnalytics("127.0.0.1", false), false);
     assert.equal(shouldRecordAnalytics("localhost", true), false);
   });
+
+  it("drops a marked browser on any host", () => {
+    assert.equal(shouldRecordAnalytics("www.helixgrowth.io", true), false);
+    assert.equal(shouldRecordAnalytics("helix-growth-pi.vercel.app", true), false);
+    assert.equal(shouldRecordAnalytics("203.0.113.8", true), false);
+  });
 });
 
 describe("owner marker", () => {

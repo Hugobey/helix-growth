@@ -1,16 +1,16 @@
 {
   "article": {
-    "url": "https://helixgrowth.io/blog/product-led-growth-mobile-apps",
+    "url": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps",
     "title": "Marketing Is Dead? Product-Led Growth for Mobile Apps",
     "description": "Why more users won't fix a leaky app. How product-led growth, retention and referral make every acquired user more valuable.",
-    "canonical": "https://helixgrowth.io/blog/product-led-growth-mobile-apps",
+    "canonical": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps",
     "robots": "index,follow,max-image-preview:large",
     "og": {
       "type": "article",
       "title": "Marketing is dead. Long live the product.",
       "description": "Why more users won't fix a leaky app. How product-led growth, retention and referral make every acquired user more valuable.",
-      "url": "https://helixgrowth.io/blog/product-led-growth-mobile-apps",
-      "image": "https://helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg",
+      "url": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps",
+      "image": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg",
       "image:width": 1200,
       "image:height": 630,
       "image:alt": "A line of acquisition that ends, beside a product loop that returns into itself",
@@ -20,20 +20,20 @@
       "card": "summary_large_image",
       "title": "Marketing Is Dead? Product-Led Growth for Mobile Apps",
       "description": "Why more users won't fix a leaky app. How product-led growth, retention and referral make every acquired user more valuable.",
-      "image": "https://helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg"
+      "image": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg"
     },
     "jsonLd": {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "BlogPosting",
-          "@id": "https://helixgrowth.io/blog/product-led-growth-mobile-apps#article",
+          "@id": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps#article",
           "headline": "Marketing is dead. Long live the product.",
           "description": "Why more users won't fix a leaky app. How product-led growth, retention and referral make every acquired user more valuable.",
-          "url": "https://helixgrowth.io/blog/product-led-growth-mobile-apps",
-          "mainEntityOfPage": "https://helixgrowth.io/blog/product-led-growth-mobile-apps",
+          "url": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps",
+          "mainEntityOfPage": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps",
           "image": [
-            "https://helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg"
+            "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg"
           ],
           "datePublished": "2026-11-27",
           "dateModified": "2026-11-27",
@@ -44,16 +44,16 @@
           "author": {
             "@type": "Person",
             "name": "Hugo Blanchart",
-            "image": "https://helixgrowth.io/assets/hugo.jpg",
-            "url": "https://helixgrowth.io/"
+            "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+            "url": "https://www.helixgrowth.io/"
           },
           "publisher": {
             "@type": "Organization",
             "name": "Helix Growth",
-            "url": "https://helixgrowth.io/",
+            "url": "https://www.helixgrowth.io/",
             "logo": {
               "@type": "ImageObject",
-              "url": "https://helixgrowth.io/assets/apple-touch-icon.png"
+              "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
             }
           }
         },
@@ -64,19 +64,19 @@
               "@type": "ListItem",
               "position": 1,
               "name": "Home",
-              "item": "https://helixgrowth.io/"
+              "item": "https://www.helixgrowth.io/"
             },
             {
               "@type": "ListItem",
               "position": 2,
               "name": "Blog",
-              "item": "https://helixgrowth.io/blog"
+              "item": "https://www.helixgrowth.io/blog"
             },
             {
               "@type": "ListItem",
               "position": 3,
               "name": "Product-led growth for mobile apps",
-              "item": "https://helixgrowth.io/blog/product-led-growth-mobile-apps"
+              "item": "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps"
             }
           ]
         }
@@ -84,8 +84,8 @@
     }
   },
   "blogIndex": {
-    "url": "https://helixgrowth.io/blog",
-    "canonical": "https://helixgrowth.io/blog",
+    "url": "https://www.helixgrowth.io/blog",
+    "canonical": "https://www.helixgrowth.io/blog",
     "title": "Mobile App Growth Blog | Helix Growth",
     "description": "Essays on mobile app growth: product-led growth, activation, conversion, retention and referral, from Helix Growth.",
     "h1": "Notes on mobile app growth."
