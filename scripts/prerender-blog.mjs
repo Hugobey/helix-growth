@@ -5,6 +5,10 @@ import { lexer } from "marked";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const origin = "https://www.helixgrowth.io";
+const logo = {
+  "@type": "ImageObject",
+  url: `${origin}/assets/apple-touch-icon.png`,
+};
 
 const captions = {
   "growth-models": "Two ways to build a growing business.",
@@ -357,43 +361,93 @@ function marketingPages() {
   ].map(([file, path]) => metaFromPage(file, path));
 }
 
+function quoted(block, key) {
+  const match = block.match(new RegExp(`\\b${key}: "((?:\\\\.|[^"\\\\])*)"`));
+  if (!match) throw new Error(`Case study is missing ${key}.`);
+  return match[1].replace(/\\"/g, '"');
+}
+
+function quotedList(block, key) {
+  const match = block.match(new RegExp(`\\b${key}: \\[([\\s\\S]*?)\\]`));
+  if (!match) throw new Error(`Case study is missing ${key}.`);
+  return [...match[1].matchAll(/"((?:\\.|[^"\\])*)"/g)].map((item) => item[1].replace(/\\"/g, '"'));
+}
+
+function caseStudiesFrom(source) {
+  const start = source.indexOf("export const caseStudies");
+  const end = source.indexOf("export const relatedCases");
+  if (start === -1 || end === -1) throw new Error("caseStudies block is missing from src/content.ts.");
+  const body = source.slice(start, end);
+  const parts = body.split(/slug: "(wizz|prose|perifit)"/);
+  const studies = [];
+  for (let index = 1; index < parts.length; index += 2) {
+    const slug = parts[index];
+    const block = parts[index + 1] ?? "";
+    const imageSrc = block.match(/\bsrc: "([^"]+)"/)?.[1];
+    const imageAlt = block.match(/\balt: "([^"]+)"/)?.[1];
+    studies.push({
+      slug,
+      name: quoted(block, "name"),
+      category: quoted(block, "category"),
+      headline: quoted(block, "headline"),
+      intro: quoted(block, "intro"),
+      challenge: quoted(block, "challenge"),
+      investigation: quoted(block, "investigation"),
+      solution: quoted(block, "solution"),
+      figure: quoted(block, "figure"),
+      figureLabel: quoted(block, "figureLabel"),
+      moves: quotedList(block, "moves"),
+      results: quotedList(block, "results"),
+      image: imageSrc && imageAlt ? { src: imageSrc, alt: imageAlt } : null,
+      title: quoted(block, "seoTitle"),
+      description: quoted(block, "seoDescription"),
+    });
+  }
+  return studies;
+}
+
+function caseBody(study) {
+  const moves = study.moves.length ? `<ul>${study.moves.map((move) => `<li>${esc(move)}</li>`).join("")}</ul>` : "";
+  const results = study.results.map((line) => `<p>${esc(line)}</p>`).join("");
+  const image = study.image ? `<img src="${esc(study.image.src)}" alt="${esc(study.image.alt)}" />` : "";
+  return `<main id="main"><article><nav aria-label="Breadcrumb"><a href="/case-studies">Case studies</a> · ${esc(study.name)}</nav><p>${esc(study.name)} · ${esc(study.category)}</p><h1>${esc(study.headline)}</h1><p>${esc(study.intro)}</p>${image}<h2>The challenge</h2><p>${esc(study.challenge)}</p><h2>The investigation</h2><p>${esc(study.investigation)}</p><h2>The solution</h2><p>${esc(study.solution)}</p>${moves}<h2>The results</h2><p>${esc(study.figure)} ${esc(study.figureLabel)}</p>${results}<p><a href="/methodology">Read the method</a> <a href="/case-studies">All case studies</a></p></article></main>`;
+}
+
 function casePages() {
   const source = readFileSync(join(root, "src/content.ts"), "utf8");
-  const pattern = /slug: "(wizz|prose|perifit)"[\s\S]*?name: "([^"]+)"[\s\S]*?headline: "([^"]+)"[\s\S]*?src: "([^"]+)"[\s\S]*?seoTitle: "([^"]+)",\s*seoDescription: "([^"]+)"/g;
-  const pages = [];
-  for (const match of source.matchAll(pattern)) {
-    const [, slug, name, headline, image, title, description] = match;
-    const canonical = `${origin}/case-studies/${slug}`;
-    pages.push({
-      path: `/case-studies/${slug}`,
-      title,
-      description,
-      h1: headline,
+  const pages = caseStudiesFrom(source).map((study) => {
+    const canonical = `${origin}/case-studies/${study.slug}`;
+    return {
+      path: `/case-studies/${study.slug}`,
+      title: study.title,
+      description: study.description,
+      h1: study.headline,
+      expect: [study.challenge, study.solution, study.results[0], study.image?.alt].filter(Boolean),
       jsonLd: {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "Article",
-            headline,
-            description,
+            headline: study.headline,
+            description: study.description,
             url: canonical,
             mainEntityOfPage: canonical,
-            image: `${origin}${image}`,
+            image: study.image ? `${origin}${study.image.src}` : undefined,
             author: { "@type": "Person", name: "Hugo Blanchart" },
-            publisher: { "@type": "Organization", name: "Helix Growth", url: `${origin}/` },
+            publisher: { "@type": "Organization", name: "Helix Growth", url: `${origin}/`, logo },
           },
           {
             "@type": "BreadcrumbList",
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Case studies", item: `${origin}/case-studies` },
-              { "@type": "ListItem", position: 2, name, item: canonical },
+              { "@type": "ListItem", position: 2, name: study.name, item: canonical },
             ],
           },
         ],
       },
-      body: `<main id="main"><article><p><a href="/case-studies">Case studies</a></p><h1>${esc(headline)}</h1><p>${esc(description)}</p></article></main>`,
-    });
-  }
+      body: caseBody(study),
+    };
+  });
   if (pages.length !== 3) throw new Error(`Expected three case studies, found ${pages.length}.`);
   return pages;
 }
@@ -427,7 +481,7 @@ function legalPage(page) {
       description: page.description,
       url: `${origin}${page.path}`,
       dateModified: page.dateModified,
-      publisher: { "@type": "Organization", name: "Helix Growth", url: `${origin}/` },
+      publisher: { "@type": "Organization", name: "Helix Growth", url: `${origin}/`, logo },
     },
     body: `<main id="main"><p>${esc(page.kicker)}</p><h1>${esc(page.h1)}</h1><p>Updated ${esc(page.updated)}</p><div class="article-body">${sections}</div></main>`,
   };
@@ -464,11 +518,111 @@ function writeStatic(page) {
     },
     body: page.body ?? `<main id="main"><h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p></main>`,
   });
-  assertPage(html, [page.title, canonical, page.h1]);
+  assertPage(html, [page.title, canonical, page.h1, ...(page.expect ?? [])]);
   if (html.includes("https://helixgrowth.io")) throw new Error(`Prerender for ${page.path} still points at the apex.`);
   const dir = join(root, "dist", page.path.replace(/^\//, ""));
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
+}
+
+function requireText(source, text, label) {
+  if (!source.includes(text)) throw new Error(`${label} no longer includes: ${text}`);
+}
+
+function assertNoApex(html, label) {
+  if (/https:\/\/(?!www\.)helixgrowth\.io/.test(html)) throw new Error(`${label} still points at the apex.`);
+}
+
+function notFoundHtml(html) {
+  let next = html.replace(/<title>[^<]*<\/title>/, "<title>Page not found — Helix Growth</title>");
+  next = setMeta(next, "name", "description", "This page is not on Helix Growth.");
+  next = setMeta(next, "name", "robots", "noindex, follow");
+  next = setMeta(next, "property", "og:title", "Page not found — Helix Growth");
+  next = setMeta(next, "property", "og:description", "This page is not on Helix Growth.");
+  next = setMeta(next, "name", "twitter:title", "Page not found — Helix Growth");
+  next = setMeta(next, "name", "twitter:description", "This page is not on Helix Growth.");
+  next = next.replace(/\n\s*<link rel="canonical" href="[^"]*"\s*\/?>/, "");
+  next = next.replace(/\n\s*<meta property="og:url" content="[^"]*"\s*\/?>/, "");
+  next = next.replace(/\n\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
+  const body = `<main id="main"><h1>This page isn't here.</h1><p>This page is not on Helix Growth.</p><p><a href="/">Back to Helix Growth</a></p></main>`;
+  if (!next.includes('<div id="root"></div>')) throw new Error("Built index.html has no empty #root.");
+  next = next.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  if (next.includes("ProfessionalService") || next.includes('rel="canonical"') || next.includes('property="og:url"')) {
+    throw new Error("404 page still looks like the homepage.");
+  }
+  if (!next.includes("noindex, follow")) throw new Error("404 page is missing noindex.");
+  if (!next.includes("Page not found — Helix Growth") || !next.includes("This page isn't here.")) {
+    throw new Error("404 page is missing its title or heading.");
+  }
+  if ((next.match(/<title>/g) ?? []).length !== 1) throw new Error("404 title is duplicated.");
+  if ((next.match(/<h1[\s>]/g) ?? []).length !== 1) throw new Error("404 page H1 count is wrong.");
+  if ((next.match(/application\/ld\+json/g) ?? []).length !== 0) throw new Error("404 page still has JSON-LD.");
+  assertNoApex(next, "404 page");
+  return next;
+}
+
+function homeHtml(html) {
+  const home = readFileSync(join(root, "src/pages/Home.tsx"), "utf8");
+  const heading = home.match(/<h1[^>]*>\s*([^<]+?)\s*<span[^>]*>\s*([^<]+?)\s*<\/span>/);
+  if (!heading) throw new Error("Home H1 is not the expected two-part heading.");
+  const h1 = `${heading[1].replace(/\s+/g, " ").trim()} ${heading[2].replace(/\s+/g, " ").trim()}`;
+  const eyebrow = "Mobile app growth agency";
+  const intro = "We help ambitious founders to unlock growth opportunities.";
+  const aside = "Onboarding, monetization, retention. One reading of the product.";
+  requireText(home, eyebrow, "Home");
+  requireText(home, intro, "Home");
+  requireText(home, aside, "Home");
+  requireText(home, "Let's grow your app", "Home");
+  requireText(home, "Some results.", "Home");
+  const source = readFileSync(join(root, "src/content.ts"), "utf8");
+  const cal = source.match(/export const CAL = "([^"]+)"/)?.[1];
+  if (!cal) throw new Error("CAL is missing from src/content.ts.");
+  const resultsStart = source.indexOf("export const results = [");
+  const resultsEnd = source.indexOf("export const clients");
+  if (resultsStart === -1 || resultsEnd === -1) throw new Error("Homepage results are missing from src/content.ts.");
+  const results = [...source.slice(resultsStart, resultsEnd).matchAll(/id: "(wizz|prose|perifit)"[\s\S]*?name: "([^"]+)"[\s\S]*?figure: "([^"]+)"[\s\S]*?label: "([^"]+)"[\s\S]*?body: "([^"]+)"/g)];
+  if (results.length !== 3) throw new Error(`Expected three homepage results, found ${results.length}.`);
+  const footer = readFileSync(join(root, "src/components/Footer.tsx"), "utf8");
+  const links = [
+    ["/case-studies", "Case studies"],
+    ["/pricing", "Pricing"],
+    ["/growth-sprint", "Growth Sprint"],
+    ["/methodology", "Method"],
+    ["/blog", "Blog"],
+    ["/pricing#review", "Review · $350"],
+    ["/pricing#advisory", "Advisory · let's discuss"],
+    ["/preparing-for-a-growth-review", "Preparing for a growth review"],
+  ];
+  for (const [href, label] of links) {
+    if (href.startsWith("/pricing#") || href === "/preparing-for-a-growth-review") {
+      const route = href.split("#")[0];
+      if (!readFileSync(join(root, "src/App.tsx"), "utf8").includes(`path="${route}"`)) {
+        throw new Error(`Home extract links to a missing route: ${route}`);
+      }
+    }
+    if (href !== "/preparing-for-a-growth-review" && !footer.includes(`to="${href}"`)) {
+      throw new Error(`Home extract uses a link the footer does not publish: ${href}`);
+    }
+    if (href !== "/preparing-for-a-growth-review" && !footer.includes(label)) {
+      throw new Error(`Home extract uses a label the footer does not publish: ${label}`);
+    }
+  }
+  requireText(readFileSync(join(root, "src/pages/Prepare.tsx"), "utf8"), "Preparing your mobile app for a growth review.", "Prepare");
+  const resultItems = results
+    .map((item) => `<li><a href="/case-studies/${item[1]}">${esc(item[2])}</a>. ${esc(item[3])} ${esc(item[4])}. ${esc(item[5])}</li>`)
+    .join("");
+  const nav = links.map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`).join(" ");
+  const body = `<main id="main"><p>${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p>${esc(intro)}</p><p>${esc(aside)}</p><p><a href="${esc(cal)}">Let's grow your app</a></p><h2>Some results.</h2><ul>${resultItems}</ul><nav aria-label="Pages">${nav}</nav></main>`;
+  if (!html.includes('<div id="root"></div>')) throw new Error("Built index.html has no empty #root.");
+  const next = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  if (!next.includes("ProfessionalService") || !next.includes("makesOffer") || !next.includes(`${origin}/assets/apple-touch-icon.png`)) {
+    throw new Error("Homepage graph is missing the business, its offers, or its logo.");
+  }
+  const ld = next.match(/application\/ld\+json/g) ?? [];
+  if (ld.length !== 1) throw new Error("Homepage JSON-LD is duplicated.");
+  assertPage(next, [h1, intro, 'href="/case-studies/wizz"', 'href="/case-studies/prose"', 'href="/case-studies/perifit"', `${origin}/`]);
+  assertNoApex(next, "Homepage");
+  return next;
 }
 
 const shell = readFileSync(join(root, "dist/index.html"), "utf8");
@@ -580,6 +734,9 @@ for (const post of posts) {
 
 const legalPages = JSON.parse(readFileSync(join(root, "src/legal/pages.json"), "utf8"));
 for (const page of [...marketingPages(), ...casePages(), ...legalPages.map(legalPage)]) writeStatic(page);
+
+writeFileSync(join(root, "dist/404.html"), notFoundHtml(shell));
+writeFileSync(join(root, "dist/index.html"), homeHtml(shell));
 
 const robots = `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
 writeBoth("sitemap.xml", sitemap(posts, legalPages));

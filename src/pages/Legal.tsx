@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import pages from "../legal/pages.json";
 import { usePageMeta } from "../lib/meta";
-import { pageUrl } from "../lib/site";
+import { SITE_ORIGIN, pageUrl } from "../lib/site";
 
 const TOKEN = /(hello@helixgrowth\.io|\/privacy|\/terms|\/legal|https:\/\/www\.helixgrowth\.io|https:\/\/vercel\.com)/g;
 
@@ -52,7 +52,12 @@ export function LegalNotice() {
           description: page.description,
           url: pageUrl(page.path),
           dateModified: page.dateModified,
-          publisher: { "@type": "Organization", name: "Helix Growth", url: pageUrl("/") },
+          publisher: {
+            "@type": "Organization",
+            name: "Helix Growth",
+            url: pageUrl("/"),
+            logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/assets/apple-touch-icon.png` },
+          },
         }
       : undefined,
     { robots: page ? "index,follow" : "noindex, follow" },

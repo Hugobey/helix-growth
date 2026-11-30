@@ -15,7 +15,7 @@ export function CaseArticle() {
   usePageMeta(
     study?.seoTitle ?? "Case study — Helix Growth",
     study?.seoDescription ?? "Case studies in app monetization, onboarding conversion, and paywall optimization.",
-    study ? pageUrl(`/case-studies/${study.slug}`) : pageUrl("/case-studies"),
+    study ? pageUrl(`/case-studies/${study.slug}`) : null,
     jsonLd,
     study ? undefined : { robots: "noindex, follow" },
   );
@@ -177,7 +177,12 @@ function articleLd(study: CaseStudy) {
         mainEntityOfPage: pageUrl(`/case-studies/${study.slug}`),
         image: study.image ? `${SITE_ORIGIN}${study.image.src}` : undefined,
         author: { "@type": "Person", "name": "Hugo Blanchart" },
-        publisher: { "@type": "Organization", "name": "Helix Growth", "url": pageUrl("/") },
+        publisher: {
+          "@type": "Organization",
+          "name": "Helix Growth",
+          "url": pageUrl("/"),
+          "logo": { "@type": "ImageObject", "url": `${SITE_ORIGIN}/assets/apple-touch-icon.png` },
+        },
         about: study.category,
       },
       {

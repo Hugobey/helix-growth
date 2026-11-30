@@ -4,7 +4,6 @@ import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { filterAnalyticsEvent, shouldRecordAnalytics } from "./lib/analytics";
 import { isOwnerDevice } from "./lib/device";
 import { usePageMeta } from "./lib/meta";
-import { pageUrl } from "./lib/site";
 import { EditorialWash } from "./components/EditorialWash";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
@@ -45,7 +44,7 @@ function Missing() {
   usePageMeta(
     "Page not found — Helix Growth",
     "This page is not on Helix Growth.",
-    pageUrl("/"),
+    null,
     undefined,
     { robots: "noindex, follow" },
   );

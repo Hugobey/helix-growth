@@ -30,12 +30,31 @@ describe("publication files", () => {
     assert.match(html, /writeCookie\("owner", maxAge, "\.helixgrowth\.io", true\)/);
     assert.match(html, /rel="canonical" href="https:\/\/www\.helixgrowth\.io\/"/);
     assert.doesNotMatch(html, /https:\/\/helixgrowth\.io/);
+    assert.match(html, /"@id": "https:\/\/www\.helixgrowth\.io\/#business"/);
+    assert.match(html, /"makesOffer"/);
+    assert.match(html, /https:\/\/www\.helixgrowth\.io\/pricing#review/);
+    assert.match(html, /https:\/\/www\.helixgrowth\.io\/pricing#advisory/);
+    assert.match(html, /https:\/\/www\.helixgrowth\.io\/growth-sprint/);
+    assert.match(html, /apple-touch-icon\.png/);
   });
 
-  it("sends unknown routes to the app", () => {
+  it("serves a real 404 instead of the homepage", () => {
     const config = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
-    assert.equal(config.rewrites[0].destination, "/index.html");
+    assert.equal(config.cleanUrls, true);
     assert.equal(config.trailingSlash, false);
+    assert.equal(config.rewrites, undefined);
+    const app = readFileSync(join(root, "src/App.tsx"), "utf8");
+    const missing = app.slice(app.indexOf("function Missing"), app.indexOf("export function App"));
+    assert.match(missing, /noindex, follow/);
+    assert.doesNotMatch(missing, /pageUrl\("\/"\)/);
+    assert.match(missing, /null,/);
+    const cases = readFileSync(join(root, "src/pages/CaseArticle.tsx"), "utf8");
+    assert.match(cases, /study \? pageUrl\(`\/case-studies\/\$\{study\.slug\}`\) : null/);
+    const blog = readFileSync(join(root, "src/pages/BlogArticle.tsx"), "utf8");
+    assert.match(blog, /post \? `\$\{SITE_ORIGIN\}\/blog\/\$\{post\.slug\}` : null/);
+    const prerender = readFileSync(join(root, "scripts/prerender-blog.mjs"), "utf8");
+    assert.match(prerender, /dist\/404\.html/);
+    assert.match(prerender, /noindex, follow/);
   });
 
   it("publishes privacy, terms, and a legal notice from known facts", () => {

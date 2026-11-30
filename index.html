@@ -84,32 +84,58 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "ProfessionalService",
+            "@type": "WebSite",
+            "@id": "https://www.helixgrowth.io/#website",
             "name": "Helix Growth",
             "url": "https://www.helixgrowth.io/",
+            "publisher": { "@id": "https://www.helixgrowth.io/#business" }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.helixgrowth.io/#business",
+            "name": "Helix Growth",
+            "url": "https://www.helixgrowth.io/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+            },
             "email": "hello@helixgrowth.io",
             "founder": { "@type": "Person", "name": "Hugo Blanchart" },
             "areaServed": "Worldwide",
-            "description": "Mobile app growth agency. Onboarding, monetization, paywalls, conversion, and retention, read through user behavior."
+            "description": "Mobile app growth agency. Onboarding, monetization, paywalls, conversion, and retention, read through user behavior.",
+            "makesOffer": [
+              { "@id": "https://www.helixgrowth.io/pricing#review" },
+              { "@id": "https://www.helixgrowth.io/growth-sprint#offer" },
+              { "@id": "https://www.helixgrowth.io/pricing#advisory" }
+            ]
           },
           {
             "@type": "Offer",
+            "@id": "https://www.helixgrowth.io/pricing#review",
             "name": "App Growth Review",
+            "url": "https://www.helixgrowth.io/pricing#review",
             "price": "350",
             "priceCurrency": "USD",
-            "description": "A focused one-working-day review of where a mobile app is losing growth potential. Not a full audit, and not an implementation."
+            "description": "A focused one-working-day review of where a mobile app is losing growth potential. Not a full audit, and not an implementation.",
+            "seller": { "@id": "https://www.helixgrowth.io/#business" }
           },
           {
             "@type": "Offer",
+            "@id": "https://www.helixgrowth.io/growth-sprint#offer",
             "name": "Growth Sprint",
+            "url": "https://www.helixgrowth.io/growth-sprint",
             "price": "2000",
             "priceCurrency": "USD",
-            "description": "A strategic engagement of about seven days. A direction for the next 90 days. Implementation stays with the client team."
+            "description": "A strategic engagement of about seven days. A direction for the next 90 days. Implementation stays with the client team.",
+            "seller": { "@id": "https://www.helixgrowth.io/#business" }
           },
           {
             "@type": "Service",
+            "@id": "https://www.helixgrowth.io/pricing#advisory",
             "name": "Growth Advisory",
-            "description": "Ongoing strategic product-growth guidance. No fixed monthly price. Advisory only, not a development retainer."
+            "url": "https://www.helixgrowth.io/pricing#advisory",
+            "description": "Ongoing strategic product-growth guidance. No fixed monthly price. Advisory only, not a development retainer.",
+            "provider": { "@id": "https://www.helixgrowth.io/#business" }
           }
         ]
       }

@@ -38,7 +38,7 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
 export function usePageMeta(
   title: string,
   description: string,
-  canonical: string,
+  canonical: string | null,
   jsonLd?: unknown,
   options?: PageMetaOptions,
 ) {
@@ -50,10 +50,17 @@ export function usePageMeta(
       setMeta("name", "description", description),
       setMeta("property", "og:title", options?.ogTitle ?? title),
       setMeta("property", "og:description", options?.ogDescription ?? description),
-      setMeta("property", "og:url", canonical),
       setMeta("name", "twitter:title", options?.twitterTitle ?? title),
       setMeta("name", "twitter:description", options?.twitterDescription ?? description),
     ];
+    if (canonical) snapshots.push(setMeta("property", "og:url", canonical));
+    else {
+      const ogUrl = document.head.querySelector('meta[property="og:url"]');
+      if (ogUrl) {
+        snapshots.push({ node: ogUrl, created: false, previous: ogUrl.getAttribute("content") });
+        ogUrl.removeAttribute("content");
+      }
+    }
 
     if (options?.ogImage) snapshots.push(setMeta("property", "og:image", options.ogImage));
     if (options?.ogImageAlt) snapshots.push(setMeta("property", "og:image:alt", options.ogImageAlt));
@@ -68,7 +75,19 @@ export function usePageMeta(
 
     const canonicalLink = document.querySelector('link[rel="canonical"]');
     const previousCanonical = canonicalLink?.getAttribute("href") ?? null;
-    if (canonicalLink) canonicalLink.setAttribute("href", canonical);
+    const canonicalParent = canonicalLink?.parentNode ?? null;
+    const canonicalNext = canonicalLink?.nextSibling ?? null;
+    if (canonical) canonicalLink?.setAttribute("href", canonical);
+    else canonicalLink?.remove();
+
+    const removedLd: { node: HTMLScriptElement; parent: ParentNode; next: ChildNode | null }[] = [];
+    if (!canonical) {
+      for (const node of document.querySelectorAll('script[type="application/ld+json"]')) {
+        if (!(node instanceof HTMLScriptElement) || !node.parentNode) continue;
+        removedLd.push({ node, parent: node.parentNode, next: node.nextSibling });
+        node.remove();
+      }
+    }
 
     let rss: HTMLLinkElement | null = null;
     if (options?.rss) {
@@ -81,8 +100,8 @@ export function usePageMeta(
     }
 
     let createdLd = false;
-    let ld = document.querySelector("script[data-page-ld]");
-    if (jsonLd) {
+    let ld = canonical ? document.querySelector("script[data-page-ld]") : null;
+    if (canonical && jsonLd) {
       if (!ld) {
         const script = document.createElement("script");
         script.type = "application/ld+json";
@@ -104,7 +123,13 @@ export function usePageMeta(
         else if (snapshot.previous === null) snapshot.node.removeAttribute("content");
         else snapshot.node.setAttribute("content", snapshot.previous);
       }
+      if (canonicalLink && canonicalParent && !canonicalLink.isConnected) {
+        canonicalParent.insertBefore(canonicalLink, canonicalNext);
+      }
       if (canonicalLink && previousCanonical) canonicalLink.setAttribute("href", previousCanonical);
+      for (const item of removedLd) {
+        if (!item.node.isConnected) item.parent.insertBefore(item.node, item.next);
+      }
       rss?.remove();
       if (createdLd) ld?.remove();
       else if (ld && jsonLd) ld.remove();

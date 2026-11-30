@@ -56,7 +56,7 @@ export function BlogArticle() {
   usePageMeta(
     post?.seoTitle ?? "Article — Helix Growth",
     post?.description ?? seo.blogIndex.description,
-    post ? `${SITE_ORIGIN}/blog/${post.slug}` : `${SITE_ORIGIN}/blog`,
+    post ? `${SITE_ORIGIN}/blog/${post.slug}` : null,
     post ? articleLd : undefined,
     post
       ? {
@@ -76,7 +76,7 @@ export function BlogArticle() {
           author: post.author,
           rss: true,
         }
-      : { robots: "noindex", rss: true },
+      : { robots: "noindex, follow" },
   );
 
   if (!post) {
