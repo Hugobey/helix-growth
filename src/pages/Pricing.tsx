@@ -440,7 +440,7 @@ export function Pricing() {
         </div>
       </section>
 
-      <section className="border-t border-ink/10" aria-labelledby="next-title">
+      <section className="border-t border-ink/10 bg-white" aria-labelledby="next-title">
         <div className="mx-auto max-w-page px-6 md:px-10">
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">The engagement</p>

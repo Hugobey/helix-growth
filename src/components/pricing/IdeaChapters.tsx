@@ -107,12 +107,12 @@ export function IdeaChapters() {
         className="flex h-full min-h-[26rem] w-full flex-col overflow-hidden rounded-[1.25rem] border border-ink/10 bg-white p-6 shadow-[0_28px_70px_-40px_rgba(28,25,22,0.55)] md:p-8"
       >
         <div className="flex items-center justify-between gap-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">Product idea</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">Sample · Cove</p>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute">{chapter.n} / 05</p>
         </div>
         <div className="relative mt-6 min-h-0 flex-1 overflow-hidden">
           <Panel chapterId={chapter.id} reduce={Boolean(reduce)} />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/90 to-transparent" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white to-transparent" aria-hidden="true" />
         </div>
       </div>
     </div>
@@ -138,133 +138,121 @@ function Panel({ chapterId, reduce }: { chapterId: string; reduce: boolean }) {
   );
 }
 
-function Rule({ width, tone = "bg-ink/10" }: { width: string; tone?: string }) {
-  return <div className={`h-2.5 rounded-full ${tone} ${width}`} />;
-}
-
-function Continued() {
-  return (
-    <div className="mt-6 space-y-3" aria-hidden="true">
-      <Rule width="w-[88%]" />
-      <Rule width="w-[71%]" />
-      <Rule width="w-[80%]" />
-      <Rule width="w-[44%]" tone="bg-foam" />
-      <Rule width="w-[63%]" tone="bg-ink/5" />
-    </div>
-  );
-}
-
 const panels: Record<string, ReactNode> = {
   opening: (
-    <div className="flex h-full flex-col">
-      <p className="max-w-[16ch] font-display text-[clamp(1.8rem,3vw,2.5rem)] leading-[0.96]">Something in the path is costing you.</p>
-      <p className="mt-4 max-w-[36ch] text-[15px] leading-relaxed text-mute">The change has a name. It sits under the reason, not in front of it.</p>
-      <div className="mt-6 border-l-2 border-accent pl-4">
-        <p className="font-display text-[1.35rem] leading-none">The change stays on the next line.</p>
-      </div>
-      <div className="mt-6 space-y-3" aria-hidden="true">
-        <Rule width="w-[92%]" />
-        <Rule width="w-[78%]" />
-        <Rule width="w-[84%]" />
-        <Rule width="w-[46%]" tone="bg-foam" />
-      </div>
-      <div className="mt-6 space-y-3" aria-hidden="true">
-        <Rule width="w-[70%]" />
-        <Rule width="w-[88%]" />
-        <Rule width="w-[54%]" />
-        <Rule width="w-[76%]" tone="bg-ink/5" />
-      </div>
-      <Continued />
+    <div>
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">Cove · budgeting for two · iOS</p>
+      <p className="mt-3 max-w-[16ch] font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[0.96]">Trials start. The first shared week does not.</p>
+      <p className="mt-4 text-[15px] leading-relaxed">
+        11.4% of installs start a trial. 18% of those trials pay. The paywall promises a month of shared clarity. The trial lasts 3 days, and the first report both partners can see arrives on day 5.
+      </p>
+      <p className="mt-4 border-l-2 border-accent pl-4 text-[15px] leading-snug">Show one shared result before the account, and let the trial cover that week.</p>
+      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4">
+        <Stat label="Installs" value="42,100 / month" />
+        <Stat label="Trial start" value="11.4%" />
+        <Stat label="Trial to paid" value="18%" />
+        <Stat label="Revenue / install" value="$0.84" />
+      </dl>
     </div>
   ),
   proof: (
-    <div className="flex h-full flex-col gap-4">
-      <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">Nearby, then yours</p>
-        <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-mute">Enough to react to. Not a file to develop from.</p>
-        <div className="mt-3 grid grid-cols-3 gap-2" aria-hidden="true">
-          {[
-            "bg-graphite",
-            "bg-tide",
-            "bg-accent",
-          ].map((tone) => (
-            <div key={tone} className="rounded-2xl border border-ink/10 p-2">
-              <div className={`h-10 rounded-xl ${tone}`} />
-              <div className="mt-2 h-2 w-3/4 rounded-full bg-ink/10" />
-              <div className="mt-1.5 h-2 w-1/2 rounded-full bg-foam" />
-            </div>
-          ))}
+    <div>
+      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">Nearby, then Cove</p>
+      <ul className="mt-4 space-y-3 text-[14px] leading-snug">
+        <li><span className="font-medium">Hearth</span> <span className="text-mute">shows last month before it asks for a bank.</span></li>
+        <li><span className="font-medium">North</span> <span className="text-mute">opens on a sample household, then invites the partner.</span></li>
+        <li><span className="font-medium">Ply</span> <span className="text-mute">locks the chart until the annual plan.</span></li>
+      </ul>
+      <div className="mt-5 rounded-2xl border border-dashed border-ink/20 bg-ground p-3">
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-tide">This week, together</p>
+          <span className="rounded-full bg-accent px-3 py-1 text-[12px] text-ink">Start the week</span>
+        </div>
+        <p className="mt-3 font-display text-[1.7rem] leading-none">$640 left</p>
+        <p className="mt-1 text-[13px] text-mute">of $2,400, before either partner connects a bank.</p>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
+          <p className="rounded-xl bg-white px-3 py-2">Alex · rent, groceries</p>
+          <p className="rounded-xl bg-white px-3 py-2 text-mute">Sam · not invited yet</p>
         </div>
       </div>
-      <div className="rounded-2xl border border-dashed border-ink/20 bg-ground p-3" aria-hidden="true">
-        <div className="flex items-center justify-between">
-          <div className="h-2.5 w-16 rounded-full bg-white" />
-          <div className="h-6 w-14 rounded-full bg-accent/80" />
-        </div>
-        <div className="mt-3 grid grid-cols-[1.2fr_0.8fr] gap-2">
-          <div className="h-24 rounded-xl border border-ink/10 bg-white" />
-          <div className="space-y-2">
-            <div className="h-8 rounded-xl bg-white" />
-            <div className="h-14 rounded-xl bg-foam" />
-          </div>
-        </div>
-        <div className="mt-2 h-10 rounded-xl bg-white/70" />
-      </div>
-      <Continued />
     </div>
   ),
   breaks: (
     <div>
-      <p className="max-w-[16ch] font-display text-[clamp(1.7rem,3vw,2.2rem)] leading-[0.96]">The happy path is the easy part.</p>
-      <ul className="mt-6 space-y-3 text-[15px]">
-        <li className="border-l-2 border-accent pl-3">One case the idea did not expect</li>
-        <li className="border-l-2 border-ink/20 pl-3 text-mute">Another, still on the page</li>
-        <li className="border-l-2 border-ink/15 pl-3 text-ink/40">A third, named only far enough to argue</li>
-        <li className="border-l-2 border-ink/10 pl-3 text-ink/25">And the one after that</li>
-        <li className="border-l-2 border-ink/10 pl-3 text-ink/20">A case that depends on the first</li>
+      <p className="max-w-[18ch] font-display text-[clamp(1.55rem,2.4vw,2rem)] leading-[0.96]">The tidy path is one partner, one bank, seven days.</p>
+      <ul className="mt-5 space-y-3 text-[14.5px] leading-snug">
+        <li className="border-l-2 border-accent pl-3">Sam never opens the invite. The shared number stays Alex’s alone.</li>
+        <li className="border-l-2 border-ink/20 pl-3">The second bank fails. The sample week is the only thing they saw.</li>
+        <li className="border-l-2 border-ink/15 pl-3">Annual is the default. The monthly price is a footnote.</li>
+        <li className="border-l-2 border-ink/15 pl-3">Week-two refunds say “didn’t use it,” after the first report.</li>
+        <li className="border-l-2 border-ink/10 pl-3 text-mute">UK direct debit takes 4 days. The 3-day trial has already ended.</li>
       </ul>
-      <Continued />
     </div>
   ),
   signal: (
     <div>
       <div className="flex flex-wrap gap-2">
-        <span className="rounded-full border border-ink/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em]">event</span>
-        <span className="rounded-full border border-ink/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em]">event</span>
-        <span className="rounded-full bg-accent/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">one number</span>
+        <Chip>trial_started</Chip>
+        <Chip>shared_budget_seen</Chip>
+        <Chip hot>trial_converted</Chip>
       </div>
-      <svg className="mt-5 h-16 w-full" viewBox="0 0 320 70" aria-hidden="true">
-        <path d="M4 54 C 48 54, 60 22, 108 24 S 176 52, 214 30 280 12 316 16" fill="none" stroke="#3E6D88" strokeWidth="2.4" strokeLinecap="round" />
-        <circle cx="214" cy="30" r="4" fill="#FF4D1C" />
+      <p className="mt-4 text-[14px] leading-snug text-mute">Trial to paid, same cohort, 14 days later. Last eight weeks.</p>
+      <svg className="mt-3 h-14 w-full" viewBox="0 0 320 56" aria-hidden="true">
+        <path d="M4 40 C 40 40, 52 34, 88 32 S 150 22, 190 24 250 18 316 14" fill="none" stroke="#3E6D88" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="190" cy="24" r="4" fill="#FF4D1C" />
       </svg>
-      <div className="mt-2 divide-y divide-ink/10 border-y border-ink/10" aria-hidden="true">
-        {["w-2/3", "w-1/2", "w-3/4", "w-2/5"].map((width) => (
-          <div key={width} className="flex items-center justify-between py-2.5">
-            <div className={`h-2.5 rounded-full bg-ink/10 ${width}`} />
-            <div className="h-2.5 w-10 rounded-full bg-foam" />
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-mute">The names of those events stay inside the engagement.</p>
-      <Continued />
+      <dl className="mt-2 divide-y divide-ink/10 border-y border-ink/10 text-[14px]">
+        <Row label="shared_budget_seen" value="31% of trials" />
+        <Row label="partner_joined" value="22% of trials" />
+        <Row label="trial_converted" value="18% of trials" />
+        <Row label="refund, week two" value="6.2% of new subs" />
+      </dl>
     </div>
   ),
   wager: (
     <div>
-      <p className="max-w-[14ch] font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[0.96]">If this is right, one part of the funnel moves.</p>
-      <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-mute">Which part, and why that part, is the rest of the page.</p>
-      <div className="mt-6 space-y-3" aria-hidden="true">
-        <div className="h-3 w-[42%] rounded-full bg-ink/10" />
-        <div className="h-3 w-[68%] rounded-full bg-accent" />
+      <p className="max-w-[16ch] font-display text-[clamp(1.7rem,2.6vw,2.25rem)] leading-[0.96]">If the first shared week fits inside the trial, trial-to-paid should move.</p>
+      <p className="mt-4 text-[15px] leading-relaxed">18% of trials pay today. The bet is those same trials, with a week that both people can finish. Not more people starting.</p>
+      <div className="mt-5 space-y-2">
+        <Meter label="Now · 18% pay" width="w-[42%]" tone="bg-ink/15" />
+        <Meter label="The bet · same trials, one full week" width="w-[64%]" tone="bg-accent" />
       </div>
-      <div className="mt-6 space-y-3" aria-hidden="true">
-        <Rule width="w-[90%]" />
-        <Rule width="w-[74%]" />
-        <Rule width="w-[82%]" />
-        <Rule width="w-[48%]" tone="bg-foam" />
-        <Rule width="w-[66%]" tone="bg-ink/5" />
-      </div>
-      <Continued />
+      <p className="mt-5 text-[14px] leading-relaxed text-mute">A rise in trial start is not the win. Revenue per install is $0.84. That figure has to agree before the page calls it a result.</p>
     </div>
   ),
 };
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-tide">{label}</dt>
+      <dd className="mt-1 font-display text-[1.25rem] leading-none">{value}</dd>
+    </div>
+  );
+}
+
+function Chip({ children, hot = false }: { children: string; hot?: boolean }) {
+  return (
+    <span className={`rounded-full px-3 py-1 font-mono text-[11px] tracking-[0.08em] ${hot ? "bg-accent/10 text-accent" : "border border-ink/10"}`}>
+      {children}
+    </span>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 py-2">
+      <dt>{label}</dt>
+      <dd className="text-mute">{value}</dd>
+    </div>
+  );
+}
+
+function Meter({ label, width, tone }: { label: string; width: string; tone: string }) {
+  return (
+    <div>
+      <p className="text-[12px] text-mute">{label}</p>
+      <div className={`mt-1 h-2.5 rounded-full ${tone} ${width}`} />
+    </div>
+  );
+}
