@@ -29,12 +29,12 @@ type Offer = {
   id: string;
   alias: string;
   name: string;
+  kicker: string;
   price: string;
   recommended?: boolean;
   buy: string;
   cta: string;
   href: string;
-  facts: { label: string; value: string }[];
 };
 
 const offers: Offer[] = [
@@ -42,68 +42,32 @@ const offers: Offer[] = [
     id: "diagnose",
     alias: "review",
     name: "Diagnose",
+    kicker: "1–2 working days",
     price: "$350",
     buy: "An external perspective on one part of your product to identify the most important growth opportunities.",
     cta: "Book a Diagnose Call",
     href: diagnoseHref,
-    facts: [
-      { label: "Who designs", value: "Helix Growth provides recommendations and lightweight design direction." },
-      { label: "Who builds", value: "Your team." },
-      { label: "Scope", value: "One growth lever: onboarding, monetization, pricing, or retention." },
-      { label: "Cadence", value: "One focused review." },
-      {
-        label: "A fit if…",
-        value: "You know something could be working better, and you want an experienced external perspective before a larger engagement.",
-      },
-      { label: "Commitment", value: "One-off engagement." },
-    ],
   },
   {
     id: "investigate",
     alias: "sprint",
     name: "Investigate",
+    kicker: "Recommended",
     price: "$2,150",
     recommended: true,
     buy: "A focused investigation into one growth problem, connecting product behavior and data to uncover actionable product opportunities.",
     cta: "Discuss Your Growth Sprint",
     href: investigateHref,
-    facts: [
-      { label: "Who designs", value: "Helix Growth develops structured product ideas, including lightweight Figma concepts." },
-      { label: "Who builds", value: "Your team implements the proposed ideas." },
-      { label: "Scope", value: "One growth lever and its funnel, with analysis across four relevant data dimensions." },
-      { label: "Cadence", value: "One focused engagement over 5–7 working days." },
-      {
-        label: "A fit if…",
-        value: "You have an established product, access to analytics, and a specific growth challenge you want to understand and address.",
-      },
-      { label: "Commitment", value: "One-off engagement." },
-    ],
   },
   {
     id: "transform",
     alias: "advisory",
     name: "Transform",
+    kicker: "30 days",
     price: "$6,750",
     buy: "A comprehensive growth audit connecting your product's main growth levers to uncover opportunities and build a coherent growth strategy.",
     cta: "Discuss Your Growth Audit",
     href: transformHref,
-    facts: [
-      {
-        label: "Who designs",
-        value: "Helix Growth develops structured product ideas and selected Figma concepts, alongside a prioritized growth roadmap.",
-      },
-      { label: "Who builds", value: "Your team implements the proposed ideas." },
-      {
-        label: "Scope",
-        value: "Three growth levers: onboarding and activation, monetization and pricing, and retention and engagement.",
-      },
-      { label: "Cadence", value: "A comprehensive 30-day engagement." },
-      {
-        label: "A fit if…",
-        value: "You want to understand your product's broader growth potential, identify the most important opportunities, and set a direction for the next 90 days.",
-      },
-      { label: "Commitment", value: "One-off engagement." },
-    ],
   },
 ];
 
@@ -374,35 +338,24 @@ export function Pricing() {
           <h2 id="plans-title" className="sr-only">
             Diagnose, Investigate, and Transform
           </h2>
-          <div className="price-grid">
+          <div className="grid items-stretch gap-[0.7rem] lg:grid-cols-3">
             {offers.map((offer) => (
               <article
                 key={offer.id}
                 id={offer.id}
-                className={`price-offer relative scroll-mt-28 ${offer.recommended ? "is-pop" : ""}`}
+                className={`price-offer relative scroll-mt-32 ${offer.recommended ? "is-pop" : ""}`}
               >
                 <span id={offer.alias} className="pointer-events-none absolute left-0 top-0 h-px w-px -translate-y-24" />
-                <div className="price-lead">
-                  <div className="min-h-6">
-                    {offer.recommended ? <p className="price-badge">Recommended</p> : null}
-                  </div>
-                  <h3 className="price-name">{offer.name}</h3>
-                  <p className="price-amount">
-                    <span className="price-figure">{offer.price}</span>
-                  </p>
-                  <p className="price-promise">{offer.buy}</p>
-                  <a className={`price-cta ${offer.recommended ? "is-solid" : ""}`} href={offer.href} target="_blank" rel="noopener noreferrer">
-                    {offer.cta}
-                  </a>
-                </div>
-                <dl className="price-facts">
-                  {offer.facts.map((fact) => (
-                    <div key={fact.label}>
-                      <dt>{fact.label}</dt>
-                      <dd>{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                <p className="price-kicker">{offer.kicker}</p>
+                <h3 className="price-name">{offer.name}</h3>
+                <p className="price-amount">
+                  <span className="price-figure">{offer.price}</span>
+                  <span className="price-cadence">Once</span>
+                </p>
+                <p className="price-promise">{offer.buy}</p>
+                <a className={`price-cta ${offer.recommended ? "is-solid" : ""}`} href={offer.href} target="_blank" rel="noopener noreferrer">
+                  {offer.cta}
+                </a>
               </article>
             ))}
           </div>
