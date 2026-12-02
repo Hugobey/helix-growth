@@ -990,4 +990,42 @@ html .point-mark {
   border-radius: 0 0 1rem 1rem;
 }
 
+.aceternity-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.aceternity-glow::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--glowingeffect-border-width));
+  border-radius: inherit;
+  border: var(--glowingeffect-border-width) solid transparent;
+  background: var(--gradient);
+  background-attachment: fixed;
+  opacity: var(--active);
+  transition: opacity 300ms;
+  -webkit-mask-clip: padding-box, border-box;
+  -webkit-mask-composite: source-in;
+  -webkit-mask-image:
+    linear-gradient(#0000, #0000),
+    conic-gradient(
+      from calc((var(--start) - var(--spread)) * 1deg),
+      #0000 0deg,
+      #fff,
+      #0000 calc(var(--spread) * 2deg)
+    );
+  mask-clip: padding-box, border-box;
+  mask-composite: intersect;
+  mask-image:
+    linear-gradient(#0000, #0000),
+    conic-gradient(
+      from calc((var(--start) - var(--spread)) * 1deg),
+      #0000 0deg,
+      #fff,
+      #0000 calc(var(--spread) * 2deg)
+    );
+}
+
 

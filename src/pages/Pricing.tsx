@@ -1,8 +1,11 @@
 import { useMemo, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { CAL } from "../content";
+import { GlowingEffect } from "../components/aceternity/GlowingEffect";
 import { HelixMark, StrandField } from "../components/Helix";
+import { IdeaChapters } from "../components/pricing/IdeaChapters";
 import { PointIcon } from "../components/PointIcon";
+import { StartPaths } from "../components/pricing/StartPaths";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
 import { pageUrl } from "../lib/site";
@@ -94,28 +97,27 @@ const offerRows: { label: string; diagnose: string; investigate: string; transfo
     investigate: "One growth lever and its funnel, with analysis across four relevant data dimensions.",
     transform: "Three growth levers: onboarding and activation, monetization and pricing, and retention and engagement.",
   },
-  {
-    label: "Cadence",
-    diagnose: "One focused review.",
-    investigate: "One focused engagement over 5–7 working days.",
-    transform: "A comprehensive 30-day engagement.",
-  },
+  // {
+  //   label: "Cadence",
+  //   diagnose: "One focused review.",
+  //   investigate: "One focused engagement over 5–7 working days.",
+  //   transform: "A comprehensive 30-day engagement.",
+  // },
   {
     label: "A fit if…",
     diagnose: "You know something could be working better, and you want an experienced external perspective before a larger engagement.",
     investigate: "You have an established product, access to analytics, and a specific growth challenge you want to understand and address.",
     transform: "You want to understand your product's broader growth potential, identify the most important opportunities, and set a direction for the next 90 days.",
   },
-  {
-    label: "Commitment",
-    diagnose: "One-off engagement.",
-    investigate: "One-off engagement.",
-    transform: "One-off engagement.",
-  },
+  // {
+  //   label: "Commitment",
+  //   diagnose: "One-off engagement.",
+  //   investigate: "One-off engagement.",
+  //   transform: "One-off engagement.",
+  // },
 ];
 
 const comparison: { label: string; diagnose: string; investigate: string; transform: string }[] = [
-  { label: "Price", diagnose: "$350", investigate: "$2,150", transform: "$6,750" },
   { label: "Growth levers", diagnose: "1", investigate: "1", transform: "3" },
   { label: "Product & UX review", diagnose: "Included", investigate: "Included", transform: "Included" },
   { label: "Data dimensions analyzed", diagnose: "0", investigate: "4", transform: "12" },
@@ -138,61 +140,30 @@ const comparison: { label: string; diagnose: string; investigate: string; transf
   { label: "Expected timeframe", diagnose: "1–2 working days", investigate: "5–7 working days", transform: "30 days" },
 ];
 
-const templateFields = [
-  { n: "01", title: "Why", line: "The problem, observation, or opportunity, and why it matters." },
-  { n: "02", title: "What", line: "A clear description of the proposed feature or product change." },
-  { n: "03", title: "Benchmark", line: "Relevant examples from other apps, and what could be adapted." },
-  { n: "04", title: "Figma", line: "A visual representation of the proposed experience." },
-  { n: "05", title: "Edge cases", line: "Important scenarios, exceptions, and product logic." },
-  { n: "06", title: "Tagging plan", line: "The analytics events needed to measure the change." },
-  { n: "07", title: "Data points", line: "One to four metrics or data points to monitor." },
-  { n: "08", title: "Expected impact", line: "The intended outcome, and the reasoning behind it." },
-];
-
-const dimensions: {
-  title: string;
-  icon: string;
-  points: { icon: string; label: string }[];
-}[] = [
+const dimensions: { n: string; title: string; icon: string; line: string }[] = [
   {
+    n: "01",
     title: "Funnel & Time",
     icon: "funnel",
-    points: [
-      { icon: "funnel", label: "Conversion steps and drop-offs." },
-      { icon: "time", label: "Time to activation." },
-      { icon: "span", label: "Time between events." },
-      { icon: "cohort", label: "Cohort progression." },
-    ],
+    line: "Where the path thins, and how long people stay in the thin part.",
   },
   {
+    n: "02",
     title: "Behavior & Engagement",
     icon: "eye",
-    points: [
-      { icon: "layers", label: "Feature adoption." },
-      { icon: "chart", label: "Engagement patterns." },
-      { icon: "path", label: "User behavior." },
-      { icon: "decision", label: "Converters and non-converters." },
-    ],
+    line: "What people who convert do, and what everyone else skips.",
   },
   {
+    n: "03",
     title: "Monetization & Revenue",
     icon: "coin",
-    points: [
-      { icon: "door", label: "Trial-to-paid conversion." },
-      { icon: "coin", label: "Revenue per user." },
-      { icon: "chart", label: "ARPU and LTV." },
-      { icon: "layers", label: "Revenue across segments." },
-    ],
+    line: "Who pays, what they pay, and which segment carries the revenue.",
   },
   {
+    n: "04",
     title: "Segmentation & Context",
     icon: "compass",
-    points: [
-      { icon: "pin", label: "Country." },
-      { icon: "device", label: "Platform." },
-      { icon: "source", label: "Acquisition source." },
-      { icon: "cohort", label: "Cohorts and other segments that matter." },
-    ],
+    line: "The same path, split by country, platform, source, and cohort.",
   },
 ];
 
@@ -498,31 +469,12 @@ export function Pricing() {
               From product insights to actionable ideas.
             </h2>
             <p className="mt-5 max-w-[40rem] text-[1.05rem] leading-relaxed">
-              Finding an opportunity is only the first step. We turn relevant insights into a Notion page your team can understand, evaluate, and implement.
+              Finding an opportunity is only the first step. Each idea becomes a page your team can read, argue with, and decide on. This is the shape of that page, not the page itself.
             </p>
           </Reveal>
-          <article className="notion-page mt-10 max-w-[44rem]">
-            <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-lg border border-ink/10 bg-ground text-ink">
-                <PointIcon name="note" className="h-5 w-5" />
-              </span>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">Notion template</p>
-            </div>
-            <h3 className="mt-5 font-display text-[1.8rem] leading-none">Product idea</h3>
-            <ol className="mt-6 border-t border-ink/10">
-              {templateFields.map((field) => (
-                <li key={field.n} className="grid grid-cols-[2.4rem_minmax(0,1fr)] gap-3 border-b border-ink/10 py-3">
-                  <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-tide">{field.n}</span>
-                  <span>
-                    <span className="block text-[16px] leading-snug">{field.title}</span>
-                    <span className="mt-1 block text-[14px] leading-relaxed text-mute">{field.line}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </article>
+          <IdeaChapters />
           <p className="mt-8 max-w-[44rem] text-[15px] leading-relaxed text-mute">
-            Investigate documents 3–5 ideas in this Notion template. Transform documents 5–10. Diagnose identifies three opportunities and does not include the page. The benchmark belongs to each idea. A paywall idea carries paywall examples. The Figma block is a lightweight concept inside the page. Design detail stays in proportion to the engagement. Your team builds the idea, unless that is agreed separately.
+            Investigate includes 3–5 of these pages. Transform includes 5–10. Diagnose names the opportunities and does not include the page. Your team builds the idea, unless that is agreed separately.
           </p>
         </div>
       </section>
@@ -538,21 +490,18 @@ export function Pricing() {
               These are not four fixed reports, and not a checklist of metrics. The analysis adapts to the growth lever, the business model, and the data you have.
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
             {dimensions.map((item) => (
-              <article key={item.title} className="radius-card border border-ink/10 bg-white p-5">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ground text-ink">
-                  <PointIcon name={item.icon} className="h-6 w-6" />
-                </span>
-                <h3 className="mt-4 font-display text-[1.45rem] leading-none">{item.title}</h3>
-                <ul className="mt-4 space-y-2.5 text-[14px] leading-snug text-mute">
-                  {item.points.map((point) => (
-                    <li key={point.label} className="flex items-start gap-2.5">
-                      <PointIcon name={point.icon} className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
-                      <span>{point.label}</span>
-                    </li>
-                  ))}
-                </ul>
+              <article key={item.title} className="relative h-full rounded-[1.25rem] border border-ink/10 p-2">
+                <GlowingEffect disabled={false} spread={36} proximity={72} inactiveZone={0.15} borderWidth={2} movementDuration={1.4} />
+                <div className="relative flex h-full flex-col rounded-[1rem] bg-white p-6">
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ground text-ink">
+                    <PointIcon name={item.icon} className="h-6 w-6" />
+                  </span>
+                  <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-tide">Lens {item.n}</p>
+                  <h3 className="mt-2 font-display text-[1.7rem] leading-none">{item.title}</h3>
+                  <p className="mt-3 max-w-[36ch] text-[15px] leading-relaxed text-mute">{item.line}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -572,17 +521,7 @@ export function Pricing() {
               Every product is different. You don't need to know which growth lever is holding you back before we talk. We'll help you identify the right starting point based on your product, your challenges, and the data you have available.
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-4 lg:grid-cols-3">
-            {choose.map((item) => (
-              <article key={item.title} className="radius-card border border-ink/10 bg-white p-5 md:p-6">
-                <h3 className="font-display text-[1.45rem] leading-none">{item.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-mute">{item.line}</p>
-              </article>
-            ))}
-          </div>
-          <a className="mt-8 inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-3 text-[15px] text-ink hover:bg-accent-hover" href={unsureHref} target="_blank" rel="noopener noreferrer">
-            Let's find the right approach
-          </a>
+          <StartPaths items={choose} href={unsureHref} />
         </div>
       </section>
 
