@@ -10,7 +10,8 @@ import {
 } from "../content";
 import { usePageMeta } from "../lib/meta";
 import { pageUrl } from "../lib/site";
-import { HelixField, HelixMark, StrandField, useHelixWash } from "../components/Helix";
+import { RevenueField } from "../components/RevenueField";
+import { HelixMark, StrandField, useHelixWash } from "../components/Helix";
 import { PointIcon } from "../components/PointIcon";
 import { PortraitFilm } from "../components/PortraitFilm";
 import { Reveal } from "../components/Reveal";
@@ -30,11 +31,11 @@ export function Home() {
     <main id="main">
       <section ref={heroRef} className="wash-host wash-shift relative overflow-hidden" id="top">
         <StrandField />
-        <div className="relative mx-auto grid max-w-page items-center gap-14 px-6 section-pad md:px-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="relative mx-auto grid max-w-page items-center gap-10 px-6 section-pad md:px-10">
           <Reveal className="min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">Mobile app growth agency</p>
             <h1 className="mt-5 font-display text-[clamp(3.4rem,6.5vw,5.7rem)] leading-[0.9]">
-              Turn your users
+              We turn your users
               <span className="block">into revenue.</span>
             </h1>
             <p className="mt-6 max-w-[40ch] text-[1.12rem] leading-relaxed">
@@ -49,14 +50,7 @@ export function Home() {
               </a>
             </div>
           </Reveal>
-          <div className="hero-aside min-w-0">
-            <div className="relative h-[280px] md:h-[400px]">
-              <HelixField className="absolute inset-0" />
-            </div>
-            <p className="mt-3 max-w-[34ch] font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-mute">
-              Onboarding, monetization, retention. One reading of the product.
-            </p>
-          </div>
+          <RevenueField />
         </div>
       </section>
 
