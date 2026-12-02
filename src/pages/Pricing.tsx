@@ -26,13 +26,12 @@ const pageLd = {
 };
 
 type Offer = {
-  id: string;
+  id: (typeof columns)[number];
   alias: string;
   name: string;
   kicker: string;
   price: string;
   recommended?: boolean;
-  buy: string;
   cta: string;
   href: string;
 };
@@ -44,7 +43,6 @@ const offers: Offer[] = [
     name: "Diagnose",
     kicker: "1–2 working days",
     price: "$350",
-    buy: "An external perspective on one part of your product to identify the most important growth opportunities.",
     cta: "Book a Diagnose Call",
     href: diagnoseHref,
   },
@@ -55,7 +53,6 @@ const offers: Offer[] = [
     kicker: "Recommended",
     price: "$2,150",
     recommended: true,
-    buy: "A focused investigation into one growth problem, connecting product behavior and data to uncover actionable product opportunities.",
     cta: "Discuss Your Growth Sprint",
     href: investigateHref,
   },
@@ -65,13 +62,57 @@ const offers: Offer[] = [
     name: "Transform",
     kicker: "30 days",
     price: "$6,750",
-    buy: "A comprehensive growth audit connecting your product's main growth levers to uncover opportunities and build a coherent growth strategy.",
     cta: "Discuss Your Growth Audit",
     href: transformHref,
   },
 ];
 
 const columns = ["diagnose", "investigate", "transform"] as const;
+
+const offerRows: { label: string; diagnose: string; investigate: string; transform: string }[] = [
+  {
+    label: "What you buy",
+    diagnose: "An external perspective on one part of your product to identify the most important growth opportunities.",
+    investigate: "A focused investigation into one growth problem, connecting product behavior and data to uncover actionable product opportunities.",
+    transform: "A comprehensive growth audit connecting your product's main growth levers to uncover opportunities and build a coherent growth strategy.",
+  },
+  {
+    label: "Who designs",
+    diagnose: "Helix Growth provides recommendations and lightweight design direction.",
+    investigate: "Helix Growth develops structured product ideas, including lightweight Figma concepts.",
+    transform: "Helix Growth develops structured product ideas and selected Figma concepts, alongside a prioritized growth roadmap.",
+  },
+  {
+    label: "Who builds",
+    diagnose: "Your team.",
+    investigate: "Your team implements the proposed ideas.",
+    transform: "Your team implements the proposed ideas.",
+  },
+  {
+    label: "Scope",
+    diagnose: "One growth lever: onboarding, monetization, pricing, or retention.",
+    investigate: "One growth lever and its funnel, with analysis across four relevant data dimensions.",
+    transform: "Three growth levers: onboarding and activation, monetization and pricing, and retention and engagement.",
+  },
+  {
+    label: "Cadence",
+    diagnose: "One focused review.",
+    investigate: "One focused engagement over 5–7 working days.",
+    transform: "A comprehensive 30-day engagement.",
+  },
+  {
+    label: "A fit if…",
+    diagnose: "You know something could be working better, and you want an experienced external perspective before a larger engagement.",
+    investigate: "You have an established product, access to analytics, and a specific growth challenge you want to understand and address.",
+    transform: "You want to understand your product's broader growth potential, identify the most important opportunities, and set a direction for the next 90 days.",
+  },
+  {
+    label: "Commitment",
+    diagnose: "One-off engagement.",
+    investigate: "One-off engagement.",
+    transform: "One-off engagement.",
+  },
+];
 
 const comparison: { label: string; diagnose: string; investigate: string; transform: string }[] = [
   { label: "Price", diagnose: "$350", investigate: "$2,150", transform: "$6,750" },
@@ -338,26 +379,47 @@ export function Pricing() {
           <h2 id="plans-title" className="sr-only">
             Diagnose, Investigate, and Transform
           </h2>
-          <div className="grid items-stretch gap-[0.7rem] lg:grid-cols-3">
-            {offers.map((offer) => (
-              <article
-                key={offer.id}
-                id={offer.id}
-                className={`price-offer relative scroll-mt-32 ${offer.recommended ? "is-pop" : ""}`}
-              >
-                <span id={offer.alias} className="pointer-events-none absolute left-0 top-0 h-px w-px -translate-y-24" />
-                <p className="price-kicker">{offer.kicker}</p>
-                <h3 className="price-name">{offer.name}</h3>
-                <p className="price-amount">
-                  <span className="price-figure">{offer.price}</span>
-                  <span className="price-cadence">Once</span>
-                </p>
-                <p className="price-promise">{offer.buy}</p>
-                <a className={`price-cta ${offer.recommended ? "is-solid" : ""}`} href={offer.href} target="_blank" rel="noopener noreferrer">
-                  {offer.cta}
-                </a>
-              </article>
-            ))}
+          <p className="price-swipe font-mono text-[11px] uppercase tracking-[0.14em] text-mute lg:hidden">Swipe to compare</p>
+          <div className="price-scroll">
+            <table className="price-table">
+              <caption className="sr-only">Diagnose, Investigate, and Transform</caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="sr-only">Offer</span>
+                  </th>
+                  {offers.map((offer) => (
+                    <th key={offer.id} scope="col" className={offer.recommended ? "is-pop" : undefined}>
+                      <article id={offer.id} className={`price-offer relative scroll-mt-32 ${offer.recommended ? "is-pop" : ""}`}>
+                        <span id={offer.alias} className="pointer-events-none absolute left-0 top-0 h-px w-px -translate-y-24" />
+                        <p className="price-kicker">{offer.kicker}</p>
+                        <h3 className="price-name">{offer.name}</h3>
+                        <p className="price-amount">
+                          <span className="price-figure">{offer.price}</span>
+                          <span className="price-cadence">Once</span>
+                        </p>
+                        <p className="price-promise">{offerRows[0][offer.id]}</p>
+                        <a className={`price-cta ${offer.recommended ? "is-solid" : ""}`} href={offer.href} target="_blank" rel="noopener noreferrer">
+                          {offer.cta}
+                        </a>
+                      </article>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {offerRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    {columns.map((key) => (
+                      <td key={key} data-label={row.label} className={key === "investigate" ? "is-pop" : undefined}>
+                        {row[key]}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           <div className="mt-16 md:mt-20">

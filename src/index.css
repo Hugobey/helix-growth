@@ -678,6 +678,76 @@ html .point-mark {
   }
 }
 
+.price-swipe {
+  margin-bottom: 0.75rem;
+}
+
+.price-scroll {
+  margin-top: 0.25rem;
+  overflow-x: auto;
+  container-type: inline-size;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+
+.price-table {
+  width: 100%;
+  min-width: 52rem;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0.7rem 0;
+}
+
+.price-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.price-table th,
+.price-table td {
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.price-table thead th {
+  padding: 0 0 0.85rem;
+  vertical-align: bottom;
+  background: transparent;
+}
+
+.price-table thead th:first-child,
+.price-table tbody th {
+  width: 9.5rem;
+  min-width: 9.5rem;
+}
+
+.price-table tbody th {
+  padding: 1.05rem 0.9rem 1.05rem 0;
+  border-bottom: 1px solid rgba(22, 22, 22, 0.08);
+  color: #5c564f;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.price-table td {
+  padding: 1.05rem 1.15rem;
+  border-bottom: 1px solid rgba(22, 22, 22, 0.08);
+  color: #161616;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.price-table td.is-pop {
+  background: #fff1eb;
+  border-bottom-color: rgba(255, 77, 28, 0.18);
+}
+
 .price-offer {
   display: flex;
   height: 100%;
@@ -685,6 +755,10 @@ html .point-mark {
   padding: 1.15rem 1.15rem 1.05rem;
   border: 1px solid rgba(22, 22, 22, 0.1);
   background: #fff;
+}
+
+.price-table thead th:not(:first-child) {
+  height: 1px;
 }
 
 .price-offer.is-pop {
@@ -785,6 +859,55 @@ html .point-mark {
 
 .price-cta.is-solid:hover {
   background: #000;
+}
+
+@media (max-width: 1023px) {
+  .price-table {
+    width: calc(3 * 100cqi);
+    min-width: calc(3 * 100cqi);
+    table-layout: fixed;
+    border-spacing: 0;
+  }
+
+  .price-table thead th:first-child,
+  .price-table tbody th {
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+    position: static;
+    overflow: hidden;
+  }
+
+  .price-table thead th:not(:first-child),
+  .price-table td {
+    width: 100cqi;
+    min-width: 100cqi;
+    max-width: 100cqi;
+    scroll-snap-align: start;
+    padding-right: 1rem;
+  }
+
+  .price-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #5c564f;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .price-table td.is-pop {
+    padding-left: 0.15rem;
+  }
+
+  .price-table td.is-pop::before {
+    color: #3e6d88;
+  }
 }
 
 .notion-page {
