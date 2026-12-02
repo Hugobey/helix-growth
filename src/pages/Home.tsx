@@ -10,7 +10,7 @@ import {
 } from "../content";
 import { usePageMeta } from "../lib/meta";
 import { pageUrl } from "../lib/site";
-import { RevenueField } from "../components/RevenueField";
+import { HeroField } from "../components/HeroField";
 import { HelixMark, StrandField, useHelixWash } from "../components/Helix";
 import { PointIcon } from "../components/PointIcon";
 import { PortraitFilm } from "../components/PortraitFilm";
@@ -50,7 +50,7 @@ export function Home() {
               </a>
             </div>
           </Reveal>
-          <RevenueField />
+          <HeroField />
         </div>
       </section>
 
