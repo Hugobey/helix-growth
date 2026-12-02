@@ -678,76 +678,6 @@ html .point-mark {
   }
 }
 
-.price-swipe {
-  margin-bottom: 0.75rem;
-}
-
-.price-scroll {
-  margin-top: 0.25rem;
-  overflow-x: auto;
-  container-type: inline-size;
-  -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x mandatory;
-}
-
-.price-table {
-  width: 100%;
-  min-width: 52rem;
-  table-layout: fixed;
-  border-collapse: separate;
-  border-spacing: 0.7rem 0;
-}
-
-.price-table caption {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
-
-.price-table th,
-.price-table td {
-  font-weight: 400;
-  text-align: left;
-  vertical-align: middle;
-}
-
-.price-table thead th {
-  padding: 0 0 1.1rem;
-  vertical-align: bottom;
-  background: transparent;
-}
-
-.price-table thead th:first-child,
-.price-table tbody th {
-  width: 9.5rem;
-  min-width: 9.5rem;
-}
-
-.price-table tbody th {
-  padding: 1.05rem 0.9rem 1.05rem 0;
-  border-bottom: 1px solid rgba(22, 22, 22, 0.08);
-  color: #5c564f;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  text-transform: uppercase;
-}
-
-.price-table td {
-  padding: 1.05rem 1.15rem;
-  border-bottom: 1px solid rgba(22, 22, 22, 0.08);
-  color: #161616;
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.price-table td.is-pop {
-  background: rgba(255, 77, 28, 0.1);
-  border-bottom-color: rgba(255, 77, 28, 0.18);
-}
-
 .price-offer {
   display: flex;
   height: 100%;
@@ -757,20 +687,9 @@ html .point-mark {
   background: #fff;
 }
 
-.price-table thead th:not(:first-child) {
-  height: 1px;
-}
-
 .price-offer.is-pop {
   border-color: rgba(255, 77, 28, 0.34);
   background: #fff1eb;
-}
-
-.price-kicker {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #3e6d88;
 }
 
 .price-name {
@@ -790,29 +709,12 @@ html .point-mark {
   margin-top: 1rem;
 }
 
-.price-figure,
-.price-sentence {
+.price-figure {
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
+  font-size: clamp(2rem, 2.2vw, 2.55rem);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1;
-}
-
-.price-figure {
-  font-size: clamp(2rem, 2.2vw, 2.55rem);
-}
-
-.price-sentence {
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.price-cadence {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #3e6d88;
 }
 
 .price-promise {
@@ -871,49 +773,109 @@ html .point-mark {
   background: #000;
 }
 
-@media (max-width: 1023px) {
-  .price-table {
-    width: calc(3 * 100cqi);
-    min-width: calc(3 * 100cqi);
-    table-layout: fixed;
-    border-spacing: 0;
-  }
+.price-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border-radius: 999px;
+  background: #161616;
+  padding: 0.22rem 0.55rem;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
 
-  .price-table thead th:first-child,
-  .price-table tbody th {
-    width: 0;
-    min-width: 0;
-    max-width: 0;
-    padding: 0;
-    border: 0;
-    font-size: 0;
-    position: static;
-    overflow: hidden;
-  }
+.price-facts {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
 
-  .price-table thead th:not(:first-child),
-  .price-table td {
-    width: 100cqi;
-    min-width: 100cqi;
-    max-width: 100cqi;
-    scroll-snap-align: start;
-    padding-right: 1rem;
-  }
+.price-facts div {
+  display: grid;
+  gap: 0.15rem;
+}
 
-  .price-table td::before {
-    content: attr(data-label);
-    display: block;
-    margin-bottom: 0.35rem;
-    color: #5c564f;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    line-height: 1.35;
-    text-transform: uppercase;
-  }
+.price-facts dt {
+  color: #3e6d88;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
 
-  .price-table td.is-pop::before {
-    color: #3e6d88;
-  }
+.price-facts dd {
+  color: #161616;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.include-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.include-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.include-table th,
+.include-table td {
+  padding: 0.9rem 0.85rem;
+  border-bottom: 1px solid rgba(22, 22, 22, 0.08);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.include-table thead th {
+  padding-top: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom-color: rgba(22, 22, 22, 0.16);
+  font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.include-table thead th:first-child,
+.include-table tbody th {
+  width: 28%;
+  padding-left: 0;
+  color: #5c564f;
+  font-family: Satoshi, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.include-table td {
+  color: #161616;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.include-table .is-pop {
+  background: rgba(255, 77, 28, 0.1);
+}
+
+.include-table thead .is-pop {
+  border-radius: 1rem 1rem 0 0;
+}
+
+.include-table tbody tr:last-child .is-pop {
+  border-bottom-color: transparent;
+  border-radius: 0 0 1rem 1rem;
 }
 
 
