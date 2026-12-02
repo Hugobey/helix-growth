@@ -2,6 +2,7 @@ import { useMemo, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { CAL } from "../content";
 import { HelixMark, StrandField } from "../components/Helix";
+import { PointIcon } from "../components/PointIcon";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
 import { pageUrl } from "../lib/site";
@@ -143,37 +144,50 @@ const templateFields = [
   { n: "08", title: "Expected impact", line: "The intended outcome, and the reasoning behind it." },
 ];
 
-const exampleFields = [
-  { title: "Why", line: "People meet the paywall before they have done the thing the product is for." },
-  { title: "What", line: "Show the first paywall after that action, not before it." },
-  { title: "Benchmark", line: "Two apps that wait for a first success. Adapt the trigger. Do not copy the screen." },
-  { title: "Figma", line: "One lightweight frame of the new moment." },
-  { title: "Edge cases", line: "People who already pay. People who skip the action." },
-  { title: "Tagging plan", line: "paywall_viewed and paywall_converted, with the trigger name on each." },
-  { title: "Data points", line: "Trial-to-paid. Time to the first paywall. Refunds." },
-  { title: "Expected impact", line: "More people see the offer after they understand the product. This is a hypothesis." },
-];
-
-const dimensions = [
+const dimensions: {
+  title: string;
+  icon: string;
+  points: { icon: string; label: string }[];
+}[] = [
   {
-    n: "01",
     title: "Funnel & Time",
-    points: ["Conversion steps and drop-offs.", "Time to activation.", "Time between events.", "Cohort progression."],
+    icon: "funnel",
+    points: [
+      { icon: "funnel", label: "Conversion steps and drop-offs." },
+      { icon: "time", label: "Time to activation." },
+      { icon: "span", label: "Time between events." },
+      { icon: "cohort", label: "Cohort progression." },
+    ],
   },
   {
-    n: "02",
     title: "Behavior & Engagement",
-    points: ["Feature adoption.", "Engagement patterns.", "User behavior.", "Converters and non-converters."],
+    icon: "eye",
+    points: [
+      { icon: "layers", label: "Feature adoption." },
+      { icon: "chart", label: "Engagement patterns." },
+      { icon: "path", label: "User behavior." },
+      { icon: "decision", label: "Converters and non-converters." },
+    ],
   },
   {
-    n: "03",
     title: "Monetization & Revenue",
-    points: ["Trial-to-paid conversion.", "Revenue per user.", "ARPU and LTV.", "Revenue across segments."],
+    icon: "coin",
+    points: [
+      { icon: "door", label: "Trial-to-paid conversion." },
+      { icon: "coin", label: "Revenue per user." },
+      { icon: "chart", label: "ARPU and LTV." },
+      { icon: "layers", label: "Revenue across segments." },
+    ],
   },
   {
-    n: "04",
     title: "Segmentation & Context",
-    points: ["Country.", "Platform.", "Acquisition source.", "Cohorts and other segments that matter."],
+    icon: "compass",
+    points: [
+      { icon: "pin", label: "Country." },
+      { icon: "device", label: "Platform." },
+      { icon: "source", label: "Acquisition source." },
+      { icon: "cohort", label: "Cohorts and other segments that matter." },
+    ],
   },
 ];
 
@@ -223,7 +237,7 @@ const faqGroups: { title: string; items: { q: string; a: ReactNode }[] }[] = [
       },
       {
         q: "What is a Product Idea Template?",
-        a: "A consistent write-up of one opportunity: why it matters, what to change, relevant examples, a lightweight Figma concept, edge cases, a tagging plan, the data points to watch, and the expected impact. Investigate includes 3–5. Transform includes 5–10. Diagnose names three opportunities and does not include the template.",
+        a: "A Notion page for one opportunity: why it matters, what to change, relevant examples, a lightweight Figma concept, edge cases, a tagging plan, the data points to watch, and the expected impact. Investigate includes 3–5. Transform includes 5–10. Diagnose names three opportunities and does not include the template.",
       },
       {
         q: "What does the benchmark include?",
@@ -360,7 +374,7 @@ export function Pricing() {
           <h2 id="plans-title" className="sr-only">
             Diagnose, Investigate, and Transform
           </h2>
-          <div className="grid items-stretch gap-4 lg:grid-cols-3">
+          <div className="price-grid">
             {offers.map((offer) => (
               <article
                 key={offer.id}
@@ -368,14 +382,19 @@ export function Pricing() {
                 className={`price-offer relative scroll-mt-28 ${offer.recommended ? "is-pop" : ""}`}
               >
                 <span id={offer.alias} className="pointer-events-none absolute left-0 top-0 h-px w-px -translate-y-24" />
-                <div className="min-h-6">
-                  {offer.recommended ? <p className="price-badge">Recommended</p> : null}
+                <div className="price-lead">
+                  <div className="min-h-6">
+                    {offer.recommended ? <p className="price-badge">Recommended</p> : null}
+                  </div>
+                  <h3 className="price-name">{offer.name}</h3>
+                  <p className="price-amount">
+                    <span className="price-figure">{offer.price}</span>
+                  </p>
+                  <p className="price-promise">{offer.buy}</p>
+                  <a className={`price-cta ${offer.recommended ? "is-solid" : ""}`} href={offer.href} target="_blank" rel="noopener noreferrer">
+                    {offer.cta}
+                  </a>
                 </div>
-                <h3 className="price-name">{offer.name}</h3>
-                <p className="price-amount">
-                  <span className="price-figure">{offer.price}</span>
-                </p>
-                <p className="price-promise">{offer.buy}</p>
                 <dl className="price-facts">
                   {offer.facts.map((fact) => (
                     <div key={fact.label}>
@@ -384,9 +403,6 @@ export function Pricing() {
                     </div>
                   ))}
                 </dl>
-                <a className={`price-cta ${offer.recommended ? "is-solid" : ""}`} href={offer.href} target="_blank" rel="noopener noreferrer">
-                  {offer.cta}
-                </a>
               </article>
             ))}
           </div>
@@ -461,63 +477,37 @@ export function Pricing() {
 
       <section className="border-t border-ink/10" aria-labelledby="template-title">
         <div className="mx-auto max-w-page px-6 md:px-10">
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-14">
-            <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">Product Idea Template</p>
-              <h2 id="template-title" className="mt-4 max-w-[16ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">
-                From product insights to actionable ideas.
-              </h2>
-              <p className="mt-5 max-w-[38rem] text-[1.05rem] leading-relaxed">
-                Finding an opportunity is only the first step. We turn relevant insights into structured product ideas your team can understand, evaluate, and implement.
-              </p>
-              <ol className="mt-8 border-t border-ink/10">
-                {templateFields.map((field) => (
-                  <li key={field.n} className="grid grid-cols-[2.4rem_minmax(0,1fr)] gap-3 border-b border-ink/10 py-3">
-                    <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-tide">{field.n}</span>
-                    <span>
-                      <span className="block text-[16px] leading-snug">{field.title}</span>
-                      <span className="mt-1 block text-[14px] leading-relaxed text-mute">{field.line}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-
-            <article className="radius-card border border-ink/10 bg-white p-5 md:p-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">Format example</p>
-              <h3 className="mt-3 font-display text-[1.8rem] leading-none">Delay the first paywall.</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-mute">
-                A simplified idea, so the format is visible. Not a client engagement, and not a result.
-              </p>
-              <div className="mt-5 rounded-xl border border-ink/10 bg-surface p-3" aria-hidden="true">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">Figma · one frame</p>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <div className="rounded-lg border border-ink/10 bg-white p-3">
-                    <div className="h-1.5 w-10 rounded-full bg-ink/15" />
-                    <div className="mt-3 h-14 rounded-md bg-ink/5" />
-                    <div className="mt-2 h-6 rounded-md bg-ink/80" />
-                  </div>
-                  <div className="rounded-lg border border-accent/40 bg-white p-3">
-                    <div className="h-1.5 w-14 rounded-full bg-ink/15" />
-                    <div className="mt-3 h-8 rounded-md bg-ink/5" />
-                    <div className="mt-2 h-6 rounded-md bg-accent/20" />
-                    <div className="mt-2 h-6 rounded-md bg-ink" />
-                  </div>
-                </div>
-                <p className="mt-2 text-[12px] leading-snug text-mute">The offer waits until the first success.</p>
-              </div>
-              <dl className="mt-5 border-t border-ink/10">
-                {exampleFields.map((field) => (
-                  <div key={field.title} className="grid gap-1 border-b border-ink/10 py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-tide">{field.title}</dt>
-                    <dd className="text-[14px] leading-relaxed">{field.line}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          </div>
+          <Reveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">Product Idea Template</p>
+            <h2 id="template-title" className="mt-4 max-w-[16ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">
+              From product insights to actionable ideas.
+            </h2>
+            <p className="mt-5 max-w-[40rem] text-[1.05rem] leading-relaxed">
+              Finding an opportunity is only the first step. We turn relevant insights into a Notion page your team can understand, evaluate, and implement.
+            </p>
+          </Reveal>
+          <article className="notion-page mt-10 max-w-[44rem]">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-lg border border-ink/10 bg-ground text-ink">
+                <PointIcon name="note" className="h-5 w-5" />
+              </span>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">Notion template</p>
+            </div>
+            <h3 className="mt-5 font-display text-[1.8rem] leading-none">Product idea</h3>
+            <ol className="mt-6 border-t border-ink/10">
+              {templateFields.map((field) => (
+                <li key={field.n} className="grid grid-cols-[2.4rem_minmax(0,1fr)] gap-3 border-b border-ink/10 py-3">
+                  <span className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-tide">{field.n}</span>
+                  <span>
+                    <span className="block text-[16px] leading-snug">{field.title}</span>
+                    <span className="mt-1 block text-[14px] leading-relaxed text-mute">{field.line}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </article>
           <p className="mt-8 max-w-[44rem] text-[15px] leading-relaxed text-mute">
-            Investigate documents 3–5 ideas in this format. Transform documents 5–10. Diagnose identifies three opportunities and does not include the template. The benchmark belongs to each idea. A paywall idea carries paywall examples. The approach is the same on both offers. Design detail stays in proportion to the engagement. Your team builds the idea, unless that is agreed separately.
+            Investigate documents 3–5 ideas in this Notion template. Transform documents 5–10. Diagnose identifies three opportunities and does not include the page. The benchmark belongs to each idea. A paywall idea carries paywall examples. The Figma block is a lightweight concept inside the page. Design detail stays in proportion to the engagement. Your team builds the idea, unless that is agreed separately.
           </p>
         </div>
       </section>
@@ -535,12 +525,17 @@ export function Pricing() {
           </Reveal>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {dimensions.map((item) => (
-              <article key={item.n} className="radius-card border border-ink/10 bg-white p-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">{item.n}</p>
-                <h3 className="mt-3 font-display text-[1.45rem] leading-none">{item.title}</h3>
-                <ul className="mt-4 space-y-1.5 text-[14px] leading-snug text-mute">
+              <article key={item.title} className="radius-card border border-ink/10 bg-white p-5">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ground text-ink">
+                  <PointIcon name={item.icon} className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 font-display text-[1.45rem] leading-none">{item.title}</h3>
+                <ul className="mt-4 space-y-2.5 text-[14px] leading-snug text-mute">
                   {item.points.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={point.label} className="flex items-start gap-2.5">
+                      <PointIcon name={point.icon} className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                      <span>{point.label}</span>
+                    </li>
                   ))}
                 </ul>
               </article>

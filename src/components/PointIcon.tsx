@@ -23,7 +23,10 @@ type IconName =
   | "flag"
   | "alert"
   | "eye"
-  | "pencil";
+  | "pencil"
+  | "pin"
+  | "device"
+  | "span";
 
 const benefitIcons: Record<string, IconName> = {
   "Understand what's holding your app back.": "search",
@@ -221,6 +224,25 @@ const paths: Record<string, ReactNode> = {
     <>
       <path d="M13.2 6.2 17.8 10.8" />
       <path d="M4.5 19.5 6 14.2 15.6 4.6a1.6 1.6 0 0 1 2.3 0l1.5 1.5a1.6 1.6 0 0 1 0 2.3L9.8 18.4 4.5 19.5Z" />
+    </>
+  ),
+  pin: (
+    <>
+      <path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10Z" />
+      <circle cx="12" cy="11" r="2" />
+    </>
+  ),
+  device: (
+    <>
+      <rect x="8" y="3.5" width="8" height="17" rx="2" />
+      <path d="M11 17.2h2" />
+    </>
+  ),
+  span: (
+    <>
+      <path d="M6 12h12" />
+      <path d="M6 8.5v7" />
+      <path d="M18 8.5v7" />
     </>
   ),
 };
