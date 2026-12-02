@@ -437,6 +437,7 @@ export type Plan = {
   name: string;
   kicker: string;
   price: string;
+  cadence: string;
   priceSize: "figure" | "sentence";
   position: string;
   benefits: string[];
@@ -452,6 +453,7 @@ export const plans: Plan[] = [
     name: "App Growth Review",
     kicker: "One working day",
     price: "$350",
+    cadence: "Once",
     priceSize: "figure",
     position: "Get an expert perspective on what's holding your app back.",
     benefits: [
@@ -468,6 +470,7 @@ export const plans: Plan[] = [
     name: "Growth Sprint",
     kicker: "Recommended",
     price: "$2,000",
+    cadence: "Once",
     priceSize: "figure",
     position: "Find your next growth opportunity. Build a strategy to capture it.",
     benefits: [
@@ -486,6 +489,7 @@ export const plans: Plan[] = [
     name: "Growth Advisory",
     kicker: "Monthly",
     price: "Let's discuss your needs.",
+    cadence: "Monthly",
     priceSize: "sentence",
     position: "Keep making better growth decisions.",
     benefits: [

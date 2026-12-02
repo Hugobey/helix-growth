@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { CAL_SPRINT, plans, pricingFaqs } from "../content";
+import { CAL_SPRINT, outOfScope, plans, pricingFaqs } from "../content";
 import { HelixMark, StrandField } from "../components/Helix";
-import { iconForLine, PointIcon } from "../components/PointIcon";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
 import { pageUrl } from "../lib/site";
@@ -36,6 +35,33 @@ const clientProvides = [
   "Business context and goals.",
 ];
 
+const compareRows: { label: string; review: string; sprint: string; advisory: string }[] = [
+  {
+    label: "Time",
+    review: "One working day",
+    sprint: "About seven days",
+    advisory: "Month to month",
+  },
+  {
+    label: "You leave with",
+    review: "The bottlenecks and the opportunities that deserve attention first.",
+    sprint: "A clear direction for the next 90 days.",
+    advisory: "Guidance that keeps that direction current.",
+  },
+  {
+    label: "What it is not",
+    review: "Not a full audit, and not an implementation.",
+    sprint: "Not a build. Your team ships the changes.",
+    advisory: "Not a development retainer. No fixed monthly price.",
+  },
+  {
+    label: "Best when",
+    review: "You want an outside read before a longer engagement.",
+    sprint: "The app is live, has users, and already earns.",
+    advisory: "You want that read to continue.",
+  },
+];
+
 export function Pricing() {
   const jsonLd = useMemo(() => pageLd, []);
   usePageMeta(
@@ -66,42 +92,57 @@ export function Pricing() {
 
       <section id="plans" className="scroll-mt-[118px] mx-auto max-w-page px-6 pb-8 pt-8 md:px-10 md:pt-12" aria-labelledby="plans-title">
         <h2 id="plans-title" className="sr-only">Pricing comparison</h2>
-        <div className="grid items-stretch gap-5 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <article
-              id={plan.id}
-              key={plan.id}
-              data-plan={plan.id}
-              className={`flex scroll-mt-32 flex-col px-6 py-8 md:px-8 md:py-10 ${plan.recommended ? "order-first border-2 border-ink bg-surface lg:order-none" : "border border-ink/15 bg-ground"}`}
-            >
-              <p className="min-h-6 font-mono text-[11px] uppercase tracking-[0.16em] text-tide">{plan.kicker}</p>
-              <h3 className="mt-6 font-display text-[2rem] leading-none">{plan.name}</h3>
-              <p className={`mt-8 flex min-h-[5.75rem] items-end font-display ${plan.priceSize === "figure" ? "text-[3.35rem] leading-[0.95]" : "text-[1.85rem] leading-[1.08]"}`}>
-                {plan.price}
-              </p>
-              <p className="mt-5 min-h-[4.75rem] text-[16px] leading-snug">{plan.position}</p>
-              <ul className="mt-8 flex-1 border-t border-ink/10">
-                {plan.benefits.map((item) => (
-                  <li key={item} className="flex items-start gap-3 border-b border-ink/10 py-3 text-[15px] leading-snug">
-                    <PointIcon name={iconForLine(item)} className="point-icon mt-0.5 h-[1.15rem] w-[1.15rem] shrink-0 text-accent" />
-                    <span>{item}</span>
-                  </li>
+        <p className="price-swipe font-mono text-[11px] uppercase tracking-[0.14em] text-mute lg:hidden">Swipe to compare</p>
+        <div className="price-scroll">
+          <table className="price-table">
+            <caption className="sr-only">App Growth Review, Growth Sprint, and Growth Advisory</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span className="sr-only">Offer</span></th>
+                {plans.map((plan) => (
+                  <th key={plan.id} scope="col" className={plan.recommended ? "is-pop" : undefined}>
+                    <div id={plan.id} data-plan={plan.id} className={`price-offer scroll-mt-32 ${plan.recommended ? "is-pop" : ""}`}>
+                      <p className="price-kicker">{plan.kicker}</p>
+                      <h3 className="price-name">{plan.name}</h3>
+                      <p className="price-amount">
+                        <span className={plan.priceSize === "figure" ? "price-figure" : "price-sentence"}>{plan.price}</span>
+                        {plan.priceSize === "figure" && <span className="price-cadence">{plan.cadence}</span>}
+                      </p>
+                      <p className="price-promise">{plan.position}</p>
+                      <a
+                        className={`price-cta ${plan.recommended ? "is-solid" : ""}`}
+                        href={plan.href}
+                        {...(plan.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      >
+                        {plan.cta}
+                      </a>
+                    </div>
+                  </th>
                 ))}
-              </ul>
-              <a
-                className={`mt-10 inline-flex min-h-11 items-center justify-center rounded-md px-4 py-3 text-center text-[15px] ${plan.recommended ? "bg-accent text-ink hover:bg-accent-hover" : plan.id === "review" ? "bg-ink text-ground" : "border border-ink"}`}
-                href={plan.href}
-                {...(plan.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              >
-                {plan.cta}
-              </a>
-            </article>
-          ))}
+              </tr>
+            </thead>
+            <tbody>
+              {compareRows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {plans.map((plan) => (
+                    <td key={plan.id} data-label={row.label} className={plan.recommended ? "is-pop" : undefined}>{row[plan.id]}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <p className="mt-8 max-w-[40rem] text-[15px] leading-relaxed text-mute">
           The review is not a full audit. The sprint does not include building the recommended changes. Advisory has no fixed monthly price.{" "}
           <Link className="text-ink underline decoration-ink/30 underline-offset-4" to="/growth-sprint">The Growth Sprint is described here.</Link>
         </p>
+        <ul className="mt-6 max-w-[40rem] space-y-1">
+          {outOfScope.map((item) => (
+            <li key={item} className="text-[14px] text-mute">Outside every engagement: {item}.</li>
+          ))}
+        </ul>
+        <p className="mt-4 text-[14px] text-mute">An NDA on every engagement. Invoices in USD, EUR, or GBP.</p>
       </section>
 
       <section id="fit" className="scroll-mt-[118px] border-t border-ink/10">
@@ -120,7 +161,7 @@ export function Pricing() {
               <li key={item} className="border-b border-ink/10 py-3 text-[16px] leading-snug">{item}</li>
             ))}
           </ul>
-          <div className="mt-10 max-w-[40rem] border-t-4 border-ink bg-surface p-6 md:p-8">
+          <div className="radius-card mt-10 max-w-[40rem] border border-ink/10 bg-surface p-6 md:p-8">
             <h3 className="font-display text-[1.7rem] leading-none">You can also opt for the App Growth Review.</h3>
             <p className="mt-4 text-[16px] leading-relaxed">
               Indie developers and small app businesses, and founders who are not ready for a full growth engagement, get more from the one-day review. It is $350, it takes no more than one working day, and it is a focused read of where growth is being lost. It is not a comprehensive audit.
@@ -140,7 +181,7 @@ export function Pricing() {
               What happens next?
             </h2>
           </Reveal>
-          <ol className="mt-12 grid gap-px bg-ink/10 lg:grid-cols-3">
+          <ol className="radius-card mt-12 grid gap-px overflow-hidden bg-ink/10 lg:grid-cols-3">
             {nextSteps.map((step) => (
               <li key={step.n} className="bg-surface p-6 md:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">{step.n}</p>
@@ -173,7 +214,7 @@ export function Pricing() {
           <h2 id="case-title" className="mt-4 max-w-[16ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">
             Strategy showed up in the sequence.
           </h2>
-          <article className="mt-10 grid gap-8 border border-ink/10 p-6 md:grid-cols-[0.7fr_1.3fr] md:p-10">
+          <article className="radius-card mt-10 grid gap-8 border border-ink/10 p-6 md:grid-cols-[0.7fr_1.3fr] md:p-10">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">Prose · Onboarding</p>
               <p className="mt-4 font-display text-[clamp(3rem,6vw,4.6rem)] leading-[0.86] text-accent">+34%</p>

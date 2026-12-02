@@ -5,16 +5,13 @@ import {
   clients,
   fitNo,
   fitYes,
-  outOfScope,
-  plans,
   results,
   signals,
 } from "../content";
 import { usePageMeta } from "../lib/meta";
 import { pageUrl } from "../lib/site";
-import { OfferArt } from "../components/Glyphs";
 import { HelixField, HelixMark, StrandField, useHelixWash } from "../components/Helix";
-import { iconForLine, PointIcon } from "../components/PointIcon";
+import { PointIcon } from "../components/PointIcon";
 import { PortraitFilm } from "../components/PortraitFilm";
 import { Reveal } from "../components/Reveal";
 
@@ -28,7 +25,6 @@ export function Home() {
   );
 
   const heroRef = useHelixWash<HTMLElement>();
-  const offerRef = useHelixWash<HTMLElement>();
 
   return (
     <main id="main">
@@ -168,11 +164,11 @@ export function Home() {
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">Who we work with</p>
             <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(2.5rem,5vw,4.2rem)] leading-[0.96]">
-              We're selective.
+              We don't work with everyone.
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-4 lg:grid-cols-2">
-            <article className="border-t-4 border-tide bg-surface p-7 md:p-10">
+            <article className="fit-card border-t-4 border-tide bg-surface p-7 md:p-10">
               <h3 className="font-display text-[1.85rem] leading-none">We're a good fit if...</h3>
               <ul className="mt-8 space-y-4">
                 {fitYes.map((line) => (
@@ -183,7 +179,7 @@ export function Home() {
                 ))}
               </ul>
             </article>
-            <article className="on-graphite border-t-4 border-accent bg-graphite p-7 text-ground md:p-10">
+            <article className="fit-card on-graphite border-t-4 border-accent bg-graphite p-7 text-ground md:p-10">
               <h3 className="font-display text-[1.85rem] leading-none">We're probably not a fit if...</h3>
               <ul className="mt-8 space-y-4">
                 {fitNo.map((line) => (
@@ -195,64 +191,6 @@ export function Home() {
               </ul>
             </article>
           </div>
-        </div>
-      </section>
-
-      <section ref={offerRef} className="wash-host relative scroll-mt-24 overflow-hidden bg-ground" id="engagements">
-        <StrandField />
-        <div className="relative mx-auto max-w-page px-6 section-pad md:px-10">
-          <Reveal className="editorial-lead">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute">Three ways to work together</p>
-            <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(2.4rem,4.5vw,3.8rem)] leading-[0.98]">
-              A review, a sprint, or a continuing partner.
-            </h2>
-            <p className="mt-5 max-w-[36rem] text-[1.05rem] leading-relaxed">
-              <Link className="underline decoration-ink/30 underline-offset-4" to="/pricing">Compare the three on the pricing page.</Link>
-            </p>
-          </Reveal>
-          <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-3">
-            {plans.map((plan) => (
-              <article
-                id={plan.id}
-                key={plan.id}
-                data-plan={plan.id}
-                className={`flex scroll-mt-28 flex-col p-6 md:p-8 ${plan.recommended ? "on-graphite bg-graphite text-ground" : "border border-ink/10 bg-surface"}`}
-              >
-                {plan.id === "review" && <span id="audit" />}
-                <OfferArt name={plan.id} />
-                <p className={`font-mono text-[11px] uppercase tracking-[0.16em] ${plan.recommended ? "text-foam" : "text-mute"}`}>{plan.kicker}</p>
-                <h3 className="mt-3 font-display text-[2.1rem] leading-none">{plan.name}</h3>
-                <p className={`mt-4 font-display leading-[1.05] ${plan.priceSize === "figure" ? "text-[2.4rem]" : "text-[1.7rem]"}`}>{plan.price}</p>
-                <p className="mt-4 text-[17px] leading-snug">{plan.position}</p>
-                <ul className={`mt-6 border-t ${plan.recommended ? "border-white/15" : "border-ink/10"}`}>
-                  {plan.benefits.map((item) => (
-                    <li key={item} className={`flex items-start gap-3 border-b py-2.5 text-[14px] leading-snug ${plan.recommended ? "border-white/15" : "border-ink/10"}`}>
-                      <PointIcon name={iconForLine(item)} className="point-icon mt-0.5 h-[1.15rem] w-[1.15rem] shrink-0 text-accent" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className={`mt-4 text-[13px] leading-snug ${plan.recommended ? "text-foam" : "text-mute"}`}>
-                  {plan.id === "review" && "A focused review. Not a full audit, and not an implementation."}
-                  {plan.id === "sprint" && "A strategy engagement of about seven days. Your team builds the changes."}
-                  {plan.id === "advisory" && "Ongoing guidance. Not a development retainer. No monthly price until we scope it."}
-                </p>
-                <a
-                  className={`mt-auto inline-flex min-h-11 items-center justify-center rounded-md px-4 py-3 text-center text-[15px] ${plan.recommended ? "bg-accent text-ink hover:bg-accent-hover" : plan.id === "review" ? "bg-ink text-ground" : "border border-ink"}`}
-                  href={plan.href}
-                  {...(plan.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                >
-                  {plan.cta}
-                </a>
-              </article>
-            ))}
-          </div>
-          <ul className="mt-8 grid gap-2 md:grid-cols-3">
-            {outOfScope.map((item) => (
-              <li key={item} className="text-[14px] text-mute">Outside every engagement: {item}.</li>
-            ))}
-          </ul>
-          <p className="mt-4 text-[14px] text-mute">An NDA on every engagement. Invoices in USD, EUR, or GBP.</p>
         </div>
       </section>
 
@@ -270,9 +208,9 @@ export function Home() {
             <a className="inline-flex min-h-11 items-center rounded-md bg-accent px-5 py-3 text-[15px] text-ink hover:bg-accent-hover" href={CAL} target="_blank" rel="noopener noreferrer">
               Let's grow your app
             </a>
-            <a className="text-[15px] text-ground underline decoration-white/30 underline-offset-4" href="#review">
+            <Link className="text-[15px] text-ground underline decoration-white/30 underline-offset-4" to="/pricing#review">
               Or the $350 review
-            </a>
+            </Link>
           </div>
         </div>
       </section>
