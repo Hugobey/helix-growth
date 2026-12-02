@@ -714,7 +714,7 @@ html .point-mark {
 }
 
 .price-table thead th {
-  padding: 0 0 0.85rem;
+  padding: 0 0 1.35rem;
   vertical-align: bottom;
   background: transparent;
 }
@@ -736,25 +736,32 @@ html .point-mark {
 }
 
 .price-table td {
-  padding: 1.05rem 1.15rem;
+  padding: 1.2rem 1.15rem;
   border-bottom: 1px solid rgba(22, 22, 22, 0.08);
   color: #161616;
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.45;
 }
 
 .price-table td.is-pop {
   background: #fff1eb;
-  border-bottom-color: rgba(255, 77, 28, 0.18);
+  border-bottom-color: rgba(228, 87, 46, 0.16);
+}
+
+.price-table tbody tr:last-child td.is-pop {
+  border-bottom-color: transparent;
+  border-radius: 0 0 1.15rem 1.15rem;
 }
 
 .price-offer {
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding: 1.15rem 1.15rem 1.05rem;
-  border: 1px solid rgba(22, 22, 22, 0.1);
+  padding: 1.45rem 1.35rem 1.25rem;
+  border: 1px solid rgba(22, 22, 22, 0.08);
+  border-radius: 1.5rem;
   background: #fff;
+  box-shadow: 0 18px 44px -32px rgba(28, 25, 22, 0.55);
 }
 
 .price-table thead th:not(:first-child) {
@@ -762,8 +769,9 @@ html .point-mark {
 }
 
 .price-offer.is-pop {
-  border-color: rgba(255, 77, 28, 0.34);
+  border-color: rgba(228, 87, 46, 0.28);
   background: #fff1eb;
+  box-shadow: none;
 }
 
 .price-kicker {
@@ -774,9 +782,9 @@ html .point-mark {
 }
 
 .price-name {
-  margin-top: 0.85rem;
+  margin-top: 0.95rem;
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
-  font-size: 1.65rem;
+  font-size: clamp(1.7rem, 2vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -792,10 +800,10 @@ html .point-mark {
 
 .price-figure {
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
-  font-size: clamp(2rem, 2.2vw, 2.55rem);
+  font-size: clamp(2.7rem, 3.2vw, 3.25rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
 }
 
 .price-cadence {
@@ -806,10 +814,10 @@ html .point-mark {
 }
 
 .price-promise {
-  margin-top: 0.75rem;
-  margin-bottom: 1rem;
-  font-size: 15px;
-  line-height: 1.4;
+  margin-top: 0.95rem;
+  margin-bottom: 1.35rem;
+  font-size: 15.5px;
+  line-height: 1.45;
 }
 
 .price-cta {
@@ -978,7 +986,7 @@ html .point-mark {
 }
 
 .include-table .is-pop {
-  background: rgba(255, 77, 28, 0.1);
+  background: #fff1eb;
 }
 
 .include-table thead .is-pop {

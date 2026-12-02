@@ -1,5 +1,4 @@
-import { useMemo, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useMemo } from "react";
 import { CAL } from "../content";
 import { GlowingEffect } from "../components/aceternity/GlowingEffect";
 import { HelixMark, StrandField } from "../components/Helix";
@@ -182,118 +181,34 @@ const choose = [
   },
 ];
 
-const faqGroups: { title: string; items: { q: string; a: ReactNode }[] }[] = [
+const nextSteps = [
+  "We meet to hear about your problems and present our first findings.",
+  "We send you the first invoice. Once paid, we start working.",
+  "You access a dedicated hub we create for you.",
+];
+
+const needs = ["App access.", "Analytics access or data export.", "Experiment history.", "Business context and goals."];
+
+const faq = [
   {
-    title: "Choosing an offer",
-    items: [
-      {
-        q: "What's the difference between Diagnose, Investigate, and Transform?",
-        a: "Diagnose is an outside read of one growth lever: three opportunities and lightweight design direction. Investigate spends 5–7 working days on one problem and documents 3–5 product ideas. Transform covers three levers over 30 days, documents 5–10 ideas, and adds a 90-day roadmap. Your team implements in every case.",
-      },
-      {
-        q: "How do I know which offer is right for my app?",
-        a: "Diagnose fits when you want a perspective before a larger engagement. Investigate fits when you already know the problem and can share analytics. Transform fits when you want the main levers read together. If you are unsure, book a call. You do not need to name the lever first.",
-      },
-      {
-        q: "Can I start with Diagnose and move to Investigate later?",
-        a: "Yes. Each offer stands on its own. A Diagnose can lead into Investigate or Transform. Neither step is required.",
-      },
-    ],
+    q: "What's the difference between Diagnose, Investigate, and Transform?",
+    a: "Diagnose is a short outside read of one part of the product. Investigate goes deeper on one growth problem. Transform reads the main growth levers together and adds a roadmap. Your team builds the changes in every case.",
   },
   {
-    title: "Scope and methodology",
-    items: [
-      {
-        q: "What do you mean by a growth lever?",
-        a: "A part of the product where growth is won or lost. The three we use are onboarding and activation, monetization and pricing, and retention and engagement. Diagnose and Investigate take one. Transform takes all three.",
-      },
-      {
-        q: "What are the four data dimensions?",
-        a: "Four lenses on a growth problem: funnel and time, behavior and engagement, monetization and revenue, and segmentation and context. They are not four fixed reports. Investigate applies them to one lever. Transform applies them across three levers, which is up to 12 workstreams. The metrics follow your model and the data you actually have.",
-      },
-      {
-        q: "What is a Product Idea Template?",
-        a: "A Notion page for one opportunity: why it matters, what to change, relevant examples, a lightweight Figma concept, edge cases, a tagging plan, the data points to watch, and the expected impact. Investigate includes 3–5. Transform includes 5–10. Diagnose names three opportunities and does not include the template.",
-      },
-      {
-        q: "What does the benchmark include?",
-        a: "Examples from other apps that relate to that specific idea, plus what could be adapted. A paywall idea might include two paywalls. The benchmark sits inside the Product Idea Template. It is not a separate competitive report. Investigate and Transform use the same approach. The difference is how many ideas are documented.",
-      },
-      {
-        q: "How many product ideas will I receive?",
-        a: "Diagnose identifies three growth opportunities, without the full template. Investigate documents 3–5 ideas. Transform documents 5–10. Design detail stays in proportion to the engagement and the opportunity. These are proposed product changes. Helix does not build, launch, or validate them as experiments.",
-      },
-    ],
+    q: "How do I choose?",
+    a: "Diagnose fits when you want a perspective before a larger engagement. Investigate fits when you already know the problem. Transform fits when you want the bigger picture. If you are unsure, book a call. You do not need to name the offer first, and a smaller engagement can lead into a larger one later.",
   },
   {
-    title: "Data and access",
-    items: [
-      {
-        q: "Do I need analytics installed?",
-        a: "Diagnose can start from the product itself. Investigate and Transform are built around product behavior and data, so they are much more useful when analytics already exist. If tracking is missing, we say which questions the data cannot answer.",
-      },
-      {
-        q: "Which analytics tools do you work with?",
-        a: (
-          <>
-            Amplitude, RevenueCat, PostHog, Mixpanel, Heap, and Contentsquare can all support a question. None of them is required. We use the stack you already trust.{" "}
-            <Link className="text-ink underline decoration-ink/30 underline-offset-4" to="/methodology">
-              The method page lists them.
-            </Link>
-          </>
-        ),
-      },
-      {
-        q: "What happens if my tracking is incomplete?",
-        a: "We separate what can still be assessed from the product and the data that exists, and what cannot be reliably concluded. We do not fill the gaps with invented numbers. Installing a new analytics tool is not part of these offers.",
-      },
-      {
-        q: "What data access do you need?",
-        a: "A way into the product. Analytics access, or an export, when the offer includes data analysis. Monetization data when the question is revenue. Access is agreed before the work starts. An NDA is available.",
-      },
-    ],
+    q: "Do you build the product?",
+    a: "No, unless that is agreed separately. Helix finds the opportunities and writes them up. Your team decides what to ship.",
   },
   {
-    title: "Design and implementation",
-    items: [
-      {
-        q: "Does the engagement include Figma designs?",
-        a: "Diagnose includes lightweight design direction. Investigate and Transform include Figma concepts inside the product ideas. The level of detail stays proportionate to the engagement and the opportunity. These are not production-ready designs, and this is not a full product redesign.",
-      },
-      {
-        q: "Do you implement the proposed ideas?",
-        a: "No, unless that is agreed separately. Helix provides the analysis, the opportunities, the Product Idea Templates where they are included, the lightweight concepts, the edge cases, the tagging recommendations, and the roadmap on Transform. Your team handles development and implementation.",
-      },
-      {
-        q: "What is included in the tagging plan?",
-        a: "The analytics events needed to measure the proposed change. It is a recommendation inside each Product Idea Template. It is not instrumentation built inside your analytics tool.",
-      },
-      {
-        q: "What happens after the engagement?",
-        a: "You get the Loom walkthrough and the written work. Your team decides what to build. A later offer is optional. We do not stay on to ship the changes or to run them as experiments.",
-      },
-    ],
+    q: "What if our data is incomplete?",
+    a: "We work with the product and the analytics you already have. Where the tracking cannot support a conclusion, we say so. We do not fill the gaps with invented numbers.",
   },
   {
-    title: "Logistics",
-    items: [
-      {
-        q: "How long does each offer take?",
-        a: "Diagnose takes 1–2 working days. Investigate takes 5–7 working days. Transform takes 30 days.",
-      },
-      {
-        q: "What do you need from me to get started?",
-        a: "The product, the question you already have, and access to the analytics that exist. For Investigate and Transform, a view of the relevant funnel. Invoices can be in USD, EUR, or GBP. An NDA is available on every engagement.",
-      },
-      {
-        q: "Can we adapt the scope to my product?",
-        a: "The published scope is the default. A different lever, or a different cut of the work, can be discussed on the call. A Diagnose does not quietly become a Transform.",
-      },
-      {
-        q: "Are results guaranteed?",
-        a: "No. A product idea is a proposed change and a reason to consider it. It is not a promise that revenue will move.",
-      },
-    ],
+    q: "Are results guaranteed?",
+    a: "No. The work is a reasoned recommendation. It is not a promise that revenue will move.",
   },
 ];
 
@@ -438,7 +353,7 @@ export function Pricing() {
                     {offers.map((offer) => (
                       <div
                         key={offer.id}
-                        className={`grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3 rounded-lg px-2 py-1.5 ${offer.recommended ? "bg-[rgba(255,77,28,0.10)]" : ""}`}
+                        className={`grid grid-cols-[7.25rem_minmax(0,1fr)] items-baseline gap-3 rounded-lg px-2 py-1.5 ${offer.recommended ? "bg-[#fff1eb]" : ""}`}
                       >
                         <dt className="text-[13px] text-mute">{offer.name}</dt>
                         <dd className="text-[15px] leading-snug">
@@ -525,32 +440,55 @@ export function Pricing() {
         </div>
       </section>
 
+      <section className="border-t border-ink/10" aria-labelledby="next-title">
+        <div className="mx-auto max-w-page px-6 md:px-10">
+          <Reveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">The engagement</p>
+            <h2 id="next-title" className="mt-4 max-w-[12ch] font-display text-[clamp(2.6rem,5vw,4.2rem)] leading-[0.94]">
+              What happens next?
+            </h2>
+          </Reveal>
+          <ol className="mt-10 grid overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white md:grid-cols-3">
+            {nextSteps.map((step, index) => (
+              <li
+                key={step}
+                className="border-ink/10 px-6 py-8 md:px-8 md:py-10 [&:not(:last-child)]:border-b md:[&:not(:last-child)]:border-b-0 md:[&:not(:last-child)]:border-r"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">{String(index + 1).padStart(2, "0")}</p>
+                <p className="mt-5 font-display text-[clamp(1.45rem,2.1vw,1.9rem)] leading-[1.08]">{step}</p>
+              </li>
+            ))}
+          </ol>
+          <h3 className="mt-16 font-display text-[clamp(1.7rem,2.6vw,2.15rem)] leading-none">What we need from you</h3>
+          <ul className="mt-6 max-w-[36rem] border-t border-ink/10">
+            {needs.map((item) => (
+              <li key={item} className="border-b border-ink/10 py-4 text-[1.05rem]">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section id="faq" className="scroll-mt-[118px] border-t border-ink/10">
         <div className="mx-auto max-w-page px-6 md:px-10">
           <h2 className="max-w-[12ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">Questions before you book.</h2>
-          <div className="mt-10 max-w-[44rem]">
-            {faqGroups.map((group) => (
-              <div key={group.title} className="mt-10 first:mt-0">
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">{group.title}</h3>
-                <div className="mt-3 border-t border-ink/10">
-                  {group.items.map((item) => (
-                    <details key={item.q} className="group border-b border-ink/10 py-4">
-                      <summary className="cursor-pointer list-none text-[1.05rem] leading-snug [&::-webkit-details-marker]:hidden">
-                        <span className="flex items-start justify-between gap-6">
-                          {item.q}
-                          <span className="mt-1 font-mono text-[12px] text-mute group-open:hidden" aria-hidden="true">
-                            +
-                          </span>
-                          <span className="mt-1 hidden font-mono text-[12px] text-mute group-open:inline" aria-hidden="true">
-                            –
-                          </span>
-                        </span>
-                      </summary>
-                      <div className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-mute">{item.a}</div>
-                    </details>
-                  ))}
-                </div>
-              </div>
+          <div className="mt-10 max-w-[44rem] border-t border-ink/10">
+            {faq.map((item) => (
+              <details key={item.q} className="group border-b border-ink/10 py-4">
+                <summary className="cursor-pointer list-none text-[1.05rem] leading-snug [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-start justify-between gap-6">
+                    {item.q}
+                    <span className="mt-1 font-mono text-[12px] text-mute group-open:hidden" aria-hidden="true">
+                      +
+                    </span>
+                    <span className="mt-1 hidden font-mono text-[12px] text-mute group-open:inline" aria-hidden="true">
+                      –
+                    </span>
+                  </span>
+                </summary>
+                <div className="mt-3 max-w-[40rem] text-[15px] leading-relaxed text-mute">{item.a}</div>
+              </details>
             ))}
           </div>
         </div>
