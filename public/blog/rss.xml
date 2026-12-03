@@ -3,7 +3,14 @@
   <channel>
     <title>Helix Growth blog</title>
     <link>https://www.helixgrowth.io/blog</link>
-    <description>Essays on mobile app growth: product-led growth, activation, conversion, retention and referral, from Helix Growth.</description>
+    <description>Essays on mobile app growth: product-led growth, paywall exposure, activation, conversion, retention and referral, from Helix Growth.</description>
+    <item>
+      <title>You don't always need to fix your paywall</title>
+      <link>https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate</link>
+      <guid>https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The goal was a higher paywall conversion rate. It was already in line with industry standards. So we stopped looking at the rate and looked at who actually saw the paywall.</description>
+    </item>
     <item>
       <title>Marketing is dead. Long live the product.</title>
       <link>https://www.helixgrowth.io/blog/product-led-growth-mobile-apps</link>

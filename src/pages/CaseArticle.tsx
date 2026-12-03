@@ -106,6 +106,13 @@ export function CaseArticle() {
                 {study.results.map((line) => (
                   <p key={line}>{line}</p>
                 ))}
+                {study.essay && (
+                  <p className="pt-4">
+                    <Link className="underline decoration-ground/40 underline-offset-4" to={study.essay.href}>
+                      {study.essay.title}
+                    </Link>
+                  </p>
+                )}
               </div>
             </div>
           </div>

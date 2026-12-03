@@ -92,13 +92,13 @@
       "robots": "index,follow,max-image-preview:large",
       "og": {
         "type": "article",
-        "title": "Don't fix your paywall. Show it to more people.",
+        "title": "You don't always need to fix your paywall",
         "description": "Your paywall conversion rate may already be good. How more exposure at the right moment grew revenue for Perifit, no redesign needed.",
         "url": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
         "image": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate/og.jpg",
         "image:width": 1200,
         "image:height": 630,
-        "image:alt": "Helix Growth article: Don't fix your paywall. Show it to more people.",
+        "image:alt": "Same paywall, different audience. New users meet it at the right moment. Existing free users are left alone.",
         "site_name": "Helix Growth"
       },
       "twitter": {
@@ -113,7 +113,7 @@
           {
             "@type": "BlogPosting",
             "@id": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate#article",
-            "headline": "Don't fix your paywall. Show it to more people.",
+            "headline": "You don't always need to fix your paywall",
             "description": "Your paywall conversion rate may already be good. How more exposure at the right moment grew revenue for Perifit, no redesign needed.",
             "url": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
             "mainEntityOfPage": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
@@ -121,9 +121,9 @@
               "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate/og.jpg"
             ],
             "datePublished": "2026-12-03",
-            "dateModified": "2026-12-03",
+            "dateModified": "2026-12-04",
             "inLanguage": "en",
-            "wordCount": 1239,
+            "wordCount": 1228,
             "articleSection": "Paywall optimization",
             "keywords": "paywall conversion rate, paywall exposure, paywall optimization, app monetization, Perifit, subscription apps",
             "author": {
@@ -160,7 +160,7 @@
               {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Paywall exposure vs conversion rate",
+                "name": "You don't always need to fix your paywall",
                 "item": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate"
               }
             ]
@@ -173,7 +173,7 @@
     "url": "https://www.helixgrowth.io/blog",
     "canonical": "https://www.helixgrowth.io/blog",
     "title": "Mobile App Growth Blog | Helix Growth",
-    "description": "Essays on mobile app growth: product-led growth, activation, conversion, retention and referral, from Helix Growth.",
+    "description": "Essays on mobile app growth: product-led growth, paywall exposure, activation, conversion, retention and referral, from Helix Growth.",
     "h1": "Notes on mobile app growth."
   }
 }

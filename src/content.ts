@@ -201,6 +201,7 @@ export type CaseStudy = {
   image?: { src: string; alt: string; caption: string; well: string };
   seoTitle: string;
   seoDescription: string;
+  essay?: { href: string; title: string };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -292,6 +293,10 @@ export const caseStudies: CaseStudy[] = [
     },
     seoTitle: "Perifit paywall optimization case study — Helix Growth",
     seoDescription: "The Perifit paywall was shown at more touchpoints, with social proof added to the value proposition already on screen. Conversion doubled.",
+    essay: {
+      href: "/blog/paywall-exposure-vs-conversion-rate",
+      title: "You don't always need to fix your paywall",
+    },
   },
 ];
 

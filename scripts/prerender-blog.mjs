@@ -398,6 +398,7 @@ function caseStudiesFrom(source) {
     const block = parts[index + 1] ?? "";
     const imageSrc = block.match(/\bsrc: "([^"]+)"/)?.[1];
     const imageAlt = block.match(/\balt: "([^"]+)"/)?.[1];
+    const essayMatch = block.match(/essay:\s*\{[\s\S]*?href:\s*"([^"]+)"[\s\S]*?title:\s*"((?:\\.|[^"\\])*)"/);
     studies.push({
       slug,
       name: quoted(block, "name"),
@@ -414,6 +415,7 @@ function caseStudiesFrom(source) {
       image: imageSrc && imageAlt ? { src: imageSrc, alt: imageAlt } : null,
       title: quoted(block, "seoTitle"),
       description: quoted(block, "seoDescription"),
+      essay: essayMatch ? { href: essayMatch[1], title: essayMatch[2].replace(/\\"/g, '"') } : null,
     });
   }
   return studies;
@@ -422,8 +424,9 @@ function caseStudiesFrom(source) {
 function caseBody(study) {
   const moves = study.moves.length ? `<ul>${study.moves.map((move) => `<li>${esc(move)}</li>`).join("")}</ul>` : "";
   const results = study.results.map((line) => `<p>${esc(line)}</p>`).join("");
+  const essay = study.essay ? `<p><a href="${esc(study.essay.href)}">${esc(study.essay.title)}</a></p>` : "";
   const image = study.image ? `<img src="${esc(study.image.src)}" alt="${esc(study.image.alt)}" />` : "";
-  return `<main id="main"><article><nav aria-label="Breadcrumb"><a href="/case-studies">Case studies</a> · ${esc(study.name)}</nav><p>${esc(study.name)} · ${esc(study.category)}</p><h1>${esc(study.headline)}</h1><p>${esc(study.intro)}</p>${image}<h2>The challenge</h2><p>${esc(study.challenge)}</p><h2>The investigation</h2><p>${esc(study.investigation)}</p><h2>The solution</h2><p>${esc(study.solution)}</p>${moves}<h2>The results</h2><p>${esc(study.figure)} ${esc(study.figureLabel)}</p>${results}<p><a href="/methodology">Read the method</a> <a href="/case-studies">All case studies</a></p></article></main>`;
+  return `<main id="main"><article><nav aria-label="Breadcrumb"><a href="/case-studies">Case studies</a> · ${esc(study.name)}</nav><p>${esc(study.name)} · ${esc(study.category)}</p><h1>${esc(study.headline)}</h1><p>${esc(study.intro)}</p>${image}<h2>The challenge</h2><p>${esc(study.challenge)}</p><h2>The investigation</h2><p>${esc(study.investigation)}</p><h2>The solution</h2><p>${esc(study.solution)}</p>${moves}<h2>The results</h2><p>${esc(study.figure)} ${esc(study.figureLabel)}</p>${results}${essay}<p><a href="/methodology">Read the method</a> <a href="/case-studies">All case studies</a></p></article></main>`;
 }
 
 function casePages() {
@@ -435,7 +438,7 @@ function casePages() {
       title: study.title,
       description: study.description,
       h1: study.headline,
-      expect: [study.challenge, study.solution, study.results[0], study.image?.alt].filter(Boolean),
+      expect: [study.challenge, study.solution, study.results[0], study.image?.alt, study.essay?.href, study.essay?.title].filter(Boolean),
       jsonLd: {
         "@context": "https://schema.org",
         "@graph": [
@@ -761,7 +764,6 @@ const legalPages = JSON.parse(readFileSync(join(root, "src/legal/pages.json"), "
 for (const page of [...marketingPages(), ...casePages(), ...legalPages.map(legalPage)]) writeStatic(page);
 
 writeFileSync(join(root, "dist/404.html"), notFoundHtml(shell));
-writeFileSync(join(root, "dist/index.html"), homeHtml(shell));
 
 const robots = `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
 writeBoth("sitemap.xml", sitemap(posts, legalPages));
@@ -770,3 +772,5 @@ writeBoth("blog/rss.xml", rss(posts, seo.blogIndex));
 if (readFileSync(join(root, "public/sitemap.xml"), "utf8").includes("https://helixgrowth.io")) {
   throw new Error("public/sitemap.xml still points at the apex.");
 }
+
+writeFileSync(join(root, "dist/index.html"), homeHtml(shell));

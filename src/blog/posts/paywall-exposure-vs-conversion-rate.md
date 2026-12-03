@@ -1,5 +1,5 @@
 ---
-title: "Don't fix your paywall. Show it to more people."
+title: "You don't always need to fix your paywall"
 seoTitle: "Paywall Exposure vs Conversion Rate: Perifit Case Study"
 description: "Your paywall conversion rate may already be good. How more exposure at the right moment grew revenue for Perifit, no redesign needed."
 slug: "paywall-exposure-vs-conversion-rate"
@@ -7,9 +7,9 @@ category: "Paywall optimization"
 tags: ["paywall conversion rate", "paywall exposure", "paywall optimization", "app monetization", "Perifit", "subscription apps"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-03"
-dateModified: "2026-12-03"
+dateModified: "2026-12-04"
 readingTime: "6 min read"
-coverAlt: "Dark cover with the headline: Don’t fix your paywall."
+coverAlt: "Same paywall, different audience. New users meet it at the right moment. Existing free users are left alone."
 cover: "/blog/paywall-exposure-vs-conversion-rate/cover.webp"
 ogImage: "/blog/paywall-exposure-vs-conversion-rate/og.jpg"
 excerpt: "The goal was a higher paywall conversion rate. It was already in line with industry standards. So we stopped looking at the rate and looked at who actually saw the paywall."
