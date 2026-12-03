@@ -584,10 +584,8 @@ function homeHtml(html) {
   const h1 = `${heading[1].replace(/\s+/g, " ").trim()} ${heading[2].replace(/\s+/g, " ").trim()}`;
   const eyebrow = "Mobile app growth agency";
   const intro = "We help ambitious founders to unlock growth opportunities.";
-  const aside = "Onboarding, monetization, retention. One reading of the product.";
   requireText(home, eyebrow, "Home");
   requireText(home, intro, "Home");
-  requireText(home, aside, "Home");
   requireText(home, "Let's grow your app", "Home");
   requireText(home, "Some results.", "Home");
   const source = readFileSync(join(root, "src/content.ts"), "utf8");
@@ -628,7 +626,7 @@ function homeHtml(html) {
     .map((item) => `<li><a href="/case-studies/${item[1]}">${esc(item[2])}</a>. ${esc(item[3])} ${esc(item[4])}. ${esc(item[5])}</li>`)
     .join("");
   const nav = links.map(([href, label]) => `<a href="${esc(href)}">${esc(label)}</a>`).join(" ");
-  const body = `<main id="main"><p>${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p>${esc(intro)}</p><p>${esc(aside)}</p><p><a href="${esc(cal)}">Let's grow your app</a></p><h2>Some results.</h2><ul>${resultItems}</ul><nav aria-label="Pages">${nav}</nav></main>`;
+  const body = `<main id="main"><p>${esc(eyebrow)}</p><h1>${esc(h1)}</h1><p>${esc(intro)}</p><p><a href="${esc(cal)}">Let's grow your app</a></p><h2>Some results.</h2><ul>${resultItems}</ul><nav aria-label="Pages">${nav}</nav></main>`;
   if (!html.includes('<div id="root"></div>')) throw new Error("Built index.html has no empty #root.");
   const next = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   if (!next.includes("ProfessionalService") || !next.includes("makesOffer") || !next.includes(`${origin}/assets/apple-touch-icon.png`)) {
