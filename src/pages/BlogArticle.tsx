@@ -3,14 +3,18 @@ import { Link, useParams } from "react-router-dom";
 import seo from "../blog/seo.json";
 import { ArticleBlocks } from "../blog/markdown";
 import { formatDate, headingsIn } from "../blog/parse";
-import { postBySlug } from "../blog/posts";
+import { allPosts, postBySlug } from "../blog/posts";
 import { caseBySlug } from "../content";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
 import { SITE_ORIGIN } from "../lib/site";
 import { useReducedMotion } from "framer-motion";
 
-const relatedSlugs = ["prose", "perifit", "wizz"] as const;
+function relatedFor(slug: string) {
+  return slug === "paywall-exposure-vs-conversion-rate"
+    ? (["perifit", "prose", "wizz"] as const)
+    : (["prose", "perifit", "wizz"] as const);
+}
 
 function ReadingProgress() {
   const reduce = useReducedMotion();
@@ -90,7 +94,8 @@ export function BlogArticle() {
     );
   }
 
-  const related = relatedSlugs.map((item) => caseBySlug(item)).filter((item) => item !== undefined);
+  const related = relatedFor(post.slug).map((item) => caseBySlug(item)).filter((item) => item !== undefined);
+  const next = allPosts().find((item) => item.slug !== post.slug);
 
   return (
     <main id="main">
@@ -173,6 +178,24 @@ export function BlogArticle() {
                 ))}
               </ul>
             </section>
+            {next ? (
+              <section className="article-next" aria-labelledby="keep-reading">
+                <h2 id="keep-reading">Keep reading</h2>
+                <Link to={`/blog/${next.slug}`}>
+                  <img
+                    src={next.cover}
+                    srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
+                    sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)"
+                    width={1600}
+                    height={900}
+                    alt={next.coverAlt}
+                    loading="lazy"
+                  />
+                  <p className="article-next-title">{next.title}</p>
+                  <p className="text-mute">{next.excerpt}</p>
+                </Link>
+              </section>
+            ) : null}
           </div>
         </div>
       </article>

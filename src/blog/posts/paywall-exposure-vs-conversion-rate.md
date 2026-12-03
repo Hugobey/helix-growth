@@ -9,10 +9,10 @@ author: "Hugo Blanchart"
 datePublished: "2026-12-03"
 dateModified: "2026-12-03"
 readingTime: "6 min read"
-excerpt: "The goal was a higher paywall conversion rate. It was already in line with industry standards. So we stopped looking at the rate and looked at who actually saw the paywall."
+coverAlt: "Dark cover with the headline: Don’t fix your paywall."
 cover: "/blog/paywall-exposure-vs-conversion-rate/cover.webp"
-coverAlt: "Don't fix your paywall. Show it to more people."
 ogImage: "/blog/paywall-exposure-vs-conversion-rate/og.jpg"
+excerpt: "The goal was a higher paywall conversion rate. It was already in line with industry standards. So we stopped looking at the rate and looked at who actually saw the paywall."
 ---
 
 <!-- block: takeaways -->
@@ -48,6 +48,8 @@ It became: **"How many of the right people actually see it?"**
 
 Paywall revenue comes down to two things: how many people see it, and how many of them pay. Once you're already at the benchmark, improving the second is slow and uncertain. Improving the first can be much faster.
 
+<!-- figure: exposure -->
+
 ## The objection: don't ruin the experience for free users
 
 Showing the paywall to more people means showing it to everyone, right?
@@ -66,15 +68,13 @@ We exposed newly acquired users only. Existing free users kept the experience th
 
 Mixing a paid and a free audience is tricky. Trying to convert all of them at once is how you end up with unhappy users and a noisy test.
 
-<!-- figure: exposure -->
-
 ## Step 2: link usage to payment
 
 Once the audience was clear, the next question was timing. When is a user ready to be asked?
 
 Using Mixpanel, I looked at purchases against the number of sessions each user had completed. It was one of the biggest findings of the project.
 
-Conversion wasn't flat. Users at the very beginning converted poorly, there was a window where they converted best, and then conversion dropped again for the heaviest users.
+Conversion wasn't flat. There was a window where it peaked, and it dropped sharply for the heaviest users.
 
 That revealed two very different groups hiding behind the same "free user" label:
 
@@ -85,7 +85,7 @@ I can't share the exact numbers, they belong to Perifit. But the pattern is what
 
 The line between those two groups is thin. Show the paywall too early and people don't have enough experience to judge the value. Show it too late and you're asking people who have already decided to stay free.
 
-<!-- figure: sessions -->
+<!-- figure: usage-curve -->
 
 ## Step 3: show the paywall outside the core experience, at the right moment
 

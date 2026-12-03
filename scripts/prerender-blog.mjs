@@ -14,8 +14,8 @@ const captions = {
   "growth-models": "Two ways to build a growing business.",
   "two-apps": "Same acquisition, different foundation. Illustrative.",
   "growth-loop": "The loop: acquisition, activation, retention, referral.",
-  exposure: "Illustrative sketch, not measured data. Each dot is a user.",
-  sessions: "Conversion peaks in a window, then falls. Illustrative.",
+  exposure: "A conversion rate only measures the users who see the paywall.",
+  "usage-curve": "Conversion by usage: where to ask. Illustrative, not real data.",
 };
 
 function esc(value) {
@@ -222,21 +222,32 @@ function tocHtml(headings, details) {
   return `<nav class="article-toc" aria-label="On this page"><p>On this page</p><ol>${items}</ol></nav>`;
 }
 
-function relatedHtml(studies) {
-  const items = ["prose", "perifit", "wizz"]
-    .map((slug) => {
-      const study = studies.get(slug);
+function relatedOrder(slug) {
+  return slug === "paywall-exposure-vs-conversion-rate" ? ["perifit", "prose", "wizz"] : ["prose", "perifit", "wizz"];
+}
+
+function relatedHtml(slug, studies) {
+  const items = relatedOrder(slug)
+    .map((item) => {
+      const study = studies.get(item);
       return `<li><a href="/case-studies/${esc(study.slug)}">${esc(study.name)}<span class="text-mute">${esc(study.headline)}</span></a></li>`;
     })
     .join("");
   return `<section class="article-related" aria-labelledby="related-cases"><h2 id="related-cases">Related case studies</h2><ul class="article-list">${items}</ul></section>`;
 }
 
-function articleDocument(post, studies, cal) {
+function keepReadingHtml(post, posts) {
+  const next = posts.find((item) => item.slug !== post.slug);
+  if (!next) return "";
+  const coverSmall = next.cover.replace(/\.webp$/, "-800.webp");
+  return `<section class="article-next" aria-labelledby="keep-reading"><h2 id="keep-reading">Keep reading</h2><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(next.coverAlt)}" loading="lazy" /><p class="article-next-title">${esc(next.title)}</p><p class="text-mute">${esc(next.excerpt)}</p></a></section>`;
+}
+
+function articleDocument(post, posts, studies, cal) {
   const headings = headingsIn(post.blocks);
   const ids = { next: 0, values: headings.map((heading) => heading.id) };
   const coverSmall = post.cover.replace(/\.webp$/, "-800.webp");
-  return `<main id="main"><article><header><nav aria-label="Breadcrumb"><a href="/blog">Blog</a> · ${esc(post.category)}</nav><p>${esc(post.category)}</p><h1>${titleHtml(post.title)}</h1><p>${esc(post.excerpt)}</p><p><img src="/assets/hugo.jpg" alt="" width="44" height="44" /> ${esc(post.author)} <time datetime="${esc(post.datePublished)}">${esc(formatDate(post.datePublished))}</time> · ${esc(post.readingTime)}</p></header><img src="${esc(post.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(post.cover)} 1600w" sizes="(min-width: 1280px) 1120px, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(post.coverAlt)}" fetchpriority="high" /><div class="article-layout">${tocHtml(headings, false)}${tocHtml(headings, true)}<div id="article-body" class="article-body">${blocksHtml(post, ids, cal)}${relatedHtml(studies)}</div></div></article></main>`;
+  return `<main id="main"><article><header><nav aria-label="Breadcrumb"><a href="/blog">Blog</a> · ${esc(post.category)}</nav><p>${esc(post.category)}</p><h1>${titleHtml(post.title)}</h1><p>${esc(post.excerpt)}</p><p><img src="/assets/hugo.jpg" alt="" width="44" height="44" /> ${esc(post.author)} <time datetime="${esc(post.datePublished)}">${esc(formatDate(post.datePublished))}</time> · ${esc(post.readingTime)}</p></header><img src="${esc(post.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(post.cover)} 1600w" sizes="(min-width: 1280px) 1120px, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(post.coverAlt)}" fetchpriority="high" /><div class="article-layout">${tocHtml(headings, false)}${tocHtml(headings, true)}<div id="article-body" class="article-body">${blocksHtml(post, ids, cal)}${relatedHtml(post.slug, studies)}${keepReadingHtml(post, posts)}</div></div></article></main>`;
 }
 
 function indexDocument(posts, blog) {
@@ -708,7 +719,7 @@ for (const post of posts) {
       "twitter:image": article.twitter.image,
     },
     jsonLd: article.jsonLd,
-    body: articleDocument(post, studies, cal),
+    body: articleDocument(post, posts, studies, cal),
     rss: true,
   });
   const dir = join(root, "dist/blog", post.slug);
@@ -723,11 +734,13 @@ for (const post of posts) {
           "The loop: acquisition, activation, retention, referral.",
           "What is product-led growth for a mobile app?",
           'href="/methodology"',
+          "Keep reading",
         ]
       : [
-          "Illustrative sketch, not measured data. Each dot is a user.",
-          "Conversion peaks in a window, then falls. Illustrative.",
+          "A conversion rate only measures the users who see the paywall.",
+          "Conversion by usage: where to ask. Illustrative, not real data.",
           "What is paywall exposure?",
+          "Keep reading",
         ];
   assertPage(page, [
     article.title,

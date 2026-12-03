@@ -7,8 +7,8 @@ import growthLoop from "./figures/product-led-growth-mobile-apps/growth-loop.svg
 import growthLoopMobile from "./figures/product-led-growth-mobile-apps/growth-loop-mobile.svg?raw";
 import exposure from "./figures/paywall-exposure-vs-conversion-rate/exposure.svg?raw";
 import exposureMobile from "./figures/paywall-exposure-vs-conversion-rate/exposure-mobile.svg?raw";
-import sessions from "./figures/paywall-exposure-vs-conversion-rate/sessions.svg?raw";
-import sessionsMobile from "./figures/paywall-exposure-vs-conversion-rate/sessions-mobile.svg?raw";
+import usageCurve from "./figures/paywall-exposure-vs-conversion-rate/usage-curve.svg?raw";
+import usageCurveMobile from "./figures/paywall-exposure-vs-conversion-rate/usage-curve-mobile.svg?raw";
 
 const figures: Record<string, { desktop: string; mobile: string; caption: string }> = {
   "growth-models": {
@@ -29,12 +29,12 @@ const figures: Record<string, { desktop: string; mobile: string; caption: string
   exposure: {
     desktop: exposure,
     mobile: exposureMobile,
-    caption: "Illustrative sketch, not measured data. Each dot is a user.",
+    caption: "A conversion rate only measures the users who see the paywall.",
   },
-  sessions: {
-    desktop: sessions,
-    mobile: sessionsMobile,
-    caption: "Conversion peaks in a window, then falls. Illustrative.",
+  "usage-curve": {
+    desktop: usageCurve,
+    mobile: usageCurveMobile,
+    caption: "Conversion by usage: where to ask. Illustrative, not real data.",
   },
 };
 
