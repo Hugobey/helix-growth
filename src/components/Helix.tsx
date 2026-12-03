@@ -183,8 +183,8 @@ export function HelixField({ className = "" }: { className?: string }) {
 export function HelixMark({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 640 140" className={`decor ${className}`} aria-hidden="true">
-      <path className="strand" d={STRAND_A} fill="none" stroke="currentColor" strokeWidth="1.4" />
-      <path className="strand" d={STRAND_B} fill="none" stroke="currentColor" strokeWidth="1.4" opacity="0.38" />
+      <path className="strand" d={STRAND_A} fill="none" stroke="currentColor" strokeWidth="12" />
+      <path className="strand" d={STRAND_B} fill="none" stroke="currentColor" strokeWidth="12" opacity="0.08" />
       <circle className="glyph-node" cx="320" cy="70" r="4" fill="#FF4D1C" />
       <circle cx="160" cy="70" r="2.4" fill="#3E6D88" />
       <circle cx="480" cy="70" r="2.4" fill="currentColor" />

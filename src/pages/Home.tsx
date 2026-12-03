@@ -20,7 +20,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Home() {
   usePageMeta(
-    "Helix Growth — Turn more users into revenue",
+    "Helix Growth — Turn your users into revenue",
     "Mobile app growth agency for founders. App monetization, onboarding optimization, paywall optimization, conversion, and subscription retention.",
     pageUrl("/"),
   );

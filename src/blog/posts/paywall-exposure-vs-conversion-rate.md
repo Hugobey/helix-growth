@@ -12,7 +12,7 @@ readingTime: "6 min read"
 coverAlt: "Same paywall, different audience. New users meet it at the right moment. Existing free users are left alone."
 cover: "/blog/paywall-exposure-vs-conversion-rate/cover.webp"
 ogImage: "/blog/paywall-exposure-vs-conversion-rate/og.jpg"
-excerpt: "The goal was a higher paywall conversion rate. It was already in line with industry standards. So we stopped looking at the rate and looked at who actually saw the paywall."
+excerpt: "The goal was a higher paywall conversion rate. If only 10% of eligible users ever see your paywall, optimizing its conversion rate might have a much smaller impact than increasing exposure."
 ---
 
 <!-- block: takeaways -->
