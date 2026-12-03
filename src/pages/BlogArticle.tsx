@@ -47,30 +47,32 @@ function Title({ title }: { title: string }) {
   );
 }
 
+const articleSeoBySlug = seo.articles as Record<string, typeof seo.article>;
+
 export function BlogArticle() {
   const { slug } = useParams();
   const post = postBySlug(slug);
   const headings = useMemo(() => (post ? headingsIn(post.blocks) : []), [post]);
-  const articleLd = seo.article.jsonLd;
+  const articleSeo = (post && articleSeoBySlug[post.slug]) || seo.article;
 
   usePageMeta(
     post?.seoTitle ?? "Article — Helix Growth",
     post?.description ?? seo.blogIndex.description,
     post ? `${SITE_ORIGIN}/blog/${post.slug}` : null,
-    post ? articleLd : undefined,
+    post ? articleSeo.jsonLd : undefined,
     post
       ? {
-          ogTitle: seo.article.og.title,
-          ogDescription: seo.article.og.description,
-          ogImage: seo.article.og.image,
-          ogImageAlt: seo.article.og["image:alt"],
-          ogImageWidth: seo.article.og["image:width"],
-          ogImageHeight: seo.article.og["image:height"],
-          ogType: seo.article.og.type,
-          twitterTitle: seo.article.twitter.title,
-          twitterDescription: seo.article.twitter.description,
-          twitterImage: seo.article.twitter.image,
-          robots: seo.article.robots,
+          ogTitle: articleSeo.og.title,
+          ogDescription: articleSeo.og.description,
+          ogImage: articleSeo.og.image,
+          ogImageAlt: articleSeo.og["image:alt"],
+          ogImageWidth: articleSeo.og["image:width"],
+          ogImageHeight: articleSeo.og["image:height"],
+          ogType: articleSeo.og.type,
+          twitterTitle: articleSeo.twitter.title,
+          twitterDescription: articleSeo.twitter.description,
+          twitterImage: articleSeo.twitter.image,
+          robots: articleSeo.robots,
           published: post.datePublished,
           modified: post.dateModified,
           author: post.author,

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="360" height="460" fill="none" role="img" aria-label="Illustrative sketch of conversion by sessions. It dips while people are still exploring, peaks once they have enough experience to judge, then falls for people who have decided to stay free. Not measured data.">
+<rect x="0" y="0" width="360" height="460" rx="20" fill="#FFFFFF" stroke="rgba(22,22,22,0.08)"/>
+<text x="20" y="32" font-family="Satoshi, Manrope, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="#3E6D88">ILLUSTRATIVE SKETCH, NOT MEASURED DATA</text>
+<text x="20" y="64" font-family="'Cabinet Grotesk', 'Schibsted Grotesk', Satoshi, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em" fill="#161616">Conversion peaks in a window,</text>
+<text x="20" y="90" font-family="'Cabinet Grotesk', 'Schibsted Grotesk', Satoshi, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em" fill="#161616">then falls</text>
+<rect x="127.2" y="136" width="106.0" height="164" fill="#FFEEE8"/>
+<line x1="127.2" y1="136" x2="127.2" y2="300" stroke="#E4C8BC" stroke-width="1.25" stroke-dasharray="3 4"/>
+<line x1="233.2" y1="136" x2="233.2" y2="300" stroke="#E4C8BC" stroke-width="1.25" stroke-dasharray="3 4"/>
+<text x="68" y="126" font-family="Satoshi, Manrope, sans-serif" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#3E6D88" text-anchor="middle">STILL EXPLORING</text>
+<text x="180" y="126" font-family="Satoshi, Manrope, sans-serif" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#FF4D1C" text-anchor="middle">READY TO BE ASKED</text>
+<text x="292" y="126" font-family="Satoshi, Manrope, sans-serif" font-size="9" font-weight="700" letter-spacing="0.08em" fill="#3E6D88" text-anchor="middle">COMMITTED TO FREE</text>
+<path d="M 20.0 238.9 C 22.6 240.1 30.4 243.9 35.6 246.2 C 40.8 248.4 46.0 250.8 51.2 252.4 C 56.4 254.0 61.6 255.5 66.8 255.5 C 72.0 255.5 77.2 254.5 82.4 252.4 C 87.6 250.3 92.8 247.2 98.0 243.0 C 103.2 238.8 108.3 233.0 113.5 227.4 C 118.7 221.8 123.9 215.4 129.1 209.7 C 134.3 204.0 139.5 198.0 144.7 193.0 C 149.9 188.0 155.1 183.3 160.3 179.5 C 165.5 175.7 170.7 171.7 175.9 170.1 C 181.1 168.5 186.3 168.9 191.5 170.1 C 196.7 171.3 201.9 173.8 207.1 177.4 C 212.3 181.1 217.5 186.8 222.7 192.0 C 227.9 197.2 233.1 203.4 238.3 208.6 C 243.5 213.8 248.7 218.7 253.9 223.2 C 259.1 227.7 264.3 231.5 269.5 235.7 C 274.7 239.9 279.8 244.0 285.0 248.2 C 290.2 252.4 295.4 256.5 300.6 260.7 C 305.8 264.9 311.0 269.0 316.2 273.2 C 321.4 277.4 327.8 282.6 331.8 285.7 C 335.8 288.8 338.6 290.9 340.0 292.0" stroke="#FF4D1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="180.2" cy="169.0" r="5.5" fill="#FF4D1C"/>
+<line x1="20" y1="300" x2="340" y2="300" stroke="rgba(22,22,22,0.18)" stroke-width="1.25"/>
+<text x="68" y="328" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="500" fill="#5C564F" text-anchor="middle">Hasn't tried</text>
+<text x="68" y="344" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="500" fill="#5C564F" text-anchor="middle">enough yet</text>
+<text x="180" y="328" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="500" fill="#5C564F" text-anchor="middle">Enough experience</text>
+<text x="180" y="344" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="500" fill="#5C564F" text-anchor="middle">to judge</text>
+<text x="292" y="328" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="500" fill="#5C564F" text-anchor="middle">Already decided</text>
+<text x="292" y="344" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="500" fill="#5C564F" text-anchor="middle">to stay free</text>
+<text x="340" y="392" font-family="Satoshi, Manrope, sans-serif" font-size="14" font-weight="700" fill="#161616" text-anchor="end">More sessions completed →</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" fill="none" role="img" aria-label="Illustrative sketch of conversion by sessions. It dips while people are still exploring, peaks once they have enough experience to judge, then falls for people who have decided to stay free. Not measured data.">
+<rect x="0" y="0" width="960" height="440" rx="20" fill="#FFFFFF" stroke="rgba(22,22,22,0.08)"/>
+<text x="36" y="40" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="0.14em" fill="#3E6D88">ILLUSTRATIVE SKETCH, NOT MEASURED DATA</text>
+<text x="36" y="80" font-family="'Cabinet Grotesk', 'Schibsted Grotesk', Satoshi, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.03em" fill="#161616">Conversion peaks in a window, then falls</text>
+<rect x="344" y="142" width="272" height="207" fill="#FFEEE8"/>
+<line x1="344" y1="142" x2="344" y2="349" stroke="#E4C8BC" stroke-width="1.25" stroke-dasharray="3 4"/>
+<line x1="616" y1="142" x2="616" y2="349" stroke="#E4C8BC" stroke-width="1.25" stroke-dasharray="3 4"/>
+<text x="206" y="168" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="0.12em" fill="#3E6D88" text-anchor="middle">STILL EXPLORING</text>
+<text x="480" y="168" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="0.12em" fill="#FF4D1C" text-anchor="middle">READY TO BE ASKED</text>
+<text x="753" y="168" font-family="Satoshi, Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="0.12em" fill="#3E6D88" text-anchor="middle">COMMITTED TO FREE</text>
+<path d="M 69 257 C 75.7 258.2 95.7 261.8 109 264 C 122.3 266.2 135.7 268.5 149 270 C 162.3 271.5 175.7 273.0 189 273 C 202.3 273.0 215.7 272.0 229 270 C 242.3 268.0 255.7 265.0 269 261 C 282.3 257.0 295.7 251.3 309 246 C 322.3 240.7 335.7 234.5 349 229 C 362.3 223.5 375.7 217.8 389 213 C 402.3 208.2 415.7 203.7 429 200 C 442.3 196.3 455.7 192.5 469 191 C 482.3 189.5 495.7 189.8 509 191 C 522.3 192.2 535.7 194.5 549 198 C 562.3 201.5 575.7 207.0 589 212 C 602.3 217.0 615.7 223.0 629 228 C 642.3 233.0 655.7 237.7 669 242 C 682.3 246.3 695.7 250.0 709 254 C 722.3 258.0 735.7 262.0 749 266 C 762.3 270.0 775.7 274.0 789 278 C 802.3 282.0 815.7 286.0 829 290 C 842.3 294.0 858.8 299.0 869 302 C 879.2 305.0 886.5 307.0 890 308" stroke="#FF4D1C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="480" cy="190" r="7" fill="#FF4D1C"/>
+<line x1="70" y1="349" x2="890" y2="349" stroke="rgba(22,22,22,0.18)" stroke-width="1.25"/>
+<text x="206" y="390" font-family="Satoshi, Manrope, sans-serif" font-size="15" font-weight="500" fill="#5C564F" text-anchor="middle">Hasn't tried enough yet</text>
+<text x="480" y="390" font-family="Satoshi, Manrope, sans-serif" font-size="15" font-weight="500" fill="#5C564F" text-anchor="middle">Enough experience to judge</text>
+<text x="754" y="390" font-family="Satoshi, Manrope, sans-serif" font-size="15" font-weight="500" fill="#5C564F" text-anchor="middle">Already decided to stay free</text>
+<text x="890" y="424" font-family="Satoshi, Manrope, sans-serif" font-size="14" font-weight="700" fill="#161616" text-anchor="end">More sessions completed →</text>
+</svg>

@@ -14,6 +14,8 @@ const captions = {
   "growth-models": "Two ways to build a growing business.",
   "two-apps": "Same acquisition, different foundation. Illustrative.",
   "growth-loop": "The loop: acquisition, activation, retention, referral.",
+  exposure: "Illustrative sketch, not measured data. Each dot is a user.",
+  sessions: "Conversion peaks in a window, then falls. Illustrative.",
 };
 
 function esc(value) {
@@ -678,7 +680,7 @@ writeFileSync(join(root, "dist/blog/index.html"), indexHtml);
 assertPage(indexHtml, [seo.blogIndex.title, seo.blogIndex.canonical, seo.blogIndex.h1, "Read article", posts[0].title]);
 
 for (const post of posts) {
-  const article = seo.article.canonical.endsWith(`/blog/${post.slug}`) ? seo.article : null;
+  const article = seo.articles?.[post.slug] ?? (seo.article.canonical.endsWith(`/blog/${post.slug}`) ? seo.article : null);
   if (!article) throw new Error(`seo.json has no article entry for ${post.slug}.`);
   const page = applyHead(shell, {
     title: article.title,
@@ -712,21 +714,31 @@ for (const post of posts) {
   const dir = join(root, "dist/blog", post.slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page);
+  const specific =
+    post.slug === "product-led-growth-mobile-apps"
+      ? [
+          "Most founders are trying to solve a product problem with a marketing solution.",
+          "Two ways to build a growing business.",
+          "Same acquisition, different foundation. Illustrative.",
+          "The loop: acquisition, activation, retention, referral.",
+          "What is product-led growth for a mobile app?",
+          'href="/methodology"',
+        ]
+      : [
+          "Illustrative sketch, not measured data. Each dot is a user.",
+          "Conversion peaks in a window, then falls. Illustrative.",
+          "What is paywall exposure?",
+        ];
   assertPage(page, [
     article.title,
     article.canonical,
     article.og.image,
     "BlogPosting",
-    "Most founders are trying to solve a product problem with a marketing solution.",
-    "Two ways to build a growing business.",
-    "Same acquisition, different foundation. Illustrative.",
-    "The loop: acquisition, activation, retention, referral.",
-    "What is product-led growth for a mobile app?",
+    ...specific,
     "Related case studies",
     'href="/case-studies/prose"',
     'href="/case-studies/perifit"',
     'href="/case-studies/wizz"',
-    'href="/methodology"',
     `href="${cal}"`,
     post.coverAlt,
   ]);

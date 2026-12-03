@@ -83,6 +83,92 @@
       ]
     }
   },
+  "articles": {
+    "paywall-exposure-vs-conversion-rate": {
+      "url": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
+      "title": "Paywall Exposure vs Conversion Rate: Perifit Case Study",
+      "description": "Your paywall conversion rate may already be good. How more exposure at the right moment grew revenue for Perifit, no redesign needed.",
+      "canonical": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "Don't fix your paywall. Show it to more people.",
+        "description": "Your paywall conversion rate may already be good. How more exposure at the right moment grew revenue for Perifit, no redesign needed.",
+        "url": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
+        "image": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "Don't fix your paywall. Show it to more people.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Paywall Exposure vs Conversion Rate: Perifit Case Study",
+        "description": "Your paywall conversion rate may already be good. How more exposure at the right moment grew revenue for Perifit, no redesign needed.",
+        "image": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate#article",
+            "headline": "Don't fix your paywall. Show it to more people.",
+            "description": "Your paywall conversion rate may already be good. How more exposure at the right moment grew revenue for Perifit, no redesign needed.",
+            "url": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
+            "image": [
+              "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate/og.jpg"
+            ],
+            "datePublished": "2026-12-03",
+            "dateModified": "2026-12-03",
+            "inLanguage": "en",
+            "wordCount": 1239,
+            "articleSection": "Paywall optimization",
+            "keywords": "paywall conversion rate, paywall exposure, paywall optimization, app monetization, Perifit, subscription apps",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Paywall exposure vs conversion rate",
+                "item": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
   "blogIndex": {
     "url": "https://www.helixgrowth.io/blog",
     "canonical": "https://www.helixgrowth.io/blog",
