@@ -354,7 +354,7 @@ function metaFromPage(file, expectedPath) {
 function marketingPages() {
   return [
     ["src/pages/Cases.tsx", "/case-studies"],
-    ["src/pages/Pricing.tsx", "/pricing"],
+    ["src/pages/PricingCurrent.tsx", "/pricing"],
     ["src/pages/Method.tsx", "/methodology"],
     ["src/pages/Sprint.tsx", "/growth-sprint"],
     ["src/pages/Prepare.tsx", "/preparing-for-a-growth-review"],

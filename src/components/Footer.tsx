@@ -26,9 +26,9 @@ export function Footer() {
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">Contact</p>
           <a href={`mailto:${MAIL}`}>{MAIL}</a>
           <a href={CAL} target="_blank" rel="noopener noreferrer">Let's grow your app</a>
-          <Link to="/pricing#diagnose">Diagnose · $350</Link>
-          <Link to="/pricing#investigate">Investigate · $2,150</Link>
-          <Link to="/pricing#transform">Transform · $6,750</Link>
+          <Link to="/pricing#review">Review · $350</Link>
+          <Link to="/growth-sprint">Sprint · $2,000</Link>
+          <Link to="/pricing#advisory">Advisory · let's discuss</Link>
         </nav>
       </div>
       <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-ink/10 px-6 py-5 font-mono text-[12px] text-mute md:px-10">

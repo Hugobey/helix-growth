@@ -722,7 +722,7 @@ html .point-mark {
 }
 
 .price-table thead th {
-  padding: 0 0 1.35rem;
+  padding: 0 0 1.1rem;
   vertical-align: bottom;
   background: transparent;
 }
@@ -744,32 +744,25 @@ html .point-mark {
 }
 
 .price-table td {
-  padding: 1.2rem 1.15rem;
+  padding: 1.05rem 1.15rem;
   border-bottom: 1px solid rgba(22, 22, 22, 0.08);
   color: #161616;
-  font-size: 15.5px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .price-table td.is-pop {
-  background: #fff1eb;
-  border-bottom-color: rgba(228, 87, 46, 0.16);
-}
-
-.price-table tbody tr:last-child td.is-pop {
-  border-bottom-color: transparent;
-  border-radius: 0 0 1.15rem 1.15rem;
+  background: rgba(255, 77, 28, 0.1);
+  border-bottom-color: rgba(255, 77, 28, 0.18);
 }
 
 .price-offer {
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding: 1.45rem 1.35rem 1.25rem;
-  border: 1px solid rgba(22, 22, 22, 0.08);
-  border-radius: 1.5rem;
+  padding: 1.15rem 1.15rem 1.05rem;
+  border: 1px solid rgba(22, 22, 22, 0.1);
   background: #fff;
-  box-shadow: 0 18px 44px -32px rgba(28, 25, 22, 0.55);
 }
 
 .price-table thead th:not(:first-child) {
@@ -777,9 +770,8 @@ html .point-mark {
 }
 
 .price-offer.is-pop {
-  border-color: rgba(228, 87, 46, 0.28);
+  border-color: rgba(255, 77, 28, 0.34);
   background: #fff1eb;
-  box-shadow: none;
 }
 
 .price-kicker {
@@ -790,9 +782,9 @@ html .point-mark {
 }
 
 .price-name {
-  margin-top: 0.95rem;
+  margin-top: 0.85rem;
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
-  font-size: clamp(1.7rem, 2vw, 2rem);
+  font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -806,12 +798,22 @@ html .point-mark {
   margin-top: 1rem;
 }
 
-.price-figure {
+.price-figure,
+.price-sentence {
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
-  font-size: clamp(2.7rem, 3.2vw, 3.25rem);
   font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.price-figure {
+  font-size: clamp(2rem, 2.2vw, 2.55rem);
+}
+
+.price-sentence {
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .price-cadence {
@@ -822,10 +824,10 @@ html .point-mark {
 }
 
 .price-promise {
-  margin-top: 0.95rem;
-  margin-bottom: 1.35rem;
-  font-size: 15.5px;
-  line-height: 1.45;
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .price-cta {
@@ -917,12 +919,65 @@ html .point-mark {
     text-transform: uppercase;
   }
 
-  .price-table td.is-pop {
-    padding-left: 0.15rem;
-  }
-
   .price-table td.is-pop::before {
     color: #3e6d88;
+  }
+}
+
+html[data-pricing="extended"] .price-table thead th {
+  padding-bottom: 1.35rem;
+}
+
+html[data-pricing="extended"] .price-table td {
+  padding: 1.2rem 1.15rem;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+html[data-pricing="extended"] .price-table td.is-pop {
+  background: #fff1eb;
+  border-bottom-color: rgba(228, 87, 46, 0.16);
+}
+
+html[data-pricing="extended"] .price-table tbody tr:last-child td.is-pop {
+  border-bottom-color: transparent;
+  border-radius: 0 0 1.15rem 1.15rem;
+}
+
+html[data-pricing="extended"] .price-offer {
+  padding: 1.45rem 1.35rem 1.25rem;
+  border-color: rgba(22, 22, 22, 0.08);
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 44px -32px rgba(28, 25, 22, 0.55);
+}
+
+html[data-pricing="extended"] .price-offer.is-pop {
+  border-color: rgba(228, 87, 46, 0.28);
+  background: #fff1eb;
+  box-shadow: none;
+}
+
+html[data-pricing="extended"] .price-name {
+  margin-top: 0.95rem;
+  font-size: clamp(1.7rem, 2vw, 2rem);
+}
+
+html[data-pricing="extended"] .price-figure {
+  font-size: clamp(2.7rem, 3.2vw, 3.25rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+html[data-pricing="extended"] .price-promise {
+  margin-top: 0.95rem;
+  margin-bottom: 1.35rem;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+@media (max-width: 1023px) {
+  html[data-pricing="extended"] .price-table td.is-pop {
+    padding-left: 0.15rem;
   }
 }
 
@@ -1042,6 +1097,47 @@ html .point-mark {
       #fff,
       #0000 calc(var(--spread) * 2deg)
     );
+}
+
+.pricing-switch {
+  position: fixed;
+  z-index: 70;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.3rem 0.3rem 0.85rem;
+  border: 1px solid rgba(22, 22, 22, 0.12);
+  border-radius: 999px;
+  background: #fff;
+  color: #161616;
+  box-shadow: 0 12px 32px rgba(22, 22, 22, 0.14);
+  font-family: Satoshi, system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.pricing-switch-label {
+  margin-right: 0.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #6a655f;
+}
+
+.pricing-switch button {
+  min-height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.25rem 0.8rem;
+  color: #161616;
+  cursor: pointer;
+}
+
+.pricing-switch button[aria-pressed="true"] {
+  background: #161616;
+  color: #fff;
 }
 
 
