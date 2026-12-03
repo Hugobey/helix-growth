@@ -18,7 +18,8 @@ excerpt: "The goal was a higher paywall conversion rate. It was already in line 
 <!-- block: takeaways -->
 **Key takeaways**
 
-- A paywall conversion rate only measures the people who see the paywall.
+- Paywall exposure is the share of your users who actually see the paywall.
+- A paywall conversion rate only measures the people who see it, so it can hide a weak exposure.
 - When your rate is already at industry standards, more exposure is often a faster lever than a redesign.
 - Don't expose everyone: separate new from existing users, and link usage to payment to find the right moment.
 - If users are convinced of the value, they barely read what's on the paywall.
@@ -34,6 +35,18 @@ I took a different route.
 
 **I stopped looking at the rate and started looking at who was actually seeing the paywall.**
 
+## What is paywall exposure?
+
+Paywall exposure is the share of your users who actually see the paywall.
+
+It answers a different question from your paywall conversion rate. Conversion asks: "Of the people who saw the paywall, how many continued?" Exposure asks: "How many of my users ever got to see it?"
+
+Imagine two apps with the same paywall and the same conversion rate. In the first, most users see the paywall in their first days. In the second, only the few who stay long enough ever do. The rate is identical. The revenue is not.
+
+<!-- figure: exposure -->
+
+Exposure is also something you can design: who sees the paywall, when, and where in the product.
+
 ## A good paywall conversion rate can hide a weak exposure rate
 
 A conversion rate is a ratio. It only tells you what happens to the people who see the screen.
@@ -47,8 +60,6 @@ So the question changed. It was no longer "How do we make the paywall convert be
 It became: **"How many of the right people actually see it?"**
 
 Paywall revenue comes down to two things: how many people see it, and how many of them pay. Once you're already at the benchmark, improving the second is slow and uncertain. Improving the first can be much faster.
-
-<!-- figure: exposure -->
 
 ## The objection: don't ruin the experience for free users
 
@@ -140,7 +151,7 @@ The job is to get users to that conviction, and to make sure they meet the paywa
 
 ### What is paywall exposure?
 
-It is the share of your users who actually see the paywall. A paywall conversion rate only measures what happens after they see it.
+It is the share of your users who actually see the paywall. A paywall conversion rate only measures what happens after they see it, so two apps with the same rate can earn very different revenue.
 
 ### Should I increase my paywall exposure or my paywall conversion rate?
 
