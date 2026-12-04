@@ -5,8 +5,8 @@
     "description": "What Helix Growth keeps when you email, book a call, or open a page, and how to ask for it to be deleted.",
     "h1": "Privacy",
     "kicker": "Legal",
-    "updated": "27 November 2026",
-    "dateModified": "2026-11-27",
+    "updated": "4 December 2026",
+    "dateModified": "2026-12-04",
     "sections": [
       {
         "heading": "Who this covers",
@@ -23,7 +23,8 @@
       {
         "heading": "Analytics",
         "paragraphs": [
-          "Vercel Web Analytics records that a page was opened, which page, the referring site, an approximate country, and the type of browser and device. It does not set an analytics cookie, it does not attach the visit to your name, and the numbers are not sold or used for advertising."
+          "Vercel Web Analytics records that a page was opened, which page, the referring site, an approximate country, and the type of browser and device. It does not set an analytics cookie, it does not attach the visit to your name, and the numbers are not sold or used for advertising.",
+          "Google Analytics is separate, and it runs only after you accept it on the site. It sets a cookie, records the page, records which booking button was used, and records that a call was booked when Cal.com returns you to this site. The attendee's name, email, and phone are not sent to Google. The choice is stored in this browser. Decline means Google Analytics does not run. It is not used for advertising."
         ]
       },
       {
@@ -35,7 +36,7 @@
       {
         "heading": "How long it is kept",
         "paragraphs": [
-          "Email is kept while the conversation is still useful, and deleted when you ask. Analytics stays in Vercel's aggregated reports. A note to hello@helixgrowth.io is enough to ask what was kept from your emails or bookings, to correct it, or to delete it."
+          "Email is kept while the conversation is still useful, and deleted when you ask. Vercel keeps its aggregated page reports. Google keeps the accepted Analytics reports under the retention setting on that account. A note to hello@helixgrowth.io is enough to ask what was kept from your emails or bookings, to correct it, or to delete it."
         ]
       },
       {

@@ -139,7 +139,7 @@ export function CaseArticle() {
         </section>
       </article>
 
-      <section className="on-graphite wash-host-dark wash-shift relative overflow-hidden text-ground">
+      <section id="close" className="on-graphite wash-host-dark wash-shift relative overflow-hidden text-ground">
         <StrandField tone="dark" />
         <div className="relative mx-auto max-w-page px-6 py-16 md:px-10 md:py-24">
           <HelixMark className="mb-8 w-full max-w-md text-ground/50" />

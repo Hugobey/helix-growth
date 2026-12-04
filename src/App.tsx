@@ -1,12 +1,16 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { AnalyticsConsentBar } from "./components/AnalyticsConsent";
 import { filterAnalyticsEvent, shouldRecordAnalytics } from "./lib/analytics";
+import { ctaFromLink, ctaRegion } from "./lib/cta";
 import { isOwnerDevice } from "./lib/device";
+import { recordCtaClick, recordPageView } from "./lib/google-analytics";
 import { usePageMeta } from "./lib/meta";
 import { EditorialWash } from "./components/EditorialWash";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
+import { Booked } from "./pages/Booked";
 import { CaseArticle } from "./pages/CaseArticle";
 import { Cases } from "./pages/Cases";
 import { Home } from "./pages/Home";
@@ -23,6 +27,28 @@ function RouteAnalytics() {
   const { pathname } = useLocation();
   if (!shouldRecordAnalytics(window.location.hostname, isOwnerDevice())) return null;
   return <Analytics route={pathname} path={pathname} beforeSend={filterAnalyticsEvent} />;
+}
+
+function GoogleAnalytics() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    recordPageView(pathname);
+  }, [pathname]);
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      const cta = ctaFromLink(anchor.href, anchor.textContent ?? "", window.location.pathname, ctaRegion(anchor));
+      if (!cta) return;
+      if (anchor.href !== cta.url) anchor.href = cta.url;
+      recordCtaClick(cta, window.location.pathname);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+  return null;
 }
 
 function ScrollManager() {
@@ -76,6 +102,7 @@ export function App() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/growth-sprint" element={<Sprint />} />
         <Route path="/preparing-for-a-growth-review" element={<Prepare />} />
+        <Route path="/booked" element={<Booked />} />
         <Route path="/privacy" element={<LegalNotice />} />
         <Route path="/terms" element={<LegalNotice />} />
         <Route path="/legal" element={<LegalNotice />} />
@@ -85,6 +112,8 @@ export function App() {
       </Routes>
       <Footer />
       <RouteAnalytics />
+      <GoogleAnalytics />
+      <AnalyticsConsentBar />
     </>
   );
 }

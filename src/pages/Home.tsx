@@ -188,7 +188,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="on-graphite wash-host-dark wash-shift relative overflow-hidden text-ground">
+      <section id="close" className="on-graphite wash-host-dark wash-shift relative overflow-hidden text-ground">
         <StrandField tone="dark" />
         <div className="relative mx-auto max-w-page px-6 section-pad md:px-10">
           <HelixMark className="mb-10 w-full max-w-md text-ground/50" />

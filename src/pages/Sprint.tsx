@@ -235,7 +235,7 @@ export function Sprint() {
         </div>
       </section>
 
-      <section className="on-graphite wash-host-dark wash-shift relative overflow-hidden text-ground">
+      <section id="close" className="on-graphite wash-host-dark wash-shift relative overflow-hidden text-ground">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-36 overflow-hidden md:h-48" aria-hidden="true">
           <StrandField tone="dark" />
         </div>

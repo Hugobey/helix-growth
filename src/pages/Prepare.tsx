@@ -71,7 +71,7 @@ export function Prepare() {
         </ol>
       </section>
 
-      <section className="border-t border-ink/10">
+      <section id="ready" className="border-t border-ink/10">
         <div className="mx-auto grid max-w-page gap-10 px-6 section-pad md:px-10 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-[clamp(2rem,3.5vw,2.8rem)] leading-[1.02]">What this is not.</h2>

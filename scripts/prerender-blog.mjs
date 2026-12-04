@@ -509,7 +509,7 @@ function writeStatic(page) {
     title: page.title,
     description: page.description,
     canonical,
-    robots: "index,follow",
+    robots: page.robots ?? "index,follow",
     properties: {
       "og:type": "website",
       "og:title": page.title,
@@ -760,6 +760,14 @@ for (const post of posts) {
 
 const legalPages = JSON.parse(readFileSync(join(root, "src/legal/pages.json"), "utf8"));
 for (const page of [...marketingPages(), ...casePages(), ...legalPages.map(legalPage)]) writeStatic(page);
+writeStatic({
+  path: "/booked",
+  title: "Call booked — Helix Growth",
+  description: "Your call with Helix Growth is booked.",
+  h1: "Your call is booked.",
+  robots: "noindex, follow",
+  body: `<main id="main"><p>Helix Growth</p><h1>Your call is booked.</h1><p>The details are on their way by email. The link in that message is where a change is made.</p><p><a href="/">Back to Helix Growth</a></p></main>`,
+});
 
 writeFileSync(join(root, "dist/404.html"), notFoundHtml(shell));
 
