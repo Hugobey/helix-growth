@@ -98,6 +98,7 @@ export function Home() {
                       delay={index * 700}
                       start={client.start}
                       poster={client.poster || undefined}
+                      file={client.file}
                       crop={client.kind === "youtube" ? "landscape" : "native"}
                       tone={client.id === "prose" ? "rose" : client.id === "perifit" ? "pine" : "navy"}
                     />

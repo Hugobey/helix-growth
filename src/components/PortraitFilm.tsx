@@ -11,6 +11,7 @@ export function PortraitFilm({
   delay = 0,
   start,
   poster,
+  file,
   crop = "native",
   tone = "navy",
 }: {
@@ -20,6 +21,7 @@ export function PortraitFilm({
   delay?: number;
   start?: number;
   poster?: string;
+  file?: string;
   crop?: "native" | "landscape";
   tone?: "navy" | "rose" | "pine";
 }) {
@@ -53,7 +55,7 @@ export function PortraitFilm({
         if (!entry.isIntersecting) return;
         io.disconnect();
         timer = window.setTimeout(() => {
-          setSrc(kind === "tiktok" ? tiktokSrc(id) : youtubeSrc(id, start));
+          setSrc(file || (kind === "tiktok" ? tiktokSrc(id) : youtubeSrc(id, start)));
         }, delay);
       },
       { rootMargin: "160px" },
@@ -63,7 +65,7 @@ export function PortraitFilm({
       io.disconnect();
       window.clearTimeout(timer);
     };
-  }, [delay, id, kind, reduce, start]);
+  }, [delay, file, id, kind, reduce, start]);
 
   const still = poster || (kind === "image" ? id : kind === "youtube" ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : "");
   const showStill = Boolean(still) && !posterFailed;
@@ -89,7 +91,20 @@ export function PortraitFilm({
           <HelixMark className="absolute inset-x-[-18%] top-[16%] w-[136%] text-white/45" />
         </div>
       )}
-      {src && !failed && kind !== "image" && (
+      {src && file && !failed && (
+        <video
+          className="absolute inset-0 z-[2] h-full w-full object-cover object-center"
+          src={src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          tabIndex={-1}
+          onError={() => setFailed(true)}
+        />
+      )}
+      {src && !file && !failed && kind !== "image" && (
         <iframe
           ref={frame}
           title={title}
