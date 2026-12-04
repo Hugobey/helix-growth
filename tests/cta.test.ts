@@ -57,8 +57,9 @@ describe("call to action", () => {
 });
 
 describe("analytics consent", () => {
-  it("asks until a choice is stored, and stays quiet for this browser", () => {
+  it("stays until cookies are accepted", () => {
     assert.equal(shouldAskConsent("G-TEST1234", null, false, false), true);
+    assert.equal(shouldAskConsent("G-TEST1234", "denied", false, false), true);
     assert.equal(shouldAskConsent(null, null, false, true), true);
     assert.equal(shouldAskConsent(null, null, false, false), false);
     assert.equal(shouldAskConsent("G-TEST1234", "granted", false, true), false);

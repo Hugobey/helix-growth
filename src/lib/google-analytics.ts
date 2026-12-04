@@ -35,7 +35,7 @@ export function writeConsent(value: AnalyticsConsent) {
 }
 
 export function shouldAskConsent(id: string | null, consent: AnalyticsConsent | null, owner: boolean, dev: boolean): boolean {
-  if (owner || consent) return false;
+  if (owner || consent === "granted") return false;
   return Boolean(id) || dev;
 }
 

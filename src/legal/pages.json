@@ -24,7 +24,7 @@
         "heading": "Analytics",
         "paragraphs": [
           "Vercel Web Analytics records that a page was opened, which page, the referring site, an approximate country, and the type of browser and device. It does not set an analytics cookie, it does not attach the visit to your name, and the numbers are not sold or used for advertising.",
-          "Google Analytics is separate, and it runs only after you accept it on the site. It sets a cookie, records the page, records which booking button was used, and records that a call was booked when Cal.com returns you to this site. The attendee's name, email, and phone are not sent to Google. The choice is stored in this browser. Decline means Google Analytics does not run. It is not used for advertising."
+          "Google Analytics is separate, and it runs only after you accept the notice on the site. Until you accept, it does not run. It sets a cookie, records the page, records which booking button was used, and records that a call was booked when Cal.com returns you to this site. The attendee's name, email, and phone are not sent to Google. The choice is stored in this browser. It is not used for advertising."
         ]
       },
       {
