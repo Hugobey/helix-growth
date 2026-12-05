@@ -1,6 +1,7 @@
 import { shouldRecordAnalytics } from "./analytics.ts";
 
 export const CONSENT_KEY = "helixgrowth.analytics";
+export const GTM_CONTAINER_ID = "GTM-KQCRGC6B";
 export type AnalyticsConsent = "granted" | "denied";
 
 type Gtag = (...args: unknown[]) => void;
@@ -10,6 +11,10 @@ declare global {
     dataLayer?: unknown[];
     gtag?: Gtag;
   }
+}
+
+export function googleTagSrc(id = GTM_CONTAINER_ID): string {
+  return `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`;
 }
 
 export function measurementId(): string | null {
@@ -40,7 +45,7 @@ export function shouldAskConsent(id: string | null, consent: AnalyticsConsent | 
 }
 
 export function canSendAnalytics(hostname = window.location.hostname): boolean {
-  return Boolean(measurementId()) && readConsent() === "granted" && shouldRecordAnalytics(hostname);
+  return readConsent() === "granted" && shouldRecordAnalytics(hostname);
 }
 
 let loading: Promise<void> | null = null;
@@ -52,11 +57,12 @@ function installGtag() {
   } as Gtag;
 }
 
-export function loadGoogleAnalytics(id: string): Promise<void> {
-  if (window.gtag) return Promise.resolve();
+export function loadGoogleAnalytics(): Promise<void> {
+  if (document.querySelector("script[data-gtm-container]")) return Promise.resolve();
   if (loading) return loading;
   loading = new Promise((resolve, reject) => {
     installGtag();
+    window.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
     window.gtag?.("js", new Date());
     window.gtag?.("consent", "default", {
       analytics_storage: "granted",
@@ -64,10 +70,12 @@ export function loadGoogleAnalytics(id: string): Promise<void> {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
-    window.gtag?.("config", id, { send_page_view: false });
+    const ga = measurementId();
+    if (ga) window.gtag?.("config", ga, { send_page_view: false });
     const script = document.createElement("script");
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    script.dataset.gtmContainer = GTM_CONTAINER_ID;
+    script.src = googleTagSrc();
     script.onload = () => resolve();
     script.onerror = () => {
       loading = null;
@@ -79,9 +87,8 @@ export function loadGoogleAnalytics(id: string): Promise<void> {
 }
 
 function send(name: string, params: Record<string, string>) {
-  const id = measurementId();
-  if (!id || !canSendAnalytics()) return;
-  void loadGoogleAnalytics(id)
+  if (!canSendAnalytics()) return;
+  void loadGoogleAnalytics()
     .then(() => {
       window.gtag?.("event", name, { ...params, transport_type: "beacon" });
     })

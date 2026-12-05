@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { bookingFromSearch, ctaFromLink, offerFromNotes, publicBookingSearch } from "../src/lib/cta.ts";
-import { shouldAskConsent } from "../src/lib/google-analytics.ts";
+import { GTM_CONTAINER_ID, googleTagSrc, shouldAskConsent } from "../src/lib/google-analytics.ts";
 
 describe("call to action", () => {
   it("names a booking button and keeps the offer in the link", () => {
@@ -64,5 +64,10 @@ describe("analytics consent", () => {
     assert.equal(shouldAskConsent(null, null, false, false), false);
     assert.equal(shouldAskConsent("G-TEST1234", "granted", false, true), false);
     assert.equal(shouldAskConsent("G-TEST1234", null, true, true), false);
+  });
+
+  it("loads the Helix Growth tag container", () => {
+    assert.equal(GTM_CONTAINER_ID, "GTM-KQCRGC6B");
+    assert.equal(googleTagSrc(), "https://www.googletagmanager.com/gtm.js?id=GTM-KQCRGC6B");
   });
 });

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { isOwnerDevice } from "../lib/device";
-import { measurementId, readConsent, recordPageView, shouldAskConsent, writeConsent, type AnalyticsConsent } from "../lib/google-analytics";
+import { GTM_CONTAINER_ID, readConsent, recordPageView, shouldAskConsent, writeConsent, type AnalyticsConsent } from "../lib/google-analytics";
 
 export function AnalyticsConsentBar() {
   const { pathname } = useLocation();
   const [consent, setConsent] = useState<AnalyticsConsent | null>(() => readConsent());
-  const open = shouldAskConsent(measurementId(), consent, isOwnerDevice(), import.meta.env.DEV);
+  const open = shouldAskConsent(GTM_CONTAINER_ID, consent, isOwnerDevice(), import.meta.env.DEV);
 
   if (!open) return null;
 
