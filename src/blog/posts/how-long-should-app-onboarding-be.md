@@ -1,7 +1,7 @@
 ---
-title: "Stop counting onboarding screens."
+title: "Short VS long onboarding"
 seoTitle: "How Long Should App Onboarding Be? What the Data Says"
-description: "Short or long app onboarding? Industry data shows screen count alone doesn't predict revenue. Here's how to decide, plus the rules that matter more."
+description: "Short or long onboarding? Industry data shows screen count alone doesn't predict revenue. Here's how to decide, plus the rules that matter more."
 slug: "how-long-should-app-onboarding-be"
 category: "Onboarding"
 tags: ["app onboarding length", "onboarding screens", "mobile app onboarding", "onboarding best practices", "paywall onboarding", "subscription apps"]
