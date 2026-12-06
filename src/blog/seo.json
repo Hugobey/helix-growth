@@ -84,6 +84,90 @@
     }
   },
   "articles": {
+    "how-long-should-app-onboarding-be": {
+      "url": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be",
+      "title": "How Long Should App Onboarding Be? What the Data Says",
+      "description": "Short or long app onboarding? Industry data shows screen count alone doesn't predict revenue. Here's how to decide, plus the rules that matter more.",
+      "canonical": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "Stop counting onboarding screens.",
+        "description": "Short or long app onboarding? Industry data shows screen count alone doesn't predict revenue. Here's how to decide, plus the rules that matter more.",
+        "url": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be",
+        "image": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "Helix Growth article: Stop counting onboarding screens.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "How Long Should App Onboarding Be? What the Data Says",
+        "description": "Short or long app onboarding? Industry data shows screen count alone doesn't predict revenue. Here's how to decide, plus the rules that matter more.",
+        "image": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be#article",
+            "headline": "Stop counting onboarding screens.",
+            "description": "Short or long app onboarding? Industry data shows screen count alone doesn't predict revenue. Here's how to decide, plus the rules that matter more.",
+            "url": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be",
+            "image": [
+              "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be/og.jpg"
+            ],
+            "datePublished": "2026-12-06",
+            "dateModified": "2026-12-06",
+            "inLanguage": "en",
+            "wordCount": 1499,
+            "articleSection": "Onboarding",
+            "keywords": "app onboarding length, onboarding screens, mobile app onboarding, onboarding best practices, paywall onboarding, subscription apps",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Stop counting onboarding screens.",
+                "item": "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be"
+              }
+            ]
+          }
+        ]
+      }
+    },
     "paywall-exposure-vs-conversion-rate": {
       "url": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate",
       "title": "Paywall Exposure vs Conversion Rate: Perifit Case Study",
@@ -173,7 +257,7 @@
     "url": "https://www.helixgrowth.io/blog",
     "canonical": "https://www.helixgrowth.io/blog",
     "title": "Mobile App Growth Blog | Helix Growth",
-    "description": "Essays on mobile app growth: product-led growth, paywall exposure, activation, conversion, retention and referral, from Helix Growth.",
+    "description": "Essays on mobile app growth: product-led growth, onboarding, paywall exposure, activation, conversion, retention and referral, from Helix Growth.",
     "h1": "Notes on mobile app growth."
   }
 }

@@ -3,7 +3,14 @@
   <channel>
     <title>Helix Growth blog</title>
     <link>https://www.helixgrowth.io/blog</link>
-    <description>Essays on mobile app growth: product-led growth, paywall exposure, activation, conversion, retention and referral, from Helix Growth.</description>
+    <description>Essays on mobile app growth: product-led growth, onboarding, paywall exposure, activation, conversion, retention and referral, from Helix Growth.</description>
+    <item>
+      <title>Stop counting onboarding screens.</title>
+      <link>https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be</link>
+      <guid>https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Short onboardings win. Long onboardings win. Both camps have charts to prove it. Here is why screen count is the wrong question, and what to look at instead.</description>
+    </item>
     <item>
       <title>You don't always need to fix your paywall</title>
       <link>https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate</link>

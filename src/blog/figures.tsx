@@ -9,6 +9,10 @@ import exposure from "./figures/paywall-exposure-vs-conversion-rate/exposure.svg
 import exposureMobile from "./figures/paywall-exposure-vs-conversion-rate/exposure-mobile.svg?raw";
 import usageCurve from "./figures/paywall-exposure-vs-conversion-rate/usage-curve.svg?raw";
 import usageCurveMobile from "./figures/paywall-exposure-vs-conversion-rate/usage-curve-mobile.svg?raw";
+import lengthVsRevenue from "./figures/how-long-should-app-onboarding-be/length-vs-revenue.svg?raw";
+import lengthVsRevenueMobile from "./figures/how-long-should-app-onboarding-be/length-vs-revenue-mobile.svg?raw";
+import screensByCategory from "./figures/how-long-should-app-onboarding-be/screens-by-category.svg?raw";
+import screensByCategoryMobile from "./figures/how-long-should-app-onboarding-be/screens-by-category-mobile.svg?raw";
 
 const figures: Record<string, { desktop: string; mobile: string; caption: string }> = {
   "growth-models": {
@@ -35,6 +39,16 @@ const figures: Record<string, { desktop: string; mobile: string; caption: string
     desktop: usageCurve,
     mobile: usageCurveMobile,
     caption: "Conversion by usage: where to ask. Illustrative, not real data.",
+  },
+  "length-vs-revenue": {
+    desktop: lengthVsRevenue,
+    mobile: lengthVsRevenueMobile,
+    caption: "Short and long onboardings both reach high revenue. Source: Appllama, Nov 2026, estimates.",
+  },
+  "screens-by-category": {
+    desktop: screensByCategory,
+    mobile: screensByCategoryMobile,
+    caption: "Average onboarding screens by category. Source: Mobbin.",
   },
 };
 

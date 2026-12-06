@@ -16,6 +16,8 @@ const captions = {
   "growth-loop": "The loop: acquisition, activation, retention, referral.",
   exposure: "A conversion rate only measures the users who see the paywall.",
   "usage-curve": "Conversion by usage: where to ask. Illustrative, not real data.",
+  "length-vs-revenue": "Short and long onboardings both reach high revenue. Source: Appllama, Nov 2026, estimates.",
+  "screens-by-category": "Average onboarding screens by category. Source: Mobbin.",
 };
 
 function esc(value) {
@@ -237,10 +239,15 @@ function relatedHtml(slug, studies) {
 }
 
 function keepReadingHtml(post, posts) {
-  const next = posts.find((item) => item.slug !== post.slug);
-  if (!next) return "";
-  const coverSmall = next.cover.replace(/\.webp$/, "-800.webp");
-  return `<section class="article-next" aria-labelledby="keep-reading"><h2 id="keep-reading">Keep reading</h2><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(next.coverAlt)}" loading="lazy" /><p class="article-next-title">${esc(next.title)}</p><p class="text-mute">${esc(next.excerpt)}</p></a></section>`;
+  const others = posts.filter((item) => item.slug !== post.slug);
+  if (others.length === 0) return "";
+  const cards = others
+    .map((next) => {
+      const coverSmall = next.cover.replace(/\.webp$/, "-800.webp");
+      return `<li><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(next.coverAlt)}" loading="lazy" /><p class="article-next-title">${esc(next.title)}</p><p class="text-mute">${esc(next.excerpt)}</p></a></li>`;
+    })
+    .join("");
+  return `<section class="article-next" aria-labelledby="keep-reading"><h2 id="keep-reading">Keep reading</h2><ul class="article-next-list">${cards}</ul></section>`;
 }
 
 function articleDocument(post, posts, studies, cal) {
@@ -726,23 +733,34 @@ for (const post of posts) {
   const dir = join(root, "dist/blog", post.slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page);
-  const specific =
-    post.slug === "product-led-growth-mobile-apps"
-      ? [
-          "Most founders are trying to solve a product problem with a marketing solution.",
-          "Two ways to build a growing business.",
-          "Same acquisition, different foundation. Illustrative.",
-          "The loop: acquisition, activation, retention, referral.",
-          "What is product-led growth for a mobile app?",
-          'href="/methodology"',
-          "Keep reading",
-        ]
-      : [
-          "A conversion rate only measures the users who see the paywall.",
-          "Conversion by usage: where to ask. Illustrative, not real data.",
-          "What is paywall exposure?",
-          "Keep reading",
-        ];
+  const checks = {
+    "product-led-growth-mobile-apps": [
+      "Most founders are trying to solve a product problem with a marketing solution.",
+      "Two ways to build a growing business.",
+      "Same acquisition, different foundation. Illustrative.",
+      "The loop: acquisition, activation, retention, referral.",
+      "What is product-led growth for a mobile app?",
+      'href="/methodology"',
+      "Keep reading",
+    ],
+    "paywall-exposure-vs-conversion-rate": [
+      "A conversion rate only measures the users who see the paywall.",
+      "Conversion by usage: where to ask. Illustrative, not real data.",
+      "What is paywall exposure?",
+      "Keep reading",
+    ],
+    "how-long-should-app-onboarding-be": [
+      "Short and long onboardings both reach high revenue. Source: Appllama, Nov 2026, estimates.",
+      "Average onboarding screens by category. Source: Mobbin.",
+      "What the data says about onboarding length",
+      "How to decide: short or long?",
+      'href="/blog/paywall-exposure-vs-conversion-rate"',
+      "Keep reading",
+      "Stop counting onboarding screens.",
+    ],
+  };
+  const specific = checks[post.slug];
+  if (!specific) throw new Error(`No prerender checks for ${post.slug}.`);
   assertPage(page, [
     article.title,
     article.canonical,
@@ -755,7 +773,15 @@ for (const post of posts) {
     'href="/case-studies/wizz"',
     `href="${cal}"`,
     post.coverAlt,
+    ...posts.filter((item) => item.slug !== post.slug).map((item) => `href="/blog/${item.slug}"`),
   ]);
+  assertNoApex(page, post.slug);
+  if (!article.canonical.startsWith(`${origin}/blog/${post.slug}`)) {
+    throw new Error(`${post.slug} canonical is not on www.`);
+  }
+  if (article.jsonLd["@graph"]?.some((node) => node["@type"] === "FAQPage")) {
+    throw new Error(`${post.slug} JSON-LD includes FAQPage.`);
+  }
 }
 
 const legalPages = JSON.parse(readFileSync(join(root, "src/legal/pages.json"), "utf8"));

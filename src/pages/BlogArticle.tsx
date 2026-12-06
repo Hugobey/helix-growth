@@ -95,7 +95,7 @@ export function BlogArticle() {
   }
 
   const related = relatedFor(post.slug).map((item) => caseBySlug(item)).filter((item) => item !== undefined);
-  const next = allPosts().find((item) => item.slug !== post.slug);
+  const others = allPosts().filter((item) => item.slug !== post.slug);
 
   return (
     <main id="main">
@@ -178,22 +178,28 @@ export function BlogArticle() {
                 ))}
               </ul>
             </section>
-            {next ? (
+            {others.length > 0 ? (
               <section className="article-next" aria-labelledby="keep-reading">
                 <h2 id="keep-reading">Keep reading</h2>
-                <Link to={`/blog/${next.slug}`}>
-                  <img
-                    src={next.cover}
-                    srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
-                    sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)"
-                    width={1600}
-                    height={900}
-                    alt={next.coverAlt}
-                    loading="lazy"
-                  />
-                  <p className="article-next-title">{next.title}</p>
-                  <p className="text-mute">{next.excerpt}</p>
-                </Link>
+                <ul className="article-next-list">
+                  {others.map((next) => (
+                    <li key={next.slug}>
+                      <Link to={`/blog/${next.slug}`}>
+                        <img
+                          src={next.cover}
+                          srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
+                          sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)"
+                          width={1600}
+                          height={900}
+                          alt={next.coverAlt}
+                          loading="lazy"
+                        />
+                        <p className="article-next-title">{next.title}</p>
+                        <p className="text-mute">{next.excerpt}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </section>
             ) : null}
           </div>

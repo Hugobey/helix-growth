@@ -643,6 +643,16 @@ html .point-mark {
   margin-top: 3.5rem;
 }
 
+.article-next-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article-next-list li + li {
+  margin-top: 2rem;
+}
+
 .article-next a {
   display: block;
   color: inherit;

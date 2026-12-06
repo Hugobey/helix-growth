@@ -269,6 +269,10 @@ export const caseStudies: CaseStudy[] = [
     },
     seoTitle: "Prose onboarding conversion case study — Helix Growth",
     seoDescription: "Trust before the ask. Prose onboarding conversion improved 34% relative to the previous version, validated through an A/B test.",
+    essay: {
+      href: "/blog/how-long-should-app-onboarding-be",
+      title: "Stop counting onboarding screens.",
+    },
   },
   {
     slug: "perifit",
