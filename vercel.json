@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/case-studies/wizz", "destination": "/case-studies/dating-app", "permanent": true }
+  ],
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [

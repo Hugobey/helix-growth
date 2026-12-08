@@ -169,28 +169,28 @@ export function Sprint() {
         </div>
       </section>
 
-      <section className="border-t border-ink/10" aria-labelledby="wizz-title">
+      <section className="border-t border-ink/10" aria-labelledby="dating-title">
         <div className="mx-auto max-w-page px-6 section-pad md:px-10">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">A related decision</p>
-          <h2 id="wizz-title" className="mt-4 max-w-[18ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">
+          <h2 id="dating-title" className="mt-4 max-w-[18ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">
             The product was the growth lever.
           </h2>
           <article className="mt-10 grid gap-8 border border-ink/10 p-6 md:grid-cols-[0.7fr_1.3fr] md:p-10">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">Wizz · Monetization</p>
-              <p className="mt-4 font-display text-[clamp(3rem,6vw,4.6rem)] leading-[0.86] text-accent">+$1M</p>
-              <p className="mt-3 text-[15px] text-mute">MRR, from about $3M in October 2025 to about $4M in November 2025.</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-tide">A major dating app · Monetization</p>
+              <p className="mt-4 font-display text-[clamp(3rem,6vw,4.6rem)] leading-[0.86] text-accent">+33%</p>
+              <p className="mt-3 text-[15px] text-mute">Lift, from one monetization feature.</p>
             </div>
             <div>
               <h3 className="font-display text-[2rem] leading-[1.05]">Turning passive monetization into an immediate opportunity.</h3>
               <p className="mt-4 text-[16px] leading-relaxed">
-                Revenue had held near $3M. The mechanic already in the product was not giving a Gen Z audience a reason to act now. The work was a new monetization concept, kept by the company, and it contributed to that increase. $4M was the highest MRR reached.
+                Revenue had held steady. The mechanic already in the product was not giving the audience a reason to act now. The work was a new monetization concept, kept by the company, and it contributed to a +33% lift.
               </p>
               <p className="mt-4 text-[15px] leading-relaxed text-mute">
-                One initiative, in one month. Not a series, and not a result we can promise the next product.
+                One initiative. Not a series, and not a result we can promise the next product.
               </p>
-              <Link className="mt-6 inline-flex min-h-11 items-center text-[15px] underline decoration-ink/30 underline-offset-4" to="/case-studies/wizz">
-                Read the Wizz case study
+              <Link className="mt-6 inline-flex min-h-11 items-center text-[15px] underline decoration-ink/30 underline-offset-4" to="/case-studies/dating-app">
+                Read the case study
               </Link>
             </div>
           </article>

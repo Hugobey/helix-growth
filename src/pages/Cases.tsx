@@ -57,7 +57,11 @@ export function Cases() {
               className="group grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16"
             >
               <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <img src={item.logo} alt={item.name} className={item.logoClass} />
+                {item.logo ? (
+                  <img src={item.logo} alt={item.name} className={item.logoClass} />
+                ) : (
+                  <p className="font-display text-[1.7rem] leading-none">{item.name}</p>
+                )}
                 <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-tide">{item.category}</p>
                 <h2 className="mt-3 max-w-[18ch] font-display text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.02]">{item.headline}</h2>
                 <p className="mt-4 max-w-[38ch] text-[1.05rem] leading-relaxed text-mute">{item.summary}</p>

@@ -100,11 +100,11 @@ function loadSite() {
   const cal = source.match(/export const CAL = "([^"]+)"/)?.[1];
   if (!cal) throw new Error("CAL is missing from src/content.ts.");
   const studies = new Map();
-  const pattern = /slug: "(wizz|prose|perifit)"[\s\S]*?name: "([^"]+)"[\s\S]*?headline: "([^"]+)"/g;
+  const pattern = /slug: "(dating-app|prose|perifit)"[\s\S]*?name: "([^"]+)"[\s\S]*?headline: "([^"]+)"/g;
   for (const match of source.matchAll(pattern)) {
     studies.set(match[1], { slug: match[1], name: match[2], headline: match[3] });
   }
-  for (const slug of ["prose", "perifit", "wizz"]) {
+  for (const slug of ["prose", "perifit", "dating-app"]) {
     if (!studies.has(slug)) throw new Error(`Case study ${slug} is missing from src/content.ts.`);
   }
   return { cal, studies };
@@ -225,7 +225,7 @@ function tocHtml(headings, details) {
 }
 
 function relatedOrder(slug) {
-  return slug === "paywall-exposure-vs-conversion-rate" ? ["perifit", "prose", "wizz"] : ["prose", "perifit", "wizz"];
+  return slug === "paywall-exposure-vs-conversion-rate" ? ["perifit", "prose", "dating-app"] : ["prose", "perifit", "dating-app"];
 }
 
 function relatedHtml(slug, studies) {
@@ -310,7 +310,7 @@ function sitemap(posts, legalPages) {
   const urls = [
     "/",
     "/case-studies",
-    "/case-studies/wizz",
+    "/case-studies/dating-app",
     "/case-studies/prose",
     "/case-studies/perifit",
     "/pricing",
@@ -398,7 +398,7 @@ function caseStudiesFrom(source) {
   const end = source.indexOf("export const relatedCases");
   if (start === -1 || end === -1) throw new Error("caseStudies block is missing from src/content.ts.");
   const body = source.slice(start, end);
-  const parts = body.split(/slug: "(wizz|prose|perifit)"/);
+  const parts = body.split(/slug: "(dating-app|prose|perifit)"/);
   const studies = [];
   for (let index = 1; index < parts.length; index += 2) {
     const slug = parts[index];
@@ -601,7 +601,7 @@ function homeHtml(html) {
   const resultsStart = source.indexOf("export const results = [");
   const resultsEnd = source.indexOf("export const clients");
   if (resultsStart === -1 || resultsEnd === -1) throw new Error("Homepage results are missing from src/content.ts.");
-  const results = [...source.slice(resultsStart, resultsEnd).matchAll(/id: "(wizz|prose|perifit)"[\s\S]*?name: "([^"]+)"[\s\S]*?figure: "([^"]+)"[\s\S]*?label: "([^"]+)"[\s\S]*?body: "([^"]+)"/g)];
+  const results = [...source.slice(resultsStart, resultsEnd).matchAll(/id: "(dating-app|prose|perifit)"[\s\S]*?name: "([^"]+)"[\s\S]*?figure: "([^"]+)"[\s\S]*?label: "([^"]+)"[\s\S]*?body: "([^"]+)"/g)];
   if (results.length !== 3) throw new Error(`Expected three homepage results, found ${results.length}.`);
   const footer = readFileSync(join(root, "src/components/Footer.tsx"), "utf8");
   const links = [
@@ -641,7 +641,7 @@ function homeHtml(html) {
   }
   const ld = next.match(/application\/ld\+json/g) ?? [];
   if (ld.length !== 1) throw new Error("Homepage JSON-LD is duplicated.");
-  assertPage(next, [h1, intro, 'href="/case-studies/wizz"', 'href="/case-studies/prose"', 'href="/case-studies/perifit"', `${origin}/`]);
+  assertPage(next, [h1, intro, 'href="/case-studies/dating-app"', 'href="/case-studies/prose"', 'href="/case-studies/perifit"', `${origin}/`]);
   assertNoApex(next, "Homepage");
   return next;
 }
@@ -770,7 +770,7 @@ for (const post of posts) {
     "Related case studies",
     'href="/case-studies/prose"',
     'href="/case-studies/perifit"',
-    'href="/case-studies/wizz"',
+    'href="/case-studies/dating-app"',
     `href="${cal}"`,
     post.coverAlt,
     ...posts.filter((item) => item.slug !== post.slug).map((item) => `href="/blog/${item.slug}"`),

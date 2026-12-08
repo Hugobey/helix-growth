@@ -87,28 +87,6 @@
   }
 }
 
-.chart-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .chart-draw {
-    stroke-dashoffset: 1;
-    animation: chart-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .chart-draw-late {
-    animation-delay: 0.55s;
-  }
-}
-
-@keyframes chart-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 .font-display {
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
   font-synthesis: none;

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
-import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnalyticsConsentBar } from "./components/AnalyticsConsent";
 import { filterAnalyticsEvent, shouldRecordAnalytics } from "./lib/analytics";
 import { ctaFromLink, ctaRegion } from "./lib/cta";
@@ -97,6 +97,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/case-studies" element={<Cases />} />
+        <Route path="/case-studies/wizz" element={<Navigate to="/case-studies/dating-app" replace />} />
         <Route path="/case-studies/:slug" element={<CaseArticle />} />
         <Route path="/methodology" element={<Method />} />
         <Route path="/pricing" element={<Pricing />} />

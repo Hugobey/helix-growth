@@ -12,8 +12,8 @@ import { useReducedMotion } from "framer-motion";
 
 function relatedFor(slug: string) {
   return slug === "paywall-exposure-vs-conversion-rate"
-    ? (["perifit", "prose", "wizz"] as const)
-    : (["prose", "perifit", "wizz"] as const);
+    ? (["perifit", "prose", "dating-app"] as const)
+    : (["prose", "perifit", "dating-app"] as const);
 }
 
 function ReadingProgress() {

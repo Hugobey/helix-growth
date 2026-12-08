@@ -28,14 +28,14 @@ export type Study = {
 
 export const studies: Study[] = [
   {
-    id: "wizz",
+    id: "dating-app",
     kicker: "Monetization feature",
-    name: "Wizz",
-    context: "Social discovery app. MRR had held near $3M for several months.",
+    name: "A major dating app",
+    context: "A major dating app. Revenue had held steady for several months.",
     bottleneck: "Revenue had to move from the live product, not from a new channel.",
     experiment: "One monetization feature. It was the only monetization initiative that worked, and it was retained.",
-    metrics: [{ value: "+$1M MRR", label: "About $3M in October 2025 to about $4M in November 2025. $4M was the highest MRR reached." }],
-    note: "The feature contributed to that increase. Not a monthly series.",
+    metrics: [{ value: "+33% lift", label: "One monetization feature, kept by the company." }],
+    note: "The feature contributed to that lift. Not a monthly series.",
   },
   {
     id: "prose",
@@ -75,11 +75,11 @@ export const studies: Study[] = [
 
 export const results = [
   {
-    id: "wizz",
-    name: "Wizz",
-    figure: "+$1M",
-    label: "MRR",
-    body: "A monetization initiative that contributed to growth from about $3M to $4M MRR between October and November 2025.",
+    id: "dating-app",
+    name: "A major dating app",
+    figure: "+33%",
+    label: "Lift",
+    body: "A monetization initiative that contributed to a +33% lift.",
   },
   {
     id: "prose",
@@ -99,23 +99,20 @@ export const results = [
 
 export const clients = [
   {
-    id: "wizz",
-    name: "Wizz",
-    product: "Social discovery app.",
-    achievement: "Contributed to a $1M MRR increase through a new monetization initiative.",
-    logo: "/assets/wizz-white.png",
-    logoClass: "h-7 w-auto",
+    id: "dating-app",
+    name: "A major dating app",
+    product: "Dating.",
+    achievement: "+33% lift.",
+    logo: "",
+    logoClass: "",
     kind: "tiktok" as const,
-    film: "7335066212700818720",
-    file: "/films/wizz.mp4",
+    film: "",
+    file: "/films/friends.mp4",
     start: undefined as number | undefined,
-    filmTitle: "Official Wizz film. TikTok @wizz_app, video 7335066212700818720.",
-    poster: "/films/wizz.jpg",
-    gradient: "from-[#04101f]/90 via-[#04101f]/45 via-[24%] to-transparent",
-    links: [
-      { label: "App Store", href: "https://apps.apple.com/fr/app/wizz-app-chat-now/id1452906710" },
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=info.wizzapp" },
-    ],
+    filmTitle: "Friends spending time together.",
+    poster: "/films/friends.jpg",
+    gradient: "from-[#1c140f]/90 via-[#1c140f]/45 via-[24%] to-transparent",
+    links: [] as { label: string; href: string }[],
   },
   {
     id: "prose",
@@ -181,7 +178,7 @@ export const fitNo = [
   "You expect someone to implement everything without internal collaboration.",
 ];
 
-export type CaseSlug = "wizz" | "prose" | "perifit";
+export type CaseSlug = "dating-app" | "prose" | "perifit";
 
 export type CaseStudy = {
   slug: CaseSlug;
@@ -208,35 +205,27 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "wizz",
-    name: "Wizz",
+    slug: "dating-app",
+    name: "A major dating app",
     category: "Monetization strategy",
     headline: "Turning passive monetization into an immediate opportunity.",
-    summary: "The mechanic was to give Gen Z audience a reason to act now.",
-    logo: "/assets/wizz.png",
-    logoClass: "h-8 w-auto",
+    summary: "The mechanic was to give the audience a reason to act now.",
+    logo: "",
+    logoClass: "",
     figure: "+33%",
-    figureLabel: "MRR",
-    intro: "Wizz is a social discovery app, built for a Gen Z audience. The business was already producing revenue. The monetization in the product was not producing a decision.",
-    challenge: 'N/A'
-    // "Wizz had been generating approximately $3M in MRR for several months. The mechanic already in the product was not motivating users, and it was not creating value they could feel immediately."
-    ,
-    investigation: "I started by examining monetization performance, then benchmarked competing apps for other ways to monetize. The insight that changed the work: the experience in the product was too passive for Wizz's Gen Z audience.",
+    figureLabel: "Lift",
+    intro: "A major dating app, built for a Gen Z audience. The business was already producing revenue. The monetization in the product was not producing a decision.",
+    challenge: "Revenue had held steady for several months. The mechanic already in the product was not motivating users, and it was not creating value they could feel immediately.",
+    investigation: "I started by examining monetization performance, then benchmarked competing apps for other ways to monetize. The insight that changed the work: the experience in the product was too passive for this audience.",
     solution: "I developed a new monetization concept. I defined the initial requirements and worked alongside the designers and developers to bring the feature to life. My initial concept was slightly adapted.",
     moves: [],
     results: [
-      "The feature contributed to MRR increasing in 2025.",
+      "The feature contributed to a +33% lift.",
       "It became the monetization initiative the company retained.",
     ],
     diagram: "shift",
-    image: {
-      src: "/assets/wizz-product.jpg",
-      alt: "Wizz Infinity offer inside the app.",
-      caption: "Wizz, in the product.",
-      well: "bg-[#071426]",
-    },
-    seoTitle: "Wizz app monetization case study — Helix Growth",
-    seoDescription: "A passive monetization mechanic, rebuilt around an immediate decision. Big MRR lift in 2025.",
+    seoTitle: "Dating app monetization case study — Helix Growth",
+    seoDescription: "A passive monetization mechanic, rebuilt around an immediate decision. A +33% lift.",
   },
   {
     slug: "prose",
@@ -308,16 +297,16 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const relatedCases: Record<CaseSlug, { slug: CaseSlug; label: string }[]> = {
-  wizz: [
+  "dating-app": [
     { slug: "prose", label: "Onboarding conversion" },
     { slug: "perifit", label: "Paywall optimization" },
   ],
   prose: [
-    { slug: "wizz", label: "Monetization strategy" },
+    { slug: "dating-app", label: "Monetization strategy" },
     { slug: "perifit", label: "Conversion optimization" },
   ],
   perifit: [
-    { slug: "wizz", label: "Monetization strategy" },
+    { slug: "dating-app", label: "Monetization strategy" },
     { slug: "prose", label: "Onboarding conversion" },
   ],
 };

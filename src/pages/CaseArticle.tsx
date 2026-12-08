@@ -127,7 +127,7 @@ export function CaseArticle() {
             {related.map((item) => (
               <li key={item.slug}>
                 <Link to={`/case-studies/${item.slug}`} className="group block h-full border-t-4 border-tide bg-surface p-7">
-                  <img src={item.study.logo} alt="" className={item.study.logoClass} />
+                  {item.study.logo ? <img src={item.study.logo} alt="" className={item.study.logoClass} /> : null}
                   <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-tide">{item.label}</p>
                   <h3 className="mt-2 font-display text-[1.8rem] leading-none">{item.study.name}</h3>
                   <p className="mt-3 text-[15px] leading-snug text-mute">{item.study.headline}</p>

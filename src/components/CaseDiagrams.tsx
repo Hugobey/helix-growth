@@ -1,23 +1,30 @@
 export function CaseDiagram({ name }: { name: "shift" | "flow" | "exposure" }) {
-  if (name === "shift") return <WizzRevenue />;
+  if (name === "shift") return <Lift />;
   if (name === "flow") return <Flow />;
   return <Exposure />;
 }
 
-function WizzRevenue() {
+function Lift() {
   return (
     <figure>
-      <div className="overflow-hidden rounded-[1.25rem] bg-[#101010]">
-        <img
-          src="/assets/wizz-revenue.png"
-          alt="Estimated revenue chart. On 1 September 2025 the marker reads $3M, and the line rises after that."
-          width={1500}
-          height={582}
-          className="block h-auto w-full"
-        />
-      </div>
+      <svg viewBox="0 0 640 200" className="h-auto w-full" role="img" aria-labelledby="lift-title">
+        <title id="lift-title">A held line, then a rise marked +33% lift.</title>
+        <text x="0" y="18" fill="#4F4942" fontFamily="JetBrains Mono, ui-monospace, monospace" fontSize="12" letterSpacing="1.4">
+          BEFORE
+        </text>
+        <line x1="16" y1="58" x2="250" y2="58" stroke="#1C1916" strokeOpacity="0.35" strokeWidth="2" />
+        <text x="0" y="118" fill="#4F4942" fontFamily="JetBrains Mono, ui-monospace, monospace" fontSize="12" letterSpacing="1.4">
+          AFTER
+        </text>
+        <line x1="16" y1="158" x2="250" y2="158" stroke="#1C1916" strokeOpacity="0.18" strokeWidth="2" />
+        <path d="M250 158 L430 118" fill="none" stroke="#FF4D1C" strokeWidth="2.4" />
+        <circle cx="430" cy="118" r="6" fill="#FF4D1C" />
+        <text x="448" y="124" fill="#FF4D1C" fontFamily="JetBrains Mono, ui-monospace, monospace" fontSize="16">
+          +33%
+        </text>
+      </svg>
       <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-mute">
-        Estimated revenue. 1 September 2025, $3M.
+        +33% lift. Not a monthly series.
       </figcaption>
     </figure>
   );

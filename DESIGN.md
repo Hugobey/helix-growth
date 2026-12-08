@@ -34,11 +34,11 @@ One canvas helix, in the hero. It pauses off screen and draws a single frame whe
 
 ## Proof that may be named
 
-- Wizz: +$1M MRR. About $3M in October 2025 to about $4M in November 2025, after a monetization feature. The product had held near $3M. The feature was kept. $4M was the highest MRR. The chart plots only those two levels. Do not invent monthly points.
+- A major dating app: +33% lift, after one monetization feature. The feature was kept. Do not name the company. Do not state the result in millions. Do not plot monthly points.
 - Prose: +34% onboarding CVR versus the previous version. Relative, not 34 percentage points.
 - Perifit: 2× paywall CVR, from more exposure and social proof on the existing value proposition.
 
-Do not add metrics. Do not fake a Wizz interface. Official films: Prose `l-VOLNTUVTU`, Perifit `_OYmIexjX8U`, embedded from YouTube. Wizz has no embeddable official app demo.
+Do not add metrics. Do not show that dating app's name, logo, product screens, or store links. Official films: Prose `l-VOLNTUVTU`, Perifit `_OYmIexjX8U`, embedded from YouTube. The dating-app film is a free clip of friends together, `public/films/friends.mp4`.
 
 ## Offers
 

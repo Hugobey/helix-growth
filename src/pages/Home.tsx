@@ -105,7 +105,7 @@ export function Home() {
                     <div className={`film-shade pointer-events-none absolute inset-0 z-[6] bg-gradient-to-t ${client.gradient}`} />
                   </div>
                   <div className="film-copy absolute inset-x-0 bottom-0 z-10 p-5 text-white md:p-6">
-                    <img src={client.logo} alt="" className={client.logoClass} />
+                    {client.logo ? <img src={client.logo} alt="" className={client.logoClass} /> : null}
                     <h3 className="mt-4 font-display text-[2.15rem] leading-none">{client.name}</h3>
                     <p className="mt-2 text-[15px] leading-snug text-white/85">{client.product}</p>
                     <p className="mt-2 text-[15px] leading-snug">{client.achievement}</p>

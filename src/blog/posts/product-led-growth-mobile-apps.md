@@ -212,11 +212,11 @@ Then connect those observations to business outcomes.
 
 Sometimes the opportunity is a better onboarding experience.
 
-Sometimes it's a different [monetization strategy](/case-studies/wizz).
+Sometimes it's a different [monetization strategy](/case-studies/dating-app).
 
 Sometimes it's introducing a reason for users to return, or making an existing product benefit much more compelling.
 
-On [Perifit](/case-studies/perifit), a connected fitness product, showing the paywall more and adding social proof to the existing value proposition doubled paywall conversion. Here's [how that exposure work played out](/blog/paywall-exposure-vs-conversion-rate). On [Wizz](/case-studies/wizz), a social discovery app, one new monetization feature contributed to monthly recurring revenue rising from about $3M to $4M between October and November 2025.
+On [Perifit](/case-studies/perifit), a connected fitness product, showing the paywall more and adding social proof to the existing value proposition doubled paywall conversion. Here's [how that exposure work played out](/blog/paywall-exposure-vs-conversion-rate). On [a major dating app](/case-studies/dating-app), one new monetization feature contributed to a +33% lift.
 
 The point isn't to optimize every screen.
 
