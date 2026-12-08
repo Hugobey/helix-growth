@@ -912,39 +912,6 @@ html .point-mark {
   background: #000;
 }
 
-.price-included thead th:not(:first-child) {
-  height: auto;
-  padding: 1.05rem 1.15rem 0.9rem;
-  border-bottom: 1px solid rgba(22, 22, 22, 0.08);
-  vertical-align: bottom;
-}
-
-.price-included thead th.is-pop {
-  background: rgba(255, 77, 28, 0.1);
-  border-bottom-color: rgba(255, 77, 28, 0.18);
-}
-
-.price-included-name,
-.price-included-price {
-  display: block;
-}
-
-.price-included-name {
-  font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: #161616;
-}
-
-.price-included-price {
-  margin-top: 0.35rem;
-  color: #3e6d88;
-  font-size: 13px;
-  line-height: 1.3;
-}
-
 @media (max-width: 1023px) {
   .price-table {
     width: calc(3 * 100cqi);

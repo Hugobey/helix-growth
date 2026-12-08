@@ -63,37 +63,34 @@ const compareRows: { label: string; review: string; sprint: string; advisory: st
 ];
 
 const includeRows: { label: string; review: string; sprint: string; advisory: string }[] = [
-  {
-    label: "The read",
-    review: "An end-to-end UX and onboarding teardown. No data setup required.",
-    sprint: "A deep dive on UX and data for one core funnel, such as onboarding or activation.",
-    advisory: "That read, expanded across several funnels.",
-  },
-  {
-    label: "Priorities",
-    review: "The top 3 friction points hurting activation, monetization, or retention, with competitor benchmarks.",
-    sprint: "A prioritized roadmap of 3–5 opportunities, including edge cases and competitor benchmarks.",
-    advisory: "That roadmap, iterated as the work continues.",
-  },
-  {
-    label: "Segments",
-    review: "Not a breakdown by segment.",
-    sprint: "The funnel broken down by behavior, demographics, and time spent.",
-    advisory: "The same breakdown, on each funnel in scope.",
-  },
-  {
-    label: "Walkthrough",
-    review: "Annotated screenshots and a Loom of what to fix first.",
-    sprint: "A full Loom of the data insights and the design decisions.",
-    advisory: "Walkthroughs continue with the roadmap.",
-  },
-  {
-    label: "Design",
-    review: "Not included.",
-    sprint: "Ready-to-implement Figma proposals for each idea.",
-    advisory: "Those proposals, across the funnels in scope.",
-  },
+  { label: "End-to-end UX and onboarding teardown, no data setup", review: "Included", sprint: "Not included", advisory: "Not included" },
+  { label: "UX and data audit of a core funnel", review: "Not included", sprint: "1 funnel", advisory: "Several funnels" },
+  { label: "Friction points, with competitor benchmarks", review: "Top 3", sprint: "3–5", advisory: "Ongoing" },
+  { label: "Prioritized roadmap, including edge cases", review: "Not included", sprint: "Included", advisory: "Included" },
+  { label: "Segment breakdown", review: "Not included", sprint: "Included", advisory: "Included" },
+  { label: "Annotated screenshots", review: "Included", sprint: "Not included", advisory: "Not included" },
+  { label: "Loom walkthrough", review: "What to fix first", sprint: "Data and design", advisory: "Ongoing" },
+  { label: "Figma proposals", review: "Not included", sprint: "Included", advisory: "Included" },
+  { label: "Ongoing iteration and support", review: "Not included", sprint: "Not included", advisory: "Included" },
 ];
+
+function Included({ value }: { value: string }) {
+  if (value === "Not included") {
+    return (
+      <span className="inline-flex items-baseline gap-1.5 text-mute">
+        <span aria-hidden="true">—</span>
+        <span>Not included</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-baseline gap-1.5">
+      <span aria-hidden="true">✓</span>
+      {value !== "Included" && <span className="sr-only">Included. </span>}
+      <span>{value}</span>
+    </span>
+  );
+}
 
 export function PricingCurrent() {
   const jsonLd = useMemo(() => pageLd, []);
@@ -184,17 +181,20 @@ export function PricingCurrent() {
           <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">
             The work in each engagement.
           </h2>
-          <p className="price-swipe mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-mute lg:hidden">Swipe to compare</p>
-          <div className="price-scroll mt-8 lg:mt-10">
-            <table className="price-table price-included">
+          <p className="mt-5 max-w-[40rem] text-[1.05rem] leading-relaxed">
+            A check is part of that engagement. A dash is not. A note next to a check is the scope.
+          </p>
+
+          <div className="mt-8 hidden lg:block">
+            <table className="include-table">
               <caption className="sr-only">What the App Growth Review, Growth Sprint, and Growth Advisory include</caption>
               <thead>
                 <tr>
                   <th scope="col"><span className="sr-only">Included</span></th>
                   {plans.map((plan) => (
                     <th key={plan.id} scope="col" className={plan.recommended ? "is-pop" : undefined}>
-                      <span className="price-included-name">{plan.name}</span>
-                      <span className="price-included-price">{plan.price}</span>
+                      {plan.name}
+                      {plan.recommended && <span className="sr-only">, recommended</span>}
                     </th>
                   ))}
                 </tr>
@@ -204,12 +204,32 @@ export function PricingCurrent() {
                   <tr key={row.label}>
                     <th scope="row">{row.label}</th>
                     {plans.map((plan) => (
-                      <td key={plan.id} data-label={row.label} className={plan.recommended ? "is-pop" : undefined}>{row[plan.id]}</td>
+                      <td key={plan.id} className={plan.recommended ? "is-pop" : undefined}>
+                        <Included value={row[plan.id]} />
+                      </td>
                     ))}
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-8 border-t border-ink/10 lg:hidden">
+            {includeRows.map((row) => (
+              <div key={row.label} className="border-b border-ink/10 py-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-tide">{row.label}</p>
+                <dl className="mt-3 grid gap-2">
+                  {plans.map((plan) => (
+                    <div key={plan.id} className={`grid grid-cols-[7.5rem_minmax(0,1fr)] items-baseline gap-3 rounded-lg px-2 py-1.5 ${plan.recommended ? "bg-[#fff1eb]" : ""}`}>
+                      <dt className="text-[13px] text-mute">{plan.name}</dt>
+                      <dd className="text-[15px] leading-snug">
+                        <Included value={row[plan.id]} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
           </div>
         </div>
       </section>
