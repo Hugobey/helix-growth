@@ -516,8 +516,8 @@ export const plans: Plan[] = [
 
 export const outOfScope = [
   "Paid acquisition",
-  "Design, code, or tests shipped for you",
-  "Analytics instrumentation inside the $350 review",
+  "Code, or tests shipped for you",
+  "Analytics instrumentation or Design inside the $350 review",
 ];
 
 export const fit = [
