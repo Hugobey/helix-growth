@@ -11,7 +11,7 @@ const pageLd = {
   "@type": "WebPage",
   name: "Find the right way to grow your app.",
   url: pageUrl("/pricing"),
-  description: "A $350 App Growth Review, a $2,000 Growth Sprint, and monthly Growth Advisory. Strategic support for mobile apps. No guaranteed revenue.",
+  description: "A $350 App Growth Review, a $2,150 Growth Sprint, and monthly Growth Advisory. Strategic support for mobile apps. No guaranteed revenue.",
 };
 
 const sprintFit = [
@@ -66,7 +66,7 @@ export function PricingCurrent() {
   const jsonLd = useMemo(() => pageLd, []);
   usePageMeta(
     "App growth pricing — Helix Growth",
-    "Find the right way to grow your app. A $350 review, a $2,000 growth sprint, and monthly advisory. No guaranteed revenue increase.",
+    "Find the right way to grow your app. A $350 review, a $2,150 growth sprint, and monthly advisory. No guaranteed revenue increase.",
     pageUrl("/pricing"),
     jsonLd,
   );

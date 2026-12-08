@@ -480,7 +480,7 @@ export const plans: Plan[] = [
     id: "sprint",
     name: "Growth Sprint",
     kicker: "Recommended",
-    price: "$2,000",
+    price: "$2,150",
     cadence: "Once",
     priceSize: "figure",
     position: "Find your next growth opportunity. Build a strategy to capture it.",
