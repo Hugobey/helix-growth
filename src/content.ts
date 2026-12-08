@@ -109,7 +109,7 @@ export const clients = [
     film: "",
     file: "/films/friends.mp4",
     start: undefined as number | undefined,
-    filmTitle: "Friends spending time together.",
+    filmTitle: "A man and a woman together.",
     poster: "/films/friends.jpg",
     gradient: "from-[#1c140f]/90 via-[#1c140f]/45 via-[24%] to-transparent",
     links: [] as { label: string; href: string }[],

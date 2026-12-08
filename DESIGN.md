@@ -38,7 +38,7 @@ One canvas helix, in the hero. It pauses off screen and draws a single frame whe
 - Prose: +34% onboarding CVR versus the previous version. Relative, not 34 percentage points.
 - Perifit: 2× paywall CVR, from more exposure and social proof on the existing value proposition.
 
-Do not add metrics. Do not show that dating app's name, logo, product screens, or store links. Official films: Prose `l-VOLNTUVTU`, Perifit `_OYmIexjX8U`, embedded from YouTube. The dating-app film is a free clip of friends together, `public/films/friends.mp4`.
+Do not add metrics. Do not show that dating app's name, logo, product screens, or store links. Official films: Prose `l-VOLNTUVTU`, Perifit `_OYmIexjX8U`, embedded from YouTube. The dating-app film is a free clip of a man and a woman together, `public/films/friends.mp4` (Pexels 13931602).
 
 ## Offers
 
