@@ -60,6 +60,36 @@ const compareRows: { label: string; review: string; sprint: string; advisory: st
     sprint: "The app is live, has users, and already earns.",
     advisory: "You want that read to continue.",
   },
+  {
+    label: "The read",
+    review: "An end-to-end UX and onboarding teardown. No data setup required.",
+    sprint: "A deep dive on UX and data for one core funnel, such as onboarding or activation.",
+    advisory: "That read, expanded across several funnels.",
+  },
+  {
+    label: "Priorities",
+    review: "The top 3 friction points hurting activation, monetization, or retention, with competitor benchmarks.",
+    sprint: "A prioritized roadmap of 3–5 opportunities, including edge cases and competitor benchmarks.",
+    advisory: "That roadmap, iterated as the work continues.",
+  },
+  {
+    label: "Segments",
+    review: "Not a breakdown by segment.",
+    sprint: "The funnel broken down by behavior, demographics, and time spent.",
+    advisory: "The same breakdown, on each funnel in scope.",
+  },
+  {
+    label: "Walkthrough",
+    review: "Annotated screenshots and a Loom of what to fix first.",
+    sprint: "A full Loom of the data insights and the design decisions.",
+    advisory: "Walkthroughs continue with the roadmap.",
+  },
+  {
+    label: "Design",
+    review: "Not included.",
+    sprint: "Ready-to-implement Figma proposals for each idea.",
+    advisory: "Those proposals, across the funnels in scope.",
+  },
 ];
 
 export function PricingCurrent() {
@@ -95,7 +125,7 @@ export function PricingCurrent() {
         <p className="price-swipe font-mono text-[11px] uppercase tracking-[0.14em] text-mute lg:hidden">Swipe to compare</p>
         <div className="price-scroll">
           <table className="price-table">
-            <caption className="sr-only">App Growth Review, Growth Sprint, and Growth Advisory</caption>
+            <caption className="sr-only">What the App Growth Review, Growth Sprint, and Growth Advisory include</caption>
             <thead>
               <tr>
                 <th scope="col"><span className="sr-only">Offer</span></th>
