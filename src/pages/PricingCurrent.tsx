@@ -60,6 +60,9 @@ const compareRows: { label: string; review: string; sprint: string; advisory: st
     sprint: "The app is live, has users, and already earns.",
     advisory: "You want that read to continue.",
   },
+];
+
+const includeRows: { label: string; review: string; sprint: string; advisory: string }[] = [
   {
     label: "The read",
     review: "An end-to-end UX and onboarding teardown. No data setup required.",
@@ -125,7 +128,7 @@ export function PricingCurrent() {
         <p className="price-swipe font-mono text-[11px] uppercase tracking-[0.14em] text-mute lg:hidden">Swipe to compare</p>
         <div className="price-scroll">
           <table className="price-table">
-            <caption className="sr-only">What the App Growth Review, Growth Sprint, and Growth Advisory include</caption>
+            <caption className="sr-only">App Growth Review, Growth Sprint, and Growth Advisory</caption>
             <thead>
               <tr>
                 <th scope="col"><span className="sr-only">Offer</span></th>
@@ -173,6 +176,42 @@ export function PricingCurrent() {
           ))}
         </ul>
         <p className="mt-4 text-[14px] text-mute">An NDA on every engagement. Invoices in USD, EUR, or GBP.</p>
+      </section>
+
+      <section id="included" className="scroll-mt-[118px] border-t border-ink/10">
+        <div className="mx-auto max-w-page px-6 section-pad md:px-10">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">What's included</p>
+          <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.96]">
+            The work in each engagement.
+          </h2>
+          <p className="price-swipe mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-mute lg:hidden">Swipe to compare</p>
+          <div className="price-scroll mt-8 lg:mt-10">
+            <table className="price-table price-included">
+              <caption className="sr-only">What the App Growth Review, Growth Sprint, and Growth Advisory include</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><span className="sr-only">Included</span></th>
+                  {plans.map((plan) => (
+                    <th key={plan.id} scope="col" className={plan.recommended ? "is-pop" : undefined}>
+                      <span className="price-included-name">{plan.name}</span>
+                      <span className="price-included-price">{plan.price}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {includeRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    {plans.map((plan) => (
+                      <td key={plan.id} data-label={row.label} className={plan.recommended ? "is-pop" : undefined}>{row[plan.id]}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <section id="fit" className="scroll-mt-[118px] border-t border-ink/10">
