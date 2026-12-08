@@ -63,12 +63,12 @@ const compareRows: { label: string; review: string; sprint: string; advisory: st
 ];
 
 const includeRows: { label: string; review: string; sprint: string; advisory: string }[] = [
-  { label: "End-to-end UX and onboarding teardown, no data setup", review: "Included", sprint: "Not included", advisory: "Not included" },
+  { label: "App audit", review: "Light", sprint: "4 layers, with the UX", advisory: "Same as the sprint" },
   { label: "UX and data audit of a core funnel", review: "Not included", sprint: "1 funnel", advisory: "Several funnels" },
   { label: "Friction points, with competitor benchmarks", review: "Top 3", sprint: "3–5", advisory: "Ongoing" },
   { label: "Prioritized roadmap, including edge cases", review: "Not included", sprint: "Included", advisory: "Included" },
   { label: "Segment breakdown", review: "Not included", sprint: "Included", advisory: "Included" },
-  { label: "Annotated screenshots", review: "Included", sprint: "Not included", advisory: "Not included" },
+  { label: "Product template", review: "Annotated screenshots", sprint: "Full template", advisory: "Full template" },
   { label: "Loom walkthrough", review: "What to fix first", sprint: "Data and design", advisory: "Ongoing" },
   { label: "Figma proposals", review: "Not included", sprint: "Included", advisory: "Included" },
   { label: "Ongoing iteration and support", review: "Not included", sprint: "Not included", advisory: "Included" },
