@@ -3,6 +3,8 @@ import { Analytics } from "@vercel/analytics/react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnalyticsConsentBar } from "./components/AnalyticsConsent";
 import { filterAnalyticsEvent, shouldRecordAnalytics } from "./lib/analytics";
+import { bookingPath, isDirectClick } from "./lib/booking-modal";
+import { openBookingModal, preloadBooking } from "./lib/cal-embed";
 import { ctaFromLink, ctaRegion } from "./lib/cta";
 import { isOwnerDevice } from "./lib/device";
 import { recordCtaClick, recordPageView } from "./lib/google-analytics";
@@ -44,9 +46,26 @@ function GoogleAnalytics() {
       if (!cta) return;
       if (anchor.href !== cta.url) anchor.href = cta.url;
       recordCtaClick(cta, window.location.pathname);
+      if (!bookingPath(cta.url) || !isDirectClick(event)) return;
+      event.preventDefault();
+      void openBookingModal(cta.url).then((opened) => {
+        if (!opened) window.open(cta.url, "_blank", "noopener,noreferrer");
+      });
+    };
+    const warm = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a");
+      if (anchor instanceof HTMLAnchorElement) preloadBooking(anchor.href);
     };
     document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    document.addEventListener("pointerover", warm, true);
+    document.addEventListener("focusin", warm, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("pointerover", warm, true);
+      document.removeEventListener("focusin", warm, true);
+    };
   }, []);
   return null;
 }
