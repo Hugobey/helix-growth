@@ -170,4 +170,4 @@ When users have had enough experience to judge the product. Look at purchases by
 
 **Is your paywall already good, but revenue isn't moving?**
 
-[Let's grow your app](https://cal.com/hugo-blanchart-hugob-sdd1yn/30min)
+[Let's grow your app](https://cal.com/hugo-blanchart-j9iuha/20)

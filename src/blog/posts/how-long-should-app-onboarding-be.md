@@ -178,4 +178,4 @@ Many let you in first and monetize later, through ads or a later upgrade, and th
 
 **Is your onboarding long, short, or just leaking users?**
 
-[Let's grow your app](https://cal.com/hugo-blanchart-hugob-sdd1yn/30min)
+[Let's grow your app](https://cal.com/hugo-blanchart-j9iuha/20)

@@ -6,7 +6,7 @@ import { GTM_CONTAINER_ID, googleTagSrc, shouldAskConsent } from "../src/lib/goo
 describe("call to action", () => {
   it("names a booking button and keeps the offer in the link", () => {
     const cta = ctaFromLink(
-      "https://cal.com/hugo-blanchart-hugob-sdd1yn/30min?notes=Growth%20Sprint%20%242%2C000",
+      "https://cal.com/hugo-blanchart-j9iuha/20?notes=Growth%20Sprint%20%242%2C000",
       "Discuss your growth sprint",
       "/pricing",
       "close",
@@ -15,6 +15,7 @@ describe("call to action", () => {
     assert.equal(cta.name, "pricing-close-sprint");
     assert.equal(cta.offer, "sprint");
     const url = new URL(cta.url);
+    assert.equal(url.pathname, "/hugo-blanchart-j9iuha/20");
     assert.equal(url.searchParams.get("utm_source"), "helixgrowth");
     assert.equal(url.searchParams.get("utm_medium"), "cta");
     assert.equal(url.searchParams.get("utm_campaign"), "sprint");
@@ -23,8 +24,8 @@ describe("call to action", () => {
   });
 
   it("names the header button separately from the page button", () => {
-    const header = ctaFromLink("https://cal.com/hugo-blanchart-hugob-sdd1yn/30min", "Let's talk", "/", "header");
-    const close = ctaFromLink("https://cal.com/hugo-blanchart-hugob-sdd1yn/30min", "Let's grow your app", "/", "close");
+    const header = ctaFromLink("https://cal.com/hugo-blanchart-j9iuha/20", "Let's talk", "/", "header");
+    const close = ctaFromLink("https://cal.com/hugo-blanchart-j9iuha/20", "Let's grow your app", "/", "close");
     assert.equal(header?.name, "home-header-intro");
     assert.equal(close?.name, "home-close-intro");
   });

@@ -1,4 +1,4 @@
-export const CAL = "https://cal.com/hugo-blanchart-hugob-sdd1yn/30min";
+export const CAL = "https://cal.com/hugo-blanchart-j9iuha/20";
 export const CAL_SPRINT = `${CAL}?notes=Growth%20Sprint%20%242%2C000`;
 export const CAL_AUDIT = `${CAL}?notes=App%20Growth%20Review%20%24350`;
 export const CAL_ADVISORY = `${CAL}?notes=Growth%20Advisory`;

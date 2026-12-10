@@ -273,4 +273,4 @@ You need both. If you have to choose where to start, start with the product: imp
 
 **Want to find out where your product is leaving growth opportunities on the table?**
 
-[Let's grow your app](https://cal.com/hugo-blanchart-hugob-sdd1yn/30min)
+[Let's grow your app](https://cal.com/hugo-blanchart-j9iuha/20)
