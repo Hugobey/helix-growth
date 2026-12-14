@@ -18,6 +18,9 @@ const captions = {
   "usage-curve": "Conversion by usage: where to ask. Illustrative, not real data.",
   "length-vs-revenue": "Short and long onboardings both reach high revenue. Source: Appllama, Nov 2026, estimates.",
   "screens-by-category": "Average onboarding screens by category. Source: Mobbin.",
+  "exposure-math": "Illustrative numbers, not real data. App B has the better paywall and fewer customers.",
+  "rpi-by-model": "Median revenue per install, by access model. Source: RevenueCat, State of Subscription Apps 2026.",
+  "diagnostic-grid": "Illustrative diagnostic grid. Real apps often have more than one problem, but one is usually the largest.",
 };
 
 function esc(value) {
@@ -225,7 +228,7 @@ function tocHtml(headings, details) {
 }
 
 function relatedOrder(slug) {
-  return slug === "paywall-exposure-vs-conversion-rate" ? ["perifit", "prose", "dating-app"] : ["prose", "perifit", "dating-app"];
+  return ["paywall-exposure-vs-conversion-rate", "good-paywall-conversion-rate"].includes(slug) ? ["perifit", "prose", "dating-app"] : ["prose", "perifit", "dating-app"];
 }
 
 function relatedHtml(slug, studies) {
@@ -757,6 +760,29 @@ for (const post of posts) {
       'href="/blog/paywall-exposure-vs-conversion-rate"',
       "Keep reading",
       "Stop counting onboarding screens.",
+    ],
+    "good-paywall-conversion-rate": [
+      "Revenue per install: the number to watch instead",
+      "Illustrative numbers, not real data. App B has the better paywall and fewer customers.",
+      "What is revenue per install?",
+      'href="/blog/hard-paywall-vs-freemium"',
+      'href="/blog/downloads-but-no-paying-users"',
+      "Keep reading",
+    ],
+    "hard-paywall-vs-freemium": [
+      "Median revenue per install, by access model. Source: RevenueCat, State of Subscription Apps 2026.",
+      "Is a hard paywall better than freemium?",
+      'href="/blog/good-paywall-conversion-rate"',
+      'href="/growth-sprint"',
+      "Keep reading",
+    ],
+    "downloads-but-no-paying-users": [
+      "Illustrative diagnostic grid. Real apps often have more than one problem, but one is usually the largest.",
+      "Hypothesis 3: the trigger is wrong",
+      "Why do I have downloads but no paying users?",
+      'href="/blog/hard-paywall-vs-freemium"',
+      'href="/growth-sprint"',
+      "Keep reading",
     ],
   };
   const specific = checks[post.slug];

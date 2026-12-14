@@ -6,7 +6,7 @@ import { GTM_CONTAINER_ID, googleTagSrc, shouldAskConsent } from "../src/lib/goo
 describe("call to action", () => {
   it("names a booking button and keeps the offer in the link", () => {
     const cta = ctaFromLink(
-      "https://cal.com/hugo-blanchart-j9iuha/20?notes=Growth%20Sprint%20%242%2C000",
+      "https://cal.com/hugo-blanchart-j9iuha/20?notes=Growth%20Sprint%20%242%2C150",
       "Discuss your growth sprint",
       "/pricing",
       "close",

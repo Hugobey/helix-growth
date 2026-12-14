@@ -1,5 +1,5 @@
 export const CAL = "https://cal.com/hugo-blanchart-j9iuha/20";
-export const CAL_SPRINT = `${CAL}?notes=Growth%20Sprint%20%242%2C000`;
+export const CAL_SPRINT = `${CAL}?notes=Growth%20Sprint%20%242%2C150`;
 export const CAL_AUDIT = `${CAL}?notes=App%20Growth%20Review%20%24350`;
 export const CAL_ADVISORY = `${CAL}?notes=Growth%20Advisory`;
 export const MAIL = "hello@helixgrowth.io";
@@ -54,7 +54,7 @@ export const studies: Study[] = [
     context: "Connected health and wellness product.",
     bottleneck: "Paywall conversion.",
     experiment: "More paywall exposure, and social proof on the existing value proposition.",
-    metrics: [{ value: "2× paywall CVR", label: "Paywall conversion after those two changes." }],
+    metrics: [{ value: "2× MRR", label: "MRR after those two paywall changes." }],
     note: "Two changes. No other metric is claimed.",
   },
   {
@@ -134,7 +134,7 @@ export const clients = [
     id: "perifit",
     name: "Perifit",
     product: "Connected fitness and pelvic floor training.",
-    achievement: "2× paywall conversion.",
+    achievement: "2× MRR.",
     logo: "/assets/perifit.png",
     logoClass: "h-9 w-auto brightness-0 invert",
     kind: "youtube" as const,
@@ -273,13 +273,13 @@ export const caseStudies: CaseStudy[] = [
     logo: "/assets/perifit.png",
     logoClass: "h-16 w-auto",
     figure: "2×",
-    figureLabel: "Paywall conversion",
+    figureLabel: "MRR",
     intro: "Perifit is a connected fitness product. People could spend several sessions inside it before they ever met the subscription.",
     challenge: "Users needed to complete several product sessions before encountering the paywall. A subscription that arrives that late is one most people never get to judge.",
     investigation: "I benchmarked comparable fitness apps. Social proof was a recurring way those products reinforce the value of a subscription, rather than a substitute for the value itself.",
     solution: "Two changes, made together. I found additional touchpoints so the paywall was encountered more often. On the value proposition already on screen, I introduced the average customer rating and selected testimonials.",
     moves: ["More paywall exposure, at additional touchpoints.", "Average customer rating and selected testimonials, on the existing value proposition."],
-    results: ["Paywall conversion doubled following the optimization work."],
+    results: ["The paywall optimizations led to 2x MRR."],
     diagram: "exposure",
     image: {
       src: "/assets/perifit-background.jpg",
@@ -288,7 +288,7 @@ export const caseStudies: CaseStudy[] = [
       well: "bg-[#071c18]",
     },
     seoTitle: "Perifit paywall optimization case study — Helix Growth",
-    seoDescription: "The Perifit paywall was shown at more touchpoints, with social proof added to the value proposition already on screen. Conversion doubled.",
+    seoDescription: "The Perifit paywall was shown at more touchpoints, with social proof added to the value proposition already on screen. The optimizations led to 2x MRR.",
     essay: {
       href: "/blog/paywall-exposure-vs-conversion-rate",
       title: "You don't always need to fix your paywall",

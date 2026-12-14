@@ -7,7 +7,7 @@ category: "Product-led growth"
 tags: ["product-led growth", "mobile app growth", "app retention", "referral", "activation"]
 author: "Hugo Blanchart"
 datePublished: "2026-11-27"
-dateModified: "2026-11-27"
+dateModified: "2026-12-14"
 readingTime: "9 min read"
 excerpt: "Most founders are trying to solve a product problem with a marketing solution. Here is where sustainable mobile app growth starts."
 cover: "/blog/product-led-growth-mobile-apps/cover.webp"
@@ -122,7 +122,7 @@ When founders think about product optimization, they often focus on conversion t
 
 The [onboarding](/case-studies/prose). The [paywall](/case-studies/perifit). The pricing. The subscription screen.
 
-These are important. Every unnecessary step, confusing message or poorly communicated benefit can cost you revenue.
+These are important. Every unnecessary step, confusing message or poorly communicated benefit can cost you revenue. If you want a yardstick for the paywall part, [here are the 2026 benchmarks, and why I wouldn't obsess over them](/blog/good-paywall-conversion-rate).
 
 But I think this is only half of the equation.
 
@@ -180,7 +180,7 @@ The stronger the loop, the less dependent the business becomes on constantly inc
 
 Dropbox is the classic case, even though it's more than a mobile app. Paid search was costing [$233 to $388 per acquired customer for a $99 product](https://www.slideshare.net/slideshow/dropbox-startuplessonslearned/42432071). A referral program that rewarded both sides with extra storage permanently increased signups by 60%. Registered users went from 100,000 to 4 million in about 15 months, with 35% of daily signups coming from referrals.
 
-There is an important distinction here: retention alone doesn't guarantee a healthy business. You still need monetization, sustainable unit economics and enough acquisition to support your ambitions.
+There is an important distinction here: retention alone doesn't guarantee a healthy business. You still need monetization, sustainable unit economics and enough acquisition to support your ambitions. Whether to give your product away for free to feed that loop is a real decision, and I covered it in [hard paywall vs freemium](/blog/hard-paywall-vs-freemium).
 
 But without retention, you're constantly replacing users instead of building on the value you've already created.
 
@@ -216,7 +216,7 @@ Sometimes it's a different [monetization strategy](/case-studies/dating-app).
 
 Sometimes it's introducing a reason for users to return, or making an existing product benefit much more compelling.
 
-On [Perifit](/case-studies/perifit), a connected fitness product, showing the paywall more and adding social proof to the existing value proposition doubled paywall conversion. Here's [how that exposure work played out](/blog/paywall-exposure-vs-conversion-rate). On [a major dating app](/case-studies/dating-app), one new monetization feature contributed to a +33% lift.
+On [Perifit](/case-studies/perifit), a connected fitness product, paywall optimizations (showing the paywall more and adding social proof to the existing value proposition) led to 2x MRR. Here's [how that exposure work played out](/blog/paywall-exposure-vs-conversion-rate). On [a major dating app](/case-studies/dating-app), one new monetization feature contributed to a +33% lift.
 
 The point isn't to optimize every screen.
 
@@ -235,7 +235,7 @@ That means looking beyond acquisition and conversion to understand the entire us
 - **Retention:** What gives users a reason to return?
 - **Referral:** What makes the experience memorable enough to share?
 
-We [work across these dimensions](/methodology) to identify growth opportunities that go beyond simply increasing traffic or tweaking a paywall.
+We [work across these dimensions](/methodology) to identify growth opportunities that go beyond simply increasing traffic or tweaking a paywall. In practice, that's a [Growth Sprint](/growth-sprint), and you can see the options on the [pricing page](/pricing).
 
 Because getting more users into a product that doesn't retain them is not a sustainable growth strategy.
 
@@ -266,7 +266,7 @@ Retention shows whether people continue to find value in what you've built. With
 
 ### Should a founder fix the product or buy more users first?
 
-You need both. If you have to choose where to start, start with the product: improving it can make every acquisition channel more effective.
+You need both. If you have to choose where to start, start with the product: improving it can make every acquisition channel more effective. If installs are fine but revenue isn't, these are the [three hypotheses I'd test before touching the paywall](/blog/downloads-but-no-paying-users).
 <!-- /block -->
 
 ---

@@ -64,7 +64,7 @@ describe("publication files", () => {
     assert.match(text, /Vercel Web Analytics/);
     assert.match(text, /hello@helixgrowth\.io/);
     assert.match(text, /\$350/);
-    assert.match(text, /\$2,000/);
+    assert.match(text, /\$2,150/);
     assert.match(text, /Hugo Blanchart/);
     assert.match(text, /Vercel Inc\./);
     assert.doesNotMatch(text, /SIRET|TBD|hg-device|VAT/i);

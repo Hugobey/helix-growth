@@ -4,11 +4,11 @@ import { bookingConfig, bookingPath, isDirectClick } from "../src/lib/booking-mo
 
 describe("booking modal", () => {
   it("reads the event path and keeps the offer notes", () => {
-    const href = "https://cal.com/hugo-blanchart-j9iuha/20?notes=Growth%20Sprint%20%242%2C000&utm_content=pricing-close-sprint";
+    const href = "https://cal.com/hugo-blanchart-j9iuha/20?notes=Growth%20Sprint%20%242%2C150&utm_content=pricing-close-sprint";
     assert.equal(bookingPath(href), "hugo-blanchart-j9iuha/20");
     assert.deepEqual(bookingConfig(href), {
       layout: "month_view",
-      notes: "Growth Sprint $2,000",
+      notes: "Growth Sprint $2,150",
       utm_content: "pricing-close-sprint",
     });
   });

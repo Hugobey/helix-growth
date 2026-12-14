@@ -27,7 +27,7 @@ export function Footer() {
           <a href={`mailto:${MAIL}`}>{MAIL}</a>
           <a href={CAL} target="_blank" rel="noopener noreferrer">Let's grow your app</a>
           <Link to="/pricing#review">Review · $350</Link>
-          <Link to="/growth-sprint">Sprint · $2,000</Link>
+          <Link to="/growth-sprint">Sprint · $2,150</Link>
           <Link to="/pricing#advisory">Advisory · let's discuss</Link>
         </nav>
       </div>

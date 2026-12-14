@@ -7,7 +7,7 @@ category: "Onboarding"
 tags: ["app onboarding length", "onboarding screens", "mobile app onboarding", "onboarding best practices", "paywall onboarding", "subscription apps"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-06"
-dateModified: "2026-12-06"
+dateModified: "2026-12-14"
 readingTime: "7 min read"
 coverAlt: "Two rows of small app screens: a short onboarding of a few screens and a long onboarding of many screens, both ending at the same revenue destination"
 cover: "/blog/how-long-should-app-onboarding-be/cover.webp"
@@ -96,7 +96,7 @@ Look at who keeps it short: TikTok, ChatGPT, Grok. They tend to share two things
 - **They let you in first and monetize later.** Ads, or an upgrade offered once you're hooked, instead of a paywall at the end of onboarding.
 - **They arrive with demand.** You downloaded the app because everyone talks about it. There's little left to convince. Even a subscription streaming app like Paramount+ keeps it at 3 screens, probably for the same reason: people already know what they came to watch.
 
-Now take an app that sells a subscription. Before it asks for money, it has to teach you something, collect some information and build enough trust. [RevenueCat's data](https://www.revenuecat.com/blog/growth/hard-paywall-vs-freemium) shows hard paywalls convert a median 10.7% of downloads to paid, against 2.1% for freemium apps. When the paywall is the business, the onboarding has a job to do.
+Now take an app that sells a subscription. Before it asks for money, it has to teach you something, collect some information and build enough trust. [RevenueCat's data](https://www.revenuecat.com/blog/growth/hard-paywall-vs-freemium) shows hard paywalls convert a median 10.7% of downloads to paid, against 2.1% for freemium apps. That gap is real, but [whether free users are worth letting in](/blog/hard-paywall-vs-freemium) is a different question. When the paywall is the business, the onboarding has a job to do.
 
 You can see it by category. In Mobbin's data, Finance averages about 40 screens and Health & Fitness about 36, while Graphics & Design averages about 14.
 
@@ -130,7 +130,7 @@ If users can try something, or see a result, before the paywall, they're judging
 
 ### 5. Time the ask
 
-The paywall works when users have enough experience to judge the product. That's the same logic as in the [Perifit case](/case-studies/perifit): the right moment matters more than the wording.
+The paywall works when users have enough experience to judge the product. That's the same logic as in the [Perifit case](/case-studies/perifit): the right moment matters more than the wording. And if you want a yardstick for what the paywall itself should convert, here is [what a good paywall conversion rate looks like, and why it isn't the whole picture](/blog/good-paywall-conversion-rate).
 
 ### 6. Test against yourself, not your competitors
 
@@ -154,6 +154,8 @@ And measure beyond completion: revenue per install, day-one cancellations, reten
 
 **Either way:** if you can't explain what a screen does for the user or for the business, delete it. If you can, keep it, however many screens you have.
 
+If your installs aren't turning into paying users and you don't know whether onboarding is the cause, start with [the three hypotheses I'd test before touching the paywall](/blog/downloads-but-no-paying-users). If you'd rather have a second pair of eyes on it, that's what a [Growth Sprint](/growth-sprint) is for.
+
 <!-- block: faq -->
 ## FAQ: app onboarding length
 
@@ -171,7 +173,7 @@ It's the most common pattern: 14 of the 20 top apps Adapty checked show their fi
 
 ### Why do big social apps have short onboardings?
 
-Many let you in first and monetize later, through ads or a later upgrade, and they arrive with brand demand. Social apps that need a profile before they work can still run longer onboardings.
+Many let you in first and monetize later, through ads or a later upgrade, and they arrive with brand demand. Social apps that need a profile before they work can still run longer onboardings. Whether letting people in for free is right for your app depends on [what your free users do for you](/blog/hard-paywall-vs-freemium).
 <!-- /block -->
 
 ---

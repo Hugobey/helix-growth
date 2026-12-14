@@ -13,7 +13,7 @@ const pageLd = {
   url: pageUrl("/growth-sprint"),
   provider: { "@type": "Organization", name: "Helix Growth" },
   description: "A seven-day strategic engagement for mobile apps that already generate revenue. A direction for the next 90 days. Implementation stays with the team.",
-  offers: { "@type": "Offer", price: "2000", priceCurrency: "USD" },
+  offers: { "@type": "Offer", price: "2150", priceCurrency: "USD" },
 };
 
 const problems = [
@@ -61,7 +61,7 @@ export function Sprint() {
   const jsonLd = useMemo(() => pageLd, []);
   usePageMeta(
     "Growth Sprint — Helix Growth",
-    "Find your next growth opportunity and a strategy to capture it. A $2,000 engagement of about seven days. Your team implements the changes.",
+    "Find your next growth opportunity and a strategy to capture it. A $2,150 engagement of about seven days. Your team implements the changes.",
     pageUrl("/growth-sprint"),
     jsonLd,
   );
@@ -74,7 +74,7 @@ export function Sprint() {
         </div>
         <div className="relative mx-auto max-w-page px-6 pb-6 pt-16 md:px-10 md:pt-20">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">Growth Sprint · $2,000 · about seven days</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-tide">Growth Sprint · $2,150 · about seven days</p>
             <h1 className="mt-4 max-w-[16ch] font-display text-[clamp(2.8rem,5.6vw,4.8rem)] leading-[0.94]">
               Find your next growth opportunity. Build a strategy to capture it.
             </h1>
@@ -241,7 +241,7 @@ export function Sprint() {
         </div>
         <div className="relative mx-auto max-w-page px-6 py-16 md:px-10 md:py-24">
           <HelixMark className="mb-8 w-full max-w-md text-ground/50" />
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-foam">$2,000 · about seven days</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-foam">$2,150 · about seven days</p>
           <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.94]">
             Ready to find your next growth opportunity?
           </h2>

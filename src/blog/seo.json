@@ -36,7 +36,7 @@
             "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg"
           ],
           "datePublished": "2026-11-27",
-          "dateModified": "2026-11-27",
+          "dateModified": "2026-12-14",
           "inLanguage": "en",
           "wordCount": 1931,
           "articleSection": "Product-led growth",
@@ -121,7 +121,7 @@
               "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be/og.jpg"
             ],
             "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
+            "dateModified": "2026-12-14",
             "inLanguage": "en",
             "wordCount": 1499,
             "articleSection": "Onboarding",
@@ -205,7 +205,7 @@
               "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate/og.jpg"
             ],
             "datePublished": "2026-12-03",
-            "dateModified": "2026-12-04",
+            "dateModified": "2026-12-14",
             "inLanguage": "en",
             "wordCount": 1372,
             "articleSection": "Paywall optimization",
@@ -246,6 +246,258 @@
                 "position": 3,
                 "name": "You don't always need to fix your paywall",
                 "item": "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "good-paywall-conversion-rate": {
+      "url": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate",
+      "title": "What Is a Good Paywall Conversion Rate? 2026 Benchmarks",
+      "description": "The median paywall converts 2.75% of viewers in the US and 1.38% in Europe. Here is what a good rate means, and why exposure often matters more.",
+      "canonical": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "A good paywall conversion rate is the wrong goal",
+        "description": "The median paywall converts 2.75% of viewers in the US and 1.38% in Europe. Here is what a good rate means, and why exposure often matters more.",
+        "url": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate",
+        "image": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "A paywall conversion rate benchmark next to the share of users who actually see the paywall. A good rate on a small audience, against a modest rate on a large one.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "What Is a Good Paywall Conversion Rate? 2026 Benchmarks",
+        "description": "The median paywall converts 2.75% of viewers in the US and 1.38% in Europe. Here is what a good rate means, and why exposure often matters more.",
+        "image": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate#article",
+            "headline": "A good paywall conversion rate is the wrong goal",
+            "description": "The median paywall converts 2.75% of viewers in the US and 1.38% in Europe. Here is what a good rate means, and why exposure often matters more.",
+            "url": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate",
+            "image": [
+              "https://www.helixgrowth.io/blog/good-paywall-conversion-rate/og.jpg"
+            ],
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "inLanguage": "en",
+            "wordCount": 1656,
+            "articleSection": "Paywall optimization",
+            "keywords": "good paywall conversion rate, paywall conversion rate benchmark, paywall view-to-paid conversion, paywall conversion rate Europe, paywall exposure, revenue per install",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "A good paywall conversion rate is the wrong goal",
+                "item": "https://www.helixgrowth.io/blog/good-paywall-conversion-rate"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "hard-paywall-vs-freemium": {
+      "url": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium",
+      "title": "Hard Paywall vs Freemium: How to Choose for Your App",
+      "description": "Hard paywalls convert 5x better than freemium on paper. The real choice is whether free users bring retention, referrals or a growth loop.",
+      "canonical": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "Hard paywall vs freemium: it's not a conversion question",
+        "description": "Hard paywalls convert 5x better than freemium on paper. The real choice is whether free users bring retention, referrals or a growth loop.",
+        "url": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium",
+        "image": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "Hard paywall versus freemium. A gate before the product on one side, and free users who return, refer and feed a loop on the other.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Hard Paywall vs Freemium: How to Choose for Your App",
+        "description": "Hard paywalls convert 5x better than freemium on paper. The real choice is whether free users bring retention, referrals or a growth loop.",
+        "image": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium#article",
+            "headline": "Hard paywall vs freemium: it's not a conversion question",
+            "description": "Hard paywalls convert 5x better than freemium on paper. The real choice is whether free users bring retention, referrals or a growth loop.",
+            "url": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium",
+            "image": [
+              "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium/og.jpg"
+            ],
+            "datePublished": "2026-12-15",
+            "dateModified": "2026-12-15",
+            "inLanguage": "en",
+            "wordCount": 1553,
+            "articleSection": "Monetization",
+            "keywords": "hard paywall vs freemium, hard paywall vs soft paywall, freemium vs paid app, hard paywall conversion rate, should my app be freemium, subscription app access model",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Hard paywall vs freemium: it's not a conversion question",
+                "item": "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "downloads-but-no-paying-users": {
+      "url": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users",
+      "title": "Downloads but No Paying Users? Why It's Not Your Paywall",
+      "description": "Lots of installs, few subscribers? Before you redesign the paywall, test three hypotheses: value proposition, activation and trigger.",
+      "canonical": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "Downloads but no paying users: it's probably not your paywall",
+        "description": "Lots of installs, few subscribers? Before you redesign the paywall, test three hypotheses: value proposition, activation and trigger.",
+        "url": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users",
+        "image": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "A funnel from installs to paying users with three leaks: the value proposition, activation and the trigger. The paywall sits at the end.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Downloads but No Paying Users? Why It's Not Your Paywall",
+        "description": "Lots of installs, few subscribers? Before you redesign the paywall, test three hypotheses: value proposition, activation and trigger.",
+        "image": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users#article",
+            "headline": "Downloads but no paying users: it's probably not your paywall",
+            "description": "Lots of installs, few subscribers? Before you redesign the paywall, test three hypotheses: value proposition, activation and trigger.",
+            "url": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users",
+            "image": [
+              "https://www.helixgrowth.io/blog/downloads-but-no-paying-users/og.jpg"
+            ],
+            "datePublished": "2026-12-16",
+            "dateModified": "2026-12-16",
+            "inLanguage": "en",
+            "wordCount": 1629,
+            "articleSection": "Monetization",
+            "keywords": "downloads but no paying users, app installs but no subscribers, why is my app not making money, subscription app not converting, low download-to-paid conversion, app activation problem",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Downloads but no paying users: it's probably not your paywall",
+                "item": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users"
               }
             ]
           }

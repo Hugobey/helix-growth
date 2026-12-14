@@ -11,7 +11,7 @@ import { SITE_ORIGIN } from "../lib/site";
 import { useReducedMotion } from "framer-motion";
 
 function relatedFor(slug: string) {
-  return slug === "paywall-exposure-vs-conversion-rate"
+  return ["paywall-exposure-vs-conversion-rate", "good-paywall-conversion-rate"].includes(slug)
     ? (["perifit", "prose", "dating-app"] as const)
     : (["prose", "perifit", "dating-app"] as const);
 }

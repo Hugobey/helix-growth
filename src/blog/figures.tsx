@@ -13,6 +13,12 @@ import lengthVsRevenue from "./figures/how-long-should-app-onboarding-be/length-
 import lengthVsRevenueMobile from "./figures/how-long-should-app-onboarding-be/length-vs-revenue-mobile.svg?raw";
 import screensByCategory from "./figures/how-long-should-app-onboarding-be/screens-by-category.svg?raw";
 import screensByCategoryMobile from "./figures/how-long-should-app-onboarding-be/screens-by-category-mobile.svg?raw";
+import exposureMath from "./figures/good-paywall-conversion-rate/exposure-math.svg?raw";
+import exposureMathMobile from "./figures/good-paywall-conversion-rate/exposure-math-mobile.svg?raw";
+import rpiByModel from "./figures/hard-paywall-vs-freemium/rpi-by-model.svg?raw";
+import rpiByModelMobile from "./figures/hard-paywall-vs-freemium/rpi-by-model-mobile.svg?raw";
+import diagnosticGrid from "./figures/downloads-but-no-paying-users/diagnostic-grid.svg?raw";
+import diagnosticGridMobile from "./figures/downloads-but-no-paying-users/diagnostic-grid-mobile.svg?raw";
 
 const figures: Record<string, { desktop: string; mobile: string; caption: string }> = {
   "growth-models": {
@@ -44,6 +50,21 @@ const figures: Record<string, { desktop: string; mobile: string; caption: string
     desktop: lengthVsRevenue,
     mobile: lengthVsRevenueMobile,
     caption: "Short and long onboardings both reach high revenue. Source: Appllama, Nov 2026, estimates.",
+  },
+  "exposure-math": {
+    desktop: exposureMath,
+    mobile: exposureMathMobile,
+    caption: "Illustrative numbers, not real data. App B has the better paywall and fewer customers.",
+  },
+  "rpi-by-model": {
+    desktop: rpiByModel,
+    mobile: rpiByModelMobile,
+    caption: "Median revenue per install, by access model. Source: RevenueCat, State of Subscription Apps 2026.",
+  },
+  "diagnostic-grid": {
+    desktop: diagnosticGrid,
+    mobile: diagnosticGridMobile,
+    caption: "Illustrative diagnostic grid. Real apps often have more than one problem, but one is usually the largest.",
   },
   "screens-by-category": {
     desktop: screensByCategory,

@@ -7,7 +7,7 @@ category: "Paywall optimization"
 tags: ["paywall conversion rate", "paywall exposure", "paywall optimization", "app monetization", "Perifit", "subscription apps"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-03"
-dateModified: "2026-12-04"
+dateModified: "2026-12-14"
 readingTime: "6 min read"
 coverAlt: "Same paywall, different audience. New users meet it at the right moment. Existing free users are left alone."
 cover: "/blog/paywall-exposure-vs-conversion-rate/cover.webp"
@@ -29,7 +29,7 @@ At [Perifit](/case-studies/perifit), a connected fitness app, the product team h
 
 There was one problem. It was already good.
 
-The rate was in line with industry standards for Health & Fitness apps. Most teams would have redesigned the paywall anyway. New copy, a new layout, another pricing test.
+The rate was in line with [industry standards](/blog/good-paywall-conversion-rate) for Health & Fitness apps. Most teams would have redesigned the paywall anyway. New copy, a new layout, another pricing test.
 
 I took a different route.
 
@@ -65,7 +65,7 @@ Paywall revenue comes down to two things: how many people see it, and how many o
 
 Showing the paywall to more people means showing it to everyone, right?
 
-That was exactly the team's fear. Perifit had a large base of free users who had never paid. Pushing a paywall in front of them meant risking a worse experience, and negative feedback or reviews.
+That was exactly the team's fear. Perifit had a large base of free users who had never paid. Pushing a paywall in front of them meant risking a worse experience, and negative feedback or reviews. (Whether free users are an asset or a cost is its own question: see [hard paywall vs freemium](/blog/hard-paywall-vs-freemium).)
 
 It's a fair concern. Putting the paywall in the onboarding wasn't a real option either.
 
@@ -106,9 +106,9 @@ The idea was simple: a user who has used the product enough to trust it should m
 
 Exposure experiments carry real risk, so I tracked guardrails: downloads, review count and average rating, MRR, retention and premium penetration rate.
 
-## The result: paywall conversion and revenue grew, mostly thanks to exposure
+## The result: MRR doubled, mostly thanks to exposure
 
-Revenue grew significantly, and the [Perifit case study](/case-studies/perifit) shows paywall conversion doubled.
+Revenue grew significantly: the paywall optimizations led to 2x MRR, as the [Perifit case study](/case-studies/perifit) shows.
 
 We also added social proof to the paywall. But most of the increase was correlated with the number of paywall views, not with a higher conversion per view.
 
@@ -127,7 +127,7 @@ That's why the cohort and the usage threshold matter. Without them, exposure is 
 
 ## Where to start if you run a subscription app
 
-If your paywall conversion rate is already at industry standards, start with exposure. It's probably the easiest lever, and the one with the most effect, rather than chasing a perfect conversion rate.
+If your paywall conversion rate is already at industry standards, start with exposure. It's probably the easiest lever, and the one with the most effect, rather than chasing a perfect conversion rate. Not sure where you stand? [Here are the 2026 benchmarks by region](/blog/good-paywall-conversion-rate).
 
 Here's the sequence I'd follow:
 
@@ -135,6 +135,8 @@ Here's the sequence I'd follow:
 - Look at purchases by number of sessions to find where conversion peaks and where heavy free users begin.
 - Test on new users first.
 - Watch your guardrails: downloads, reviews, retention, MRR and premium penetration.
+
+And if the problem is wider than the paywall, start with [downloads but no paying users](/blog/downloads-but-no-paying-users). Exposure is one of three hypotheses worth testing.
 
 ## What's written on your paywall matters less than you think
 
@@ -145,6 +147,8 @@ But here's what the Perifit project taught me:
 **If users are convinced of the value, they won't pay much attention to what's written on the paywall.**
 
 The job is to get users to that conviction, and to make sure they meet the paywall right then. It's the same logic as [product-led growth](/blog/product-led-growth-mobile-apps): the product makes the case before the paywall asks.
+
+Finding that moment in your own data is the core of a [Growth Sprint](/growth-sprint).
 
 <!-- block: faq -->
 ## FAQ: paywall exposure and conversion rate
