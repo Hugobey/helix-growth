@@ -621,14 +621,25 @@ html .point-mark {
   margin-top: 3.5rem;
 }
 
-.article-body .article-next h2 {
+.article-next {
+  margin-top: 4.5rem;
+}
+
+.article-next h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
   font-size: clamp(1.7rem, 2.2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
 .article-next-list {
   display: grid;
-  gap: 1.35rem 1.15rem;
-  margin: 0.35rem 0 0;
+  gap: 1.75rem;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -656,9 +667,10 @@ html .point-mark {
 }
 
 .article-next-title {
-  margin-top: 0.35rem;
+  min-height: calc(1.15em * 2);
+  margin-top: 0.45rem;
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.35rem, 1.7vw, 1.6rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -670,9 +682,9 @@ html .point-mark {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
   color: var(--blog-mute, #5c564f);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.45;
 }
 

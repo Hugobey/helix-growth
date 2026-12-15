@@ -256,7 +256,7 @@ function keepReadingHtml(post, posts) {
   const cards = reading
     .map((next) => {
       const coverSmall = next.cover.replace(/\.webp$/, "-800.webp");
-      return `<li><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="(min-width: 800px) 20rem, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(next.coverAlt)}" loading="lazy" /><p class="article-next-date"><time datetime="${esc(next.datePublished)}">${esc(formatDate(next.datePublished))}</time></p><p class="article-next-title">${esc(next.title)}</p><p class="article-next-excerpt">${esc(next.excerpt)}</p></a></li>`;
+      return `<li><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="(min-width: 1024px) 34rem, (min-width: 800px) 22rem, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(next.coverAlt)}" loading="lazy" /><p class="article-next-date"><time datetime="${esc(next.datePublished)}">${esc(formatDate(next.datePublished))}</time></p><p class="article-next-title">${esc(next.title)}</p><p class="article-next-excerpt">${esc(next.excerpt)}</p></a></li>`;
     })
     .join("");
   return `<section class="article-next" aria-labelledby="keep-reading"><h2 id="keep-reading">Related reading</h2><ul class="article-next-list">${cards}</ul></section>`;
@@ -266,7 +266,7 @@ function articleDocument(post, posts, studies, cal) {
   const headings = headingsIn(post.blocks);
   const ids = { next: 0, values: headings.map((heading) => heading.id) };
   const coverSmall = post.cover.replace(/\.webp$/, "-800.webp");
-  return `<main id="main"><article><header><nav aria-label="Breadcrumb"><a href="/blog">Blog</a> · ${esc(post.category)}</nav><p>${esc(post.category)}</p><h1>${titleHtml(post.title)}</h1><p>${esc(post.excerpt)}</p><p><img src="/assets/hugo.jpg" alt="" width="44" height="44" /> ${esc(post.author)} <time datetime="${esc(post.datePublished)}">${esc(formatDate(post.datePublished))}</time> · ${esc(post.readingTime)}</p></header><img src="${esc(post.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(post.cover)} 1600w" sizes="(min-width: 1280px) 1120px, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(post.coverAlt)}" fetchpriority="high" /><div class="article-layout">${tocHtml(headings, false)}${tocHtml(headings, true)}<div id="article-body" class="article-body">${blocksHtml(post, ids, cal)}${relatedHtml(post.slug, studies)}${keepReadingHtml(post, posts)}</div></div></article></main>`;
+  return `<main id="main"><article><header><nav aria-label="Breadcrumb"><a href="/blog">Blog</a> · ${esc(post.category)}</nav><p>${esc(post.category)}</p><h1>${titleHtml(post.title)}</h1><p>${esc(post.excerpt)}</p><p><img src="/assets/hugo.jpg" alt="" width="44" height="44" /> ${esc(post.author)} <time datetime="${esc(post.datePublished)}">${esc(formatDate(post.datePublished))}</time> · ${esc(post.readingTime)}</p></header><img src="${esc(post.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(post.cover)} 1600w" sizes="(min-width: 1280px) 1120px, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(post.coverAlt)}" fetchpriority="high" /><div class="article-layout">${tocHtml(headings, false)}${tocHtml(headings, true)}<div id="article-body" class="article-body">${blocksHtml(post, ids, cal)}${relatedHtml(post.slug, studies)}</div></div>${keepReadingHtml(post, posts)}</article></main>`;
 }
 
 function blogCategories(posts) {

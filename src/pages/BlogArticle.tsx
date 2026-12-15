@@ -196,7 +196,7 @@ export function BlogArticle() {
           />
         </div>
 
-        <div className="article-layout mx-auto max-w-page px-6 pb-8 md:px-10">
+        <div className={`article-layout mx-auto max-w-page px-6 md:px-10 ${reading.length > 0 ? "" : "pb-8"}`}>
           <nav className="article-toc" aria-label="On this page">
             <p className="article-toc-label">On this page</p>
             <TocLinks headings={headings} current={currentHeading} />
@@ -223,33 +223,35 @@ export function BlogArticle() {
                 ))}
               </ul>
             </section>
-            {reading.length > 0 ? (
-              <section className="article-next" aria-labelledby="keep-reading">
-                <h2 id="keep-reading">Related reading</h2>
-                <ul className="article-next-list">
-                  {reading.map((next) => (
-                    <li key={next.slug}>
-                      <Link to={`/blog/${next.slug}`}>
-                        <img
-                          src={next.cover}
-                          srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
-                          sizes="(min-width: 800px) 20rem, calc(100vw - 3rem)"
-                          width={1600}
-                          height={900}
-                          alt={next.coverAlt}
-                          loading="lazy"
-                        />
-                        <p className="article-next-date"><time dateTime={next.datePublished}>{formatDate(next.datePublished)}</time></p>
-                        <p className="article-next-title">{next.title}</p>
-                        <p className="article-next-excerpt">{next.excerpt}</p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
           </div>
         </div>
+        {reading.length > 0 ? (
+          <div className="mx-auto max-w-page px-6 pb-8 md:px-10">
+            <section className="article-next" aria-labelledby="keep-reading">
+              <h2 id="keep-reading">Related reading</h2>
+              <ul className="article-next-list">
+                {reading.map((next) => (
+                  <li key={next.slug}>
+                    <Link to={`/blog/${next.slug}`}>
+                      <img
+                        src={next.cover}
+                        srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
+                        sizes="(min-width: 1024px) 34rem, (min-width: 800px) 22rem, calc(100vw - 3rem)"
+                        width={1600}
+                        height={900}
+                        alt={next.coverAlt}
+                        loading="lazy"
+                      />
+                      <p className="article-next-date"><time dateTime={next.datePublished}>{formatDate(next.datePublished)}</time></p>
+                      <p className="article-next-title">{next.title}</p>
+                      <p className="article-next-excerpt">{next.excerpt}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        ) : null}
       </article>
     </main>
   );
