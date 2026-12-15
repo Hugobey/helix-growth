@@ -621,14 +621,16 @@ html .point-mark {
   margin-top: 3.5rem;
 }
 
-.article-next-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.article-body .article-next h2 {
+  font-size: clamp(1.7rem, 2.2vw, 2rem);
 }
 
-.article-next-list li + li {
-  margin-top: 2rem;
+.article-next-list {
+  display: grid;
+  gap: 1.35rem 1.15rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .article-next a {
@@ -642,16 +644,42 @@ html .point-mark {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 1.25rem;
-  margin-top: 1.25rem;
+}
+
+.article-next-date {
+  margin-top: 0.85rem;
+  color: var(--blog-mute, #5c564f);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .article-next-title {
-  margin-top: 1rem;
+  margin-top: 0.35rem;
   font-family: "Cabinet Grotesk", Satoshi, system-ui, sans-serif;
-  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.15;
+}
+
+.article-next-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  margin-top: 0.4rem;
+  color: var(--blog-mute, #5c564f);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 800px) {
+  .article-next-list {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 @media (min-width: 640px) {

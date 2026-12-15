@@ -233,14 +233,15 @@ export function BlogArticle() {
                         <img
                           src={next.cover}
                           srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
-                          sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)"
+                          sizes="(min-width: 800px) 20rem, calc(100vw - 3rem)"
                           width={1600}
                           height={900}
                           alt={next.coverAlt}
                           loading="lazy"
                         />
+                        <p className="article-next-date"><time dateTime={next.datePublished}>{formatDate(next.datePublished)}</time></p>
                         <p className="article-next-title">{next.title}</p>
-                        <p className="text-mute">{next.excerpt}</p>
+                        <p className="article-next-excerpt">{next.excerpt}</p>
                       </Link>
                     </li>
                   ))}
