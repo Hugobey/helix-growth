@@ -7,7 +7,7 @@ category: "Monetization"
 tags: ["hard paywall vs freemium", "hard paywall", "freemium", "app monetization", "subscription apps", "revenue per install"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-15"
-dateModified: "2026-12-15"
+dateModified: "2026-12-19"
 readingTime: "7 min read"
 coverAlt: "The Spotify, Duolingo and Strava app icons, each tagged Freemium, beside the headline: They went free. Should you?"
 cover: "/blog/hard-paywall-vs-freemium/cover.webp"
@@ -153,7 +153,7 @@ The winning app in Carter's story used a multistep paywall. The message changed 
 
 At Perifit, we didn't remove anything either. The app already had a large base of free users who had never paid. We left existing free users alone and exposed newly acquired users at a usage threshold, as I described in [the paywall exposure post](/blog/paywall-exposure-vs-conversion-rate).
 
-Both are the same idea: decide who sees the ask and when, instead of choosing between "everyone, now" and "nobody, ever."
+Both are the same idea: decide who sees the ask and when, instead of choosing between "everyone, now" and "nobody, ever." Ideally, right after users reach their first result. I looked at how five apps build up to that moment in [how to build up tension and an aha moment in the onboarding](/blog/onboarding-aha-moment-examples).
 
 It's also why per-view conversion is the wrong scoreboard for this decision. I explained that in [what a good paywall conversion rate really tells you](/blog/good-paywall-conversion-rate).
 

@@ -36,7 +36,7 @@
             "https://www.helixgrowth.io/blog/product-led-growth-mobile-apps/og.jpg"
           ],
           "datePublished": "2026-11-27",
-          "dateModified": "2026-12-14",
+          "dateModified": "2026-12-19",
           "inLanguage": "en",
           "wordCount": 1931,
           "articleSection": "Product-led growth",
@@ -121,7 +121,7 @@
               "https://www.helixgrowth.io/blog/how-long-should-app-onboarding-be/og.jpg"
             ],
             "datePublished": "2026-12-06",
-            "dateModified": "2026-12-14",
+            "dateModified": "2026-12-19",
             "inLanguage": "en",
             "wordCount": 1499,
             "articleSection": "Onboarding",
@@ -205,7 +205,7 @@
               "https://www.helixgrowth.io/blog/paywall-exposure-vs-conversion-rate/og.jpg"
             ],
             "datePublished": "2026-12-03",
-            "dateModified": "2026-12-14",
+            "dateModified": "2026-12-19",
             "inLanguage": "en",
             "wordCount": 1372,
             "articleSection": "Paywall optimization",
@@ -289,7 +289,7 @@
               "https://www.helixgrowth.io/blog/good-paywall-conversion-rate/og.jpg"
             ],
             "datePublished": "2026-12-14",
-            "dateModified": "2026-12-14",
+            "dateModified": "2026-12-19",
             "inLanguage": "en",
             "wordCount": 1656,
             "articleSection": "Paywall optimization",
@@ -373,7 +373,7 @@
               "https://www.helixgrowth.io/blog/hard-paywall-vs-freemium/og.jpg"
             ],
             "datePublished": "2026-12-15",
-            "dateModified": "2026-12-15",
+            "dateModified": "2026-12-19",
             "inLanguage": "en",
             "wordCount": 1553,
             "articleSection": "Monetization",
@@ -457,7 +457,7 @@
               "https://www.helixgrowth.io/blog/downloads-but-no-paying-users/og.jpg"
             ],
             "datePublished": "2026-12-16",
-            "dateModified": "2026-12-16",
+            "dateModified": "2026-12-19",
             "inLanguage": "en",
             "wordCount": 1629,
             "articleSection": "Monetization",
@@ -498,6 +498,258 @@
                 "position": 3,
                 "name": "Downloads but no paying users: it's probably not your paywall",
                 "item": "https://www.helixgrowth.io/blog/downloads-but-no-paying-users"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "involuntary-churn-app-subscriptions": {
+      "url": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions",
+      "title": "Involuntary Churn in App Subscriptions: Fix Billing First",
+      "description": "32.3% of Google Play cancellations are billing failures, not decisions. How to separate involuntary churn and recover it before you touch retention.",
+      "canonical": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "A third of your Android 'churn' isn't churn",
+        "description": "32.3% of Google Play cancellations are billing failures, not decisions. How to separate involuntary churn and recover it before you touch retention.",
+        "url": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions",
+        "image": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "A dark payment card stamped Declined beside the headline: They didn't cancel. Their card did. A RevenueCat chip reads: 32.3% of Google Play cancellations are billing errors.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Involuntary Churn in App Subscriptions: Fix Billing First",
+        "description": "32.3% of Google Play cancellations are billing failures, not decisions. How to separate involuntary churn and recover it before you touch retention.",
+        "image": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions#article",
+            "headline": "A third of your Android 'churn' isn't churn",
+            "description": "32.3% of Google Play cancellations are billing failures, not decisions. How to separate involuntary churn and recover it before you touch retention.",
+            "url": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions",
+            "image": [
+              "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions/og.jpg"
+            ],
+            "datePublished": "2026-12-17",
+            "dateModified": "2026-12-17",
+            "inLanguage": "en",
+            "wordCount": 1642,
+            "articleSection": "Monetization",
+            "keywords": "involuntary churn app subscriptions, google play billing errors, subscription churn, grace period, account hold, dunning, subscription apps",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "A third of your Android 'churn' isn't churn",
+                "item": "https://www.helixgrowth.io/blog/involuntary-churn-app-subscriptions"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "onboarding-aha-moment-examples": {
+      "url": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples",
+      "title": "Onboarding Aha Moment: 5 Examples of Building Tension",
+      "description": "Removing friction isn't enough. Duolingo, Noom, Spotify, Calm and Finch build tension, then release it with an aha moment. Here's how they do it.",
+      "canonical": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "How to build up tension and an aha moment in the onboarding: 5 examples",
+        "description": "Removing friction isn't enough. Duolingo, Noom, Spotify, Calm and Finch build tension, then release it with an aha moment. Here's how they do it.",
+        "url": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples",
+        "image": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "Five app icons, Duolingo, Noom, Spotify, Calm and Finch, climb a dotted curve that peaks in an orange burst marked Aha. Headline: Build the tension. Then the aha.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Onboarding Aha Moment: 5 Examples of Building Tension",
+        "description": "Removing friction isn't enough. Duolingo, Noom, Spotify, Calm and Finch build tension, then release it with an aha moment. Here's how they do it.",
+        "image": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples#article",
+            "headline": "How to build up tension and an aha moment in the onboarding: 5 examples",
+            "description": "Removing friction isn't enough. Duolingo, Noom, Spotify, Calm and Finch build tension, then release it with an aha moment. Here's how they do it.",
+            "url": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples",
+            "image": [
+              "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples/og.jpg"
+            ],
+            "datePublished": "2026-12-18",
+            "dateModified": "2026-12-18",
+            "inLanguage": "en",
+            "wordCount": 1664,
+            "articleSection": "Onboarding",
+            "keywords": "onboarding aha moment, aha moment examples, app onboarding examples, onboarding tension, user activation, mobile app onboarding",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to build up tension and an aha moment in the onboarding: 5 examples",
+                "item": "https://www.helixgrowth.io/blog/onboarding-aha-moment-examples"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "app-growth-audit": {
+      "url": "https://www.helixgrowth.io/blog/app-growth-audit",
+      "title": "App Growth Audit: Why It Should End With a Decision",
+      "description": "Most app growth audits end with a long list of findings. A useful one ends with one constraint, one first test and a metric. Here's how to run it.",
+      "canonical": "https://www.helixgrowth.io/blog/app-growth-audit",
+      "robots": "index,follow,max-image-preview:large",
+      "og": {
+        "type": "article",
+        "title": "Your app growth audit shouldn't end with a report",
+        "description": "Most app growth audits end with a long list of findings. A useful one ends with one constraint, one first test and a metric. Here's how to run it.",
+        "url": "https://www.helixgrowth.io/blog/app-growth-audit",
+        "image": "https://www.helixgrowth.io/blog/app-growth-audit/og.jpg",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "A fanned stack of grey audit report pages beside one orange card that reads Next decision. Headline: 64 findings. Zero decisions.",
+        "site_name": "Helix Growth"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "App Growth Audit: Why It Should End With a Decision",
+        "description": "Most app growth audits end with a long list of findings. A useful one ends with one constraint, one first test and a metric. Here's how to run it.",
+        "image": "https://www.helixgrowth.io/blog/app-growth-audit/og.jpg"
+      },
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.helixgrowth.io/blog/app-growth-audit#article",
+            "headline": "Your app growth audit shouldn't end with a report",
+            "description": "Most app growth audits end with a long list of findings. A useful one ends with one constraint, one first test and a metric. Here's how to run it.",
+            "url": "https://www.helixgrowth.io/blog/app-growth-audit",
+            "mainEntityOfPage": "https://www.helixgrowth.io/blog/app-growth-audit",
+            "image": [
+              "https://www.helixgrowth.io/blog/app-growth-audit/og.jpg"
+            ],
+            "datePublished": "2026-12-19",
+            "dateModified": "2026-12-19",
+            "inLanguage": "en",
+            "wordCount": 1549,
+            "articleSection": "Product-led growth",
+            "keywords": "app growth audit, mobile app audit, growth audit checklist, app growth strategy, conversion audit, subscription apps",
+            "author": {
+              "@type": "Person",
+              "name": "Hugo Blanchart",
+              "image": "https://www.helixgrowth.io/assets/hugo.jpg",
+              "url": "https://www.helixgrowth.io/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Helix Growth",
+              "url": "https://www.helixgrowth.io/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.helixgrowth.io/assets/apple-touch-icon.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.helixgrowth.io/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.helixgrowth.io/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Your app growth audit shouldn't end with a report",
+                "item": "https://www.helixgrowth.io/blog/app-growth-audit"
               }
             ]
           }

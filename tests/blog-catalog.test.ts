@@ -17,7 +17,7 @@ const posts = readdirSync(join(root, "src/blog/posts"))
 describe("blog catalog", () => {
   it("orders categories by their newest essay", () => {
     const names = blogCategories(posts).map((category) => category.slug);
-    assert.deepEqual(names, ["monetization", "paywall-optimization", "onboarding", "product-led-growth"]);
+    assert.deepEqual(names, ["product-led-growth", "onboarding", "monetization", "paywall-optimization"]);
   });
 
   it("shows six essays before the next page", () => {
@@ -26,11 +26,11 @@ describe("blog catalog", () => {
     assert.equal(CATEGORY_PAGE_SIZE, 6);
     const first = categoryPage(monetization.posts, 1);
     assert.equal(first.pages, 1);
-    assert.equal(first.posts.map((post) => post.slug).join(","), "downloads-but-no-paying-users,hard-paywall-vs-freemium");
+    assert.equal(first.posts.map((post) => post.slug).join(","), "involuntary-churn-app-subscriptions,downloads-but-no-paying-users,hard-paywall-vs-freemium");
     const paged = categoryPage(monetization.posts, 2, 1);
-    assert.equal(paged.pages, 2);
-    assert.equal(paged.posts[0].slug, "hard-paywall-vs-freemium");
-    assert.equal(categoryPage(monetization.posts, 9, 1).page, 2);
+    assert.equal(paged.pages, 3);
+    assert.equal(paged.posts[0].slug, "downloads-but-no-paying-users");
+    assert.equal(categoryPage(monetization.posts, 9, 1).page, 3);
     assert.equal(categoryPage(monetization.posts, Number.NaN).page, 1);
   });
 
@@ -54,7 +54,7 @@ describe("blog catalog", () => {
     );
     assert.deepEqual(
       relatedPosts(onboarding, posts).map((post) => post.slug),
-      ["paywall-exposure-vs-conversion-rate", "downloads-but-no-paying-users"],
+      ["onboarding-aha-moment-examples", "paywall-exposure-vs-conversion-rate"],
     );
     const next = relatedPosts(growth, posts);
     assert.equal(next.length, 2);

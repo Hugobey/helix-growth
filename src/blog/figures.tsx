@@ -19,6 +19,16 @@ import rpiByModel from "./figures/hard-paywall-vs-freemium/rpi-by-model.svg?raw"
 import rpiByModelMobile from "./figures/hard-paywall-vs-freemium/rpi-by-model-mobile.svg?raw";
 import diagnosticGrid from "./figures/downloads-but-no-paying-users/diagnostic-grid.svg?raw";
 import diagnosticGridMobile from "./figures/downloads-but-no-paying-users/diagnostic-grid-mobile.svg?raw";
+import billingFailures from "./figures/involuntary-churn-app-subscriptions/billing-failures.svg?raw";
+import billingFailuresMobile from "./figures/involuntary-churn-app-subscriptions/billing-failures-mobile.svg?raw";
+import recoveryLadder from "./figures/involuntary-churn-app-subscriptions/recovery-ladder.svg?raw";
+import recoveryLadderMobile from "./figures/involuntary-churn-app-subscriptions/recovery-ladder-mobile.svg?raw";
+import reportVsDecision from "./figures/app-growth-audit/report-vs-decision.svg?raw";
+import reportVsDecisionMobile from "./figures/app-growth-audit/report-vs-decision-mobile.svg?raw";
+import tensionCurve from "./figures/onboarding-aha-moment-examples/tension-curve.svg?raw";
+import tensionCurveMobile from "./figures/onboarding-aha-moment-examples/tension-curve-mobile.svg?raw";
+import fiveExamples from "./figures/onboarding-aha-moment-examples/five-examples.svg?raw";
+import fiveExamplesMobile from "./figures/onboarding-aha-moment-examples/five-examples-mobile.svg?raw";
 
 const figures: Record<string, { desktop: string; mobile: string; caption: string }> = {
   "growth-models": {
@@ -70,6 +80,31 @@ const figures: Record<string, { desktop: string; mobile: string; caption: string
     desktop: screensByCategory,
     mobile: screensByCategoryMobile,
     caption: "Average onboarding screens by category. Source: Mobbin.",
+  },
+  "billing-failures": {
+    desktop: billingFailures,
+    mobile: billingFailuresMobile,
+    caption: "Share of cancellations that are involuntary billing errors. Source: RevenueCat, State of Subscription Apps 2026.",
+  },
+  "recovery-ladder": {
+    desktop: recoveryLadder,
+    mobile: recoveryLadderMobile,
+    caption: "Share of failed Google Play payments recovered, by setup. Source: Google's published data, as summarized by RevenueCat.",
+  },
+  "report-vs-decision": {
+    desktop: reportVsDecision,
+    mobile: reportVsDecisionMobile,
+    caption: "Illustrative. The same audit work, two ways to end it.",
+  },
+  "tension-curve": {
+    desktop: tensionCurve,
+    mobile: tensionCurveMobile,
+    caption: "Illustrative, not real data. Tension builds with each step that brings the answer closer. The ask comes after the aha.",
+  },
+  "five-examples": {
+    desktop: fiveExamples,
+    mobile: fiveExamplesMobile,
+    caption: "Five onboardings, five ways to build tension and release it. Sources are linked in each example.",
   },
 };
 

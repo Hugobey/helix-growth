@@ -7,7 +7,7 @@ category: "Product-led growth"
 tags: ["product-led growth", "mobile app growth", "app retention", "referral", "activation"]
 author: "Hugo Blanchart"
 datePublished: "2026-11-27"
-dateModified: "2026-12-14"
+dateModified: "2026-12-19"
 readingTime: "9 min read"
 excerpt: "Most founders are trying to solve a product problem with a marketing solution. Here is where sustainable mobile app growth starts."
 cover: "/blog/product-led-growth-mobile-apps/cover.webp"
@@ -182,7 +182,7 @@ Dropbox is the classic case, even though it's more than a mobile app. Paid searc
 
 There is an important distinction here: retention alone doesn't guarantee a healthy business. You still need monetization, sustainable unit economics and enough acquisition to support your ambitions. Whether to give your product away for free to feed that loop is a real decision, and I covered it in [hard paywall vs freemium](/blog/hard-paywall-vs-freemium).
 
-But without retention, you're constantly replacing users instead of building on the value you've already created.
+But without retention, you're constantly replacing users instead of building on the value you've already created. And measure it honestly: on Google Play, [a third of cancellations are failed payments](/blog/involuntary-churn-app-subscriptions), not people who chose to leave.
 
 That's an expensive way to grow.
 
@@ -235,7 +235,7 @@ That means looking beyond acquisition and conversion to understand the entire us
 - **Retention:** What gives users a reason to return?
 - **Referral:** What makes the experience memorable enough to share?
 
-We [work across these dimensions](/methodology) to identify growth opportunities that go beyond simply increasing traffic or tweaking a paywall. In practice, that's a [Growth Sprint](/growth-sprint), and you can see the options on the [pricing page](/pricing).
+We [work across these dimensions](/methodology) to identify growth opportunities that go beyond simply increasing traffic or tweaking a paywall. In practice, that's a [Growth Sprint](/growth-sprint), and you can see the options on the [pricing page](/pricing). It's also why I think [an app growth audit shouldn't end with a report](/blog/app-growth-audit).
 
 Because getting more users into a product that doesn't retain them is not a sustainable growth strategy.
 

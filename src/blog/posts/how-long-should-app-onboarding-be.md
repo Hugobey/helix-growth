@@ -7,7 +7,7 @@ category: "Onboarding"
 tags: ["app onboarding length", "onboarding screens", "mobile app onboarding", "onboarding best practices", "paywall onboarding", "subscription apps"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-06"
-dateModified: "2026-12-14"
+dateModified: "2026-12-19"
 readingTime: "7 min read"
 coverAlt: "Two rows of small app screens: a short onboarding of a few screens and a long onboarding of many screens, both ending at the same revenue destination"
 cover: "/blog/how-long-should-app-onboarding-be/cover.webp"
@@ -126,7 +126,7 @@ Mobbin lists what makes long flows feel short: a progress bar shown early, perso
 
 ### 4. Give a taste before the ask
 
-If users can try something, or see a result, before the paywall, they're judging value, not a promise.
+If users can try something, or see a result, before the paywall, they're judging value, not a promise. I collected five examples, from Duolingo to Finch, in [how to build up tension and an aha moment in the onboarding](/blog/onboarding-aha-moment-examples).
 
 ### 5. Time the ask
 
@@ -154,7 +154,7 @@ And measure beyond completion: revenue per install, day-one cancellations, reten
 
 **Either way:** if you can't explain what a screen does for the user or for the business, delete it. If you can, keep it, however many screens you have.
 
-If your installs aren't turning into paying users and you don't know whether onboarding is the cause, start with [the three hypotheses I'd test before touching the paywall](/blog/downloads-but-no-paying-users). If you'd rather have a second pair of eyes on it, that's what a [Growth Sprint](/growth-sprint) is for.
+If your installs aren't turning into paying users and you don't know whether onboarding is the cause, start with [the three hypotheses I'd test before touching the paywall](/blog/downloads-but-no-paying-users). If you'd rather have a second pair of eyes on it, that's what a [Growth Sprint](/growth-sprint) is for, and here's [what a growth audit should hand you at the end](/blog/app-growth-audit).
 
 <!-- block: faq -->
 ## FAQ: app onboarding length

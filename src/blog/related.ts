@@ -10,8 +10,11 @@ const RELATED: Record<string, readonly string[]> = {
   "hard-paywall-vs-freemium": ["paywall-exposure-vs-conversion-rate", "good-paywall-conversion-rate"],
   "good-paywall-conversion-rate": ["paywall-exposure-vs-conversion-rate", "hard-paywall-vs-freemium"],
   "paywall-exposure-vs-conversion-rate": ["good-paywall-conversion-rate", "downloads-but-no-paying-users"],
-  "how-long-should-app-onboarding-be": ["paywall-exposure-vs-conversion-rate", "downloads-but-no-paying-users"],
-  "product-led-growth-mobile-apps": ["downloads-but-no-paying-users", "hard-paywall-vs-freemium"],
+  "how-long-should-app-onboarding-be": ["onboarding-aha-moment-examples", "paywall-exposure-vs-conversion-rate"],
+  "product-led-growth-mobile-apps": ["app-growth-audit", "downloads-but-no-paying-users"],
+  "involuntary-churn-app-subscriptions": ["good-paywall-conversion-rate", "app-growth-audit"],
+  "onboarding-aha-moment-examples": ["how-long-should-app-onboarding-be", "paywall-exposure-vs-conversion-rate"],
+  "app-growth-audit": ["downloads-but-no-paying-users", "involuntary-churn-app-subscriptions"],
 };
 
 type RelatedPost = { slug: string; category: string; datePublished: string };

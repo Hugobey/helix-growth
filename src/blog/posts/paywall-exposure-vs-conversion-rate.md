@@ -7,7 +7,7 @@ category: "Paywall optimization"
 tags: ["paywall conversion rate", "paywall exposure", "paywall optimization", "app monetization", "Perifit", "subscription apps"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-03"
-dateModified: "2026-12-14"
+dateModified: "2026-12-19"
 readingTime: "6 min read"
 coverAlt: "Same paywall, different audience. New users meet it at the right moment. Existing free users are left alone."
 cover: "/blog/paywall-exposure-vs-conversion-rate/cover.webp"
@@ -146,7 +146,7 @@ But here's what the Perifit project taught me:
 
 **If users are convinced of the value, they won't pay much attention to what's written on the paywall.**
 
-The job is to get users to that conviction, and to make sure they meet the paywall right then. It's the same logic as [product-led growth](/blog/product-led-growth-mobile-apps): the product makes the case before the paywall asks.
+The job is to get users to that conviction, and to make sure they meet the paywall right then. Five apps that build up to that moment well are in [how to build up tension and an aha moment in the onboarding](/blog/onboarding-aha-moment-examples). It's the same logic as [product-led growth](/blog/product-led-growth-mobile-apps): the product makes the case before the paywall asks.
 
 Finding that moment in your own data is the core of a [Growth Sprint](/growth-sprint).
 

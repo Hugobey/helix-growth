@@ -7,7 +7,7 @@ category: "Paywall optimization"
 tags: ["paywall conversion rate", "paywall benchmark", "paywall exposure", "revenue per install", "app monetization", "subscription apps"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-14"
-dateModified: "2026-12-14"
+dateModified: "2026-12-19"
 readingTime: "8 min read"
 coverAlt: "The number 2.75% in huge type beside a grid of 400 dots with 11 highlighted in orange, next to the Adapty logo. Caption: Good rate? Wrong question. 11 of every 400 viewers pay."
 cover: "/blog/good-paywall-conversion-rate/cover.webp"
@@ -153,7 +153,7 @@ Showing the paywall earlier can lower your per-view conversion and raise your re
 
 Per-view conversion alone would have called both of those wrong.
 
-Add retention next to it. A paywall that converts on day 0 and cancels on day 3 is not a win. RevenueCat reports its revenue benchmarks the same way, per install at fixed days.
+Add retention next to it. A paywall that converts on day 0 and cancels on day 3 is not a win. And check why people cancel: on Google Play, [a third of cancellations are failed payments](/blog/involuntary-churn-app-subscriptions), not decisions. RevenueCat reports its revenue benchmarks the same way, per install at fixed days.
 
 ## When the conversion rate does deserve your attention
 

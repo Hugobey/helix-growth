@@ -22,6 +22,11 @@ const captions = {
   "exposure-math": "Illustrative numbers, not real data. App B has the better paywall and fewer customers.",
   "rpi-by-model": "Median revenue per install, by access model. Source: RevenueCat, State of Subscription Apps 2026.",
   "diagnostic-grid": "Illustrative diagnostic grid. Real apps often have more than one problem, but one is usually the largest.",
+  "billing-failures": "Share of cancellations that are involuntary billing errors. Source: RevenueCat, State of Subscription Apps 2026.",
+  "recovery-ladder": "Share of failed Google Play payments recovered, by setup. Source: Google's published data, as summarized by RevenueCat.",
+  "report-vs-decision": "Illustrative. The same audit work, two ways to end it.",
+  "tension-curve": "Illustrative, not real data. Tension builds with each step that brings the answer closer. The ask comes after the aha.",
+  "five-examples": "Five onboardings, five ways to build tension and release it. Sources are linked in each example.",
 };
 
 function esc(value) {
@@ -828,6 +833,33 @@ for (const post of posts) {
       "Why do I have downloads but no paying users?",
       'href="/blog/hard-paywall-vs-freemium"',
       'href="/growth-sprint"',
+      "Related reading",
+    ],
+    "involuntary-churn-app-subscriptions": [
+      "Share of cancellations that are involuntary billing errors. Source: RevenueCat, State of Subscription Apps 2026.",
+      "Share of failed Google Play payments recovered, by setup. Source: Google's published data, as summarized by RevenueCat.",
+      "Step 2: the one-hour fix on Google Play",
+      "What is involuntary churn?",
+      'href="/blog/app-growth-audit"',
+      'href="/growth-sprint"',
+      "Related reading",
+    ],
+    "app-growth-audit": [
+      "Illustrative. The same audit work, two ways to end it.",
+      "A finding is not a decision",
+      "What is an app growth audit?",
+      'href="/blog/involuntary-churn-app-subscriptions"',
+      'href="/growth-sprint"',
+      'href="/pricing"',
+      "Related reading",
+    ],
+    "onboarding-aha-moment-examples": [
+      "Illustrative, not real data. Tension builds with each step that brings the answer closer. The ask comes after the aha.",
+      "Five onboardings, five ways to build tension and release it. Sources are linked in each example.",
+      "Example 5: Finch makes sure nobody misses the aha",
+      "What is an aha moment in app onboarding?",
+      'href="/blog/how-long-should-app-onboarding-be"',
+      'href="/blog/app-growth-audit"',
       "Related reading",
     ],
   };

@@ -7,7 +7,7 @@ category: "Monetization"
 tags: ["downloads but no paying users", "app not converting", "app activation", "value proposition", "paywall trigger", "subscription apps"]
 author: "Hugo Blanchart"
 datePublished: "2026-12-16"
-dateModified: "2026-12-16"
+dateModified: "2026-12-19"
 readingTime: "7 min read"
 coverAlt: "A dotted funnel in a dark card: many install dots narrow down to two orange paying dots. Headline: 10,000 installs a month... a few dozen subscribers."
 cover: "/blog/downloads-but-no-paying-users/cover.webp"
@@ -47,7 +47,7 @@ A weak install-to-paid number can sit in any of them. A funnel gives you a rate.
 
 Before you test any hypothesis, rule out the boring one: make sure purchases actually work. Products load, purchases validate, and the subscription unlocks, on every platform and in every country you sell in.
 
-It's dull. It's also the cheapest thing to rule out.
+It's dull. It's also the cheapest thing to rule out. The same goes for renewals: on Google Play, [a third of cancellations are billing failures](/blog/involuntary-churn-app-subscriptions), not decisions.
 
 Then check how your paywall performs against the benchmark. If it's close to the median for your region, the paywall itself is less likely to be the problem. [I put the 2026 numbers in this article](/blog/good-paywall-conversion-rate).
 
@@ -108,7 +108,7 @@ The first session decides a lot. Users who don't try on day 0 rarely try later.
 
 Be careful with the second check. Users who do more things also tend to be users who were going to stay anyway. That's correlation. The experiment in the fourth step is what tells you if it's causal.
 
-And note: it's not an onboarding-length question. As I wrote in [Short VS long onboarding](/blog/how-long-should-app-onboarding-be), screen count is the wrong question. What matters is whether each step moves the user toward a result.
+And note: it's not an onboarding-length question. As I wrote in [Short VS long onboarding](/blog/how-long-should-app-onboarding-be), screen count is the wrong question. What matters is whether each step moves the user toward a result. I collected five onboardings that do this well in [how to build up tension and an aha moment in the onboarding](/blog/onboarding-aha-moment-examples).
 
 ## Hypothesis 3: the trigger is wrong
 
@@ -156,6 +156,8 @@ Here's the order I'd follow.
 - **3. Pick the hypothesis the evidence points to.** Not the one that's easiest to fix.
 - **4. Change one thing, and measure revenue per install and retention.** Not just one conversion rate.
 - **5. Then look at your model.** If free users do nothing for you, it may be a [hard paywall](/blog/hard-paywall-vs-freemium) problem rather than a paywall problem.
+
+If you'd rather run this as a proper diagnosis, here's [what a useful app growth audit should end with](/blog/app-growth-audit).
 
 And don't solve this by buying more users. As I argued in [Marketing is dead. Long live the product.](/blog/product-led-growth-mobile-apps), more traffic into a leaky product just makes the leak more expensive.
 
