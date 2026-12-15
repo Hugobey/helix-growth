@@ -333,7 +333,7 @@ function applyHead(html, meta) {
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" data-page-ld="true">${ld}</script>`,
   );
-  if (meta.blog) next = next.replace("<html lang=\"en\">", '<html lang="en" data-blog="dark">');
+  if (meta.blog) next = next.replace("<html lang=\"en\">", '<html lang="en" data-blog data-theme="dark">');
   if (meta.rss && !next.includes('rel="alternate"')) {
     next = next.replace(
       "</head>",
@@ -743,7 +743,7 @@ const indexHtml = applyHead(shell, {
 
 mkdirSync(join(root, "dist/blog"), { recursive: true });
 writeFileSync(join(root, "dist/blog/index.html"), indexHtml);
-assertPage(indexHtml, [seo.blogIndex.title, seo.blogIndex.canonical, seo.blogIndex.h1, "Read article", "See all", posts[0].title, 'data-blog="dark"']);
+assertPage(indexHtml, [seo.blogIndex.title, seo.blogIndex.canonical, seo.blogIndex.h1, "Read article", "See all", posts[0].title, 'data-theme="dark"']);
 
 for (const post of posts) {
   const article = seo.articles?.[post.slug] ?? (seo.article.canonical.endsWith(`/blog/${post.slug}`) ? seo.article : null);

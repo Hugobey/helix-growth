@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { blogCategories, blogHref, CATEGORY_PAGE_SIZE, categoryPage } from "../src/blog/catalog.ts";
+import { parseBlogTheme } from "../src/lib/blog-theme.ts";
 import { parsePost } from "../src/blog/parse.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,6 +31,13 @@ describe("blog catalog", () => {
     assert.equal(second.posts[0].slug, "hard-paywall-vs-freemium");
     assert.equal(categoryPage(monetization.posts, 9).page, 2);
     assert.equal(categoryPage(monetization.posts, Number.NaN).page, 1);
+  });
+
+  it("keeps an unknown theme on dark", () => {
+    assert.equal(parseBlogTheme(null), "dark");
+    assert.equal(parseBlogTheme("dark"), "dark");
+    assert.equal(parseBlogTheme("light"), "light");
+    assert.equal(parseBlogTheme("sepia"), "dark");
   });
 
   it("builds filter and page links", () => {

@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CAL } from "../content";
+import { isBlogPath } from "../lib/blog-theme";
 import { Brand } from "./Brand";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { href: "/#results", label: "Growth" },
@@ -91,6 +93,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <ThemeToggle />
         <a
           className="ml-2 hidden min-h-11 items-center rounded-md bg-ink px-4 py-2 text-[14px] text-ground lg:inline-flex"
           href={CAL}
@@ -101,7 +104,7 @@ export function Header() {
         </a>
         <button
           type="button"
-          className="ml-auto inline-flex h-11 w-11 items-center justify-center lg:hidden"
+          className={`${isBlogPath(pathname) ? "" : "ml-auto"} inline-flex h-11 w-11 items-center justify-center lg:hidden`}
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen((value) => !value)}
