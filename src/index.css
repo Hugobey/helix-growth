@@ -146,7 +146,8 @@
     transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .film-card:hover {
+  .film-card:hover,
+  .film-card:focus-within {
     transform: translateY(-10px);
   }
 
@@ -154,12 +155,71 @@
     transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .film-card:hover .film-media {
+  .film-card:hover .film-media,
+  .film-card:focus-within .film-media {
     transform: scale(1.045);
   }
 
   .wash-shift {
     animation: wash-shift 26s ease-in-out infinite alternate;
+  }
+}
+
+.film-card {
+  cursor: pointer;
+}
+
+.film-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  height: 3px;
+  background: #ff4d1c;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.film-card:hover::after,
+.film-card:focus-within::after {
+  opacity: 1;
+}
+
+.film-shade {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.film-card:hover .film-shade,
+.film-card:focus-within .film-shade {
+  opacity: 0.72;
+}
+
+.film-name {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.film-card:hover .film-name,
+.film-card:focus-within .film-name {
+  background-size: 100% 1px;
+}
+
+.film-open:focus-visible {
+  outline: 2px solid #ff4d1c;
+  outline-offset: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-card::after,
+  .film-shade,
+  .film-name {
+    transition: none;
   }
 }
 

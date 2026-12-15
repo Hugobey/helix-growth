@@ -90,6 +90,11 @@ export function Home() {
             {clients.map((client, index) => (
               <li key={client.id} className="min-w-0">
                 <article className="film-card group relative aspect-[9/16] overflow-hidden bg-graphite">
+                  <Link
+                    to={`/case-studies/${client.id}`}
+                    className="film-open absolute inset-0 z-10"
+                    aria-label={`Read the ${client.name} case study`}
+                  />
                   <div className="film-frame relative h-full overflow-hidden bg-graphite">
                     <PortraitFilm
                       kind={client.kind}
@@ -104,24 +109,26 @@ export function Home() {
                     />
                     <div className={`film-shade pointer-events-none absolute inset-0 z-[6] bg-gradient-to-t ${client.gradient}`} />
                   </div>
-                  <div className="film-copy absolute inset-x-0 bottom-0 z-10 p-5 text-white md:p-6">
+                  <div className="film-copy pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 text-white md:p-6">
                     {client.logo ? <img src={client.logo} alt="" className={client.logoClass} /> : null}
-                    <h3 className="mt-4 font-display text-[2.15rem] leading-none">{client.name}</h3>
+                    <h3 className="film-name mt-4 font-display text-[2.15rem] leading-none">{client.name}</h3>
                     <p className="mt-2 text-[15px] leading-snug text-white/85">{client.product}</p>
                     <p className="mt-2 text-[15px] leading-snug">{client.achievement}</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {client.links.map((link) => (
-                        <a
-                          key={link.href}
-                          className="inline-flex min-h-9 items-center rounded-full border border-white/40 px-3 py-1.5 text-[13px] text-white hover:bg-white/10"
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
+                    {client.links.length > 0 ? (
+                      <div className="pointer-events-auto mt-4 flex flex-wrap gap-2">
+                        {client.links.map((link) => (
+                          <a
+                            key={link.href}
+                            className="inline-flex min-h-9 items-center rounded-full border border-white/40 px-3 py-1.5 text-[13px] text-white hover:bg-white/10"
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
                 </article>
               </li>
