@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
+import { blogCategories, blogHref, CATEGORY_PAGE_SIZE, categoryPage } from "../src/blog/catalog.ts";
+import { parsePost } from "../src/blog/parse.ts";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const posts = readdirSync(join(root, "src/blog/posts"))
+  .filter((name) => name.endsWith(".md"))
+  .map((name) => parsePost(readFileSync(join(root, "src/blog/posts", name), "utf8")))
+  .sort((a, b) => (a.datePublished < b.datePublished ? 1 : -1));
+
+describe("blog catalog", () => {
+  it("orders categories by their newest essay", () => {
+    const names = blogCategories(posts).map((category) => category.slug);
+    assert.deepEqual(names, ["monetization", "paywall-optimization", "onboarding", "product-led-growth"]);
+  });
+
+  it("pages a category one essay at a time", () => {
+    const monetization = blogCategories(posts).find((category) => category.slug === "monetization");
+    assert.ok(monetization);
+    assert.equal(CATEGORY_PAGE_SIZE, 1);
+    const first = categoryPage(monetization.posts, 1);
+    const second = categoryPage(monetization.posts, 2);
+    assert.equal(first.pages, 2);
+    assert.equal(first.posts[0].slug, "downloads-but-no-paying-users");
+    assert.equal(second.page, 2);
+    assert.equal(second.posts[0].slug, "hard-paywall-vs-freemium");
+    assert.equal(categoryPage(monetization.posts, 9).page, 2);
+    assert.equal(categoryPage(monetization.posts, Number.NaN).page, 1);
+  });
+
+  it("builds filter and page links", () => {
+    assert.equal(blogHref(), "/blog");
+    assert.equal(blogHref("onboarding"), "/blog?category=onboarding");
+    assert.equal(blogHref("onboarding", 1), "/blog?category=onboarding");
+    assert.equal(blogHref("monetization", 2), "/blog?category=monetization&page=2");
+  });
+});

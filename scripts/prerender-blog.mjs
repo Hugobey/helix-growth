@@ -222,9 +222,17 @@ function titleHtml(title) {
 }
 
 function tocHtml(headings, details) {
-  const items = headings.map((heading) => `<li><a href="#${esc(heading.id)}">${esc(heading.text)}</a></li>`).join("");
-  if (details) return `<details class="article-toc-mobile"><summary>On this page</summary><ol>${items}</ol></details>`;
-  return `<nav class="article-toc" aria-label="On this page"><p>On this page</p><ol>${items}</ol></nav>`;
+  const items = headings
+    .map((heading, index) => {
+      const current = index === 0 ? ` class="is-current" aria-current="location"` : "";
+      return `<li><a href="#${esc(heading.id)}"${current}>${esc(heading.text)}</a></li>`;
+    })
+    .join("");
+  const now = headings[0] ? `<span class="article-toc-now">${esc(headings[0].text)}</span>` : "";
+  if (details) {
+    return `<details class="article-toc-mobile"><summary><span class="article-toc-label">On this page</span>${now}</summary><ol>${items}</ol></details>`;
+  }
+  return `<nav class="article-toc" aria-label="On this page"><p class="article-toc-label">On this page</p><ol>${items}</ol></nav>`;
 }
 
 function relatedOrder(slug) {
@@ -260,14 +268,48 @@ function articleDocument(post, posts, studies, cal) {
   return `<main id="main"><article><header><nav aria-label="Breadcrumb"><a href="/blog">Blog</a> · ${esc(post.category)}</nav><p>${esc(post.category)}</p><h1>${titleHtml(post.title)}</h1><p>${esc(post.excerpt)}</p><p><img src="/assets/hugo.jpg" alt="" width="44" height="44" /> ${esc(post.author)} <time datetime="${esc(post.datePublished)}">${esc(formatDate(post.datePublished))}</time> · ${esc(post.readingTime)}</p></header><img src="${esc(post.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(post.cover)} 1600w" sizes="(min-width: 1280px) 1120px, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(post.coverAlt)}" fetchpriority="high" /><div class="article-layout">${tocHtml(headings, false)}${tocHtml(headings, true)}<div id="article-body" class="article-body">${blocksHtml(post, ids, cal)}${relatedHtml(post.slug, studies)}${keepReadingHtml(post, posts)}</div></div></article></main>`;
 }
 
+function blogCategories(posts) {
+  const groups = new Map();
+  for (const post of posts) {
+    const list = groups.get(post.category);
+    if (list) list.push(post);
+    else groups.set(post.category, [post]);
+  }
+  return [...groups.entries()]
+    .map(([name, items]) => ({
+      name,
+      slug: slugify(name),
+      posts: items.sort((a, b) => (a.datePublished < b.datePublished ? 1 : -1)),
+    }))
+    .sort((a, b) => (a.posts[0].datePublished < b.posts[0].datePublished ? 1 : -1));
+}
+
+function essayCard(post, featured) {
+  const coverSmall = post.cover.replace(/\.webp$/, "-800.webp");
+  const title = featured ? "h2" : "h3";
+  const articleClass = featured ? "blog-feature" : "blog-card";
+  const sizes = featured ? "(min-width: 900px) 640px, calc(100vw - 3rem)" : "(min-width: 800px) 360px, calc(100vw - 3rem)";
+  const loading = featured ? `fetchpriority="high"` : `loading="lazy"`;
+  return `<article class="${articleClass}"><a class="blog-card-link" href="/blog/${esc(post.slug)}"><img src="${esc(post.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(post.cover)} 1600w" sizes="${sizes}" width="1600" height="900" alt="${esc(post.coverAlt)}" ${loading} /><div class="blog-card-copy"><p class="blog-kicker">${esc(featured ? "Latest" : post.category)}</p><${title} class="blog-title">${esc(post.title)}</${title}><p class="blog-excerpt">${esc(post.excerpt)}</p><p class="blog-meta"><time datetime="${esc(post.datePublished)}">${esc(formatDate(post.datePublished))}</time> · ${esc(post.readingTime)}</p><p class="blog-byline"><img src="/assets/hugo.jpg" alt="" width="28" height="28" />${esc(post.author)}</p><p class="blog-read">Read article</p></div></a></article>`;
+}
+
 function indexDocument(posts, blog) {
-  const articles = posts
-    .map((post) => {
-      const coverSmall = post.cover.replace(/\.webp$/, "-800.webp");
-      return `<article><a href="/blog/${esc(post.slug)}"><img src="${esc(post.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(post.cover)} 1600w" sizes="(min-width: 1024px) 560px, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(post.coverAlt)}" loading="lazy" /><p>${esc(post.category)}</p><h2>${esc(post.title)}</h2><p>${esc(post.excerpt)}</p><p><time datetime="${esc(post.datePublished)}">${esc(formatDate(post.datePublished))}</time> · ${esc(post.readingTime)}</p><p>Read article</p></a></article>`;
+  const categories = blogCategories(posts);
+  const latest = posts[0];
+  const pills = [
+    `<a class="blog-pill" href="/blog" aria-current="page">All</a>`,
+    ...categories.map((category) => `<a class="blog-pill" href="/blog?category=${esc(category.slug)}">${esc(category.name)}</a>`),
+  ].join("");
+  const sections = categories
+    .map((category) => {
+      const withoutLatest = category.posts.filter((post) => post.slug !== latest?.slug);
+      const preview = (withoutLatest.length > 0 ? withoutLatest : category.posts).slice(0, 3);
+      const cards = preview.map((post) => `<li>${essayCard(post, false)}</li>`).join("");
+      return `<section class="blog-section" aria-labelledby="blog-${esc(category.slug)}"><header class="blog-cat-head"><h2 id="blog-${esc(category.slug)}"><a href="/blog?category=${esc(category.slug)}">${esc(category.name)}</a></h2><a class="blog-see" href="/blog?category=${esc(category.slug)}">See all</a></header><ul class="blog-grid">${cards}</ul></section>`;
     })
     .join("");
-  return `<main id="main"><header><p>Blog</p><h1>${esc(blog.h1)}</h1><p>${esc(blog.description)}</p></header>${articles}</main>`;
+  const feature = latest ? `<section aria-label="Latest article">${essayCard(latest, true)}</section>` : "";
+  return `<main id="main"><header><p>Blog</p><h1>${esc(blog.h1)}</h1><p>${esc(blog.description)}</p></header><nav class="blog-pills" aria-label="Categories">${pills}</nav><div id="blog-catalog">${feature}${sections}</div></main>`;
 }
 
 function setMeta(html, attr, key, value) {
@@ -291,6 +333,7 @@ function applyHead(html, meta) {
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json" data-page-ld="true">${ld}</script>`,
   );
+  if (meta.blog) next = next.replace("<html lang=\"en\">", '<html lang="en" data-blog="dark">');
   if (meta.rss && !next.includes('rel="alternate"')) {
     next = next.replace(
       "</head>",
@@ -695,11 +738,12 @@ const indexHtml = applyHead(shell, {
   jsonLd: indexLd,
   body: indexDocument(posts, seo.blogIndex),
   rss: true,
+  blog: true,
 });
 
 mkdirSync(join(root, "dist/blog"), { recursive: true });
 writeFileSync(join(root, "dist/blog/index.html"), indexHtml);
-assertPage(indexHtml, [seo.blogIndex.title, seo.blogIndex.canonical, seo.blogIndex.h1, "Read article", posts[0].title]);
+assertPage(indexHtml, [seo.blogIndex.title, seo.blogIndex.canonical, seo.blogIndex.h1, "Read article", "See all", posts[0].title, 'data-blog="dark"']);
 
 for (const post of posts) {
   const article = seo.articles?.[post.slug] ?? (seo.article.canonical.endsWith(`/blog/${post.slug}`) ? seo.article : null);
@@ -732,6 +776,7 @@ for (const post of posts) {
     jsonLd: article.jsonLd,
     body: articleDocument(post, posts, studies, cal),
     rss: true,
+    blog: true,
   });
   const dir = join(root, "dist/blog", post.slug);
   mkdirSync(dir, { recursive: true });

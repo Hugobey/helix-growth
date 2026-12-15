@@ -40,6 +40,56 @@ function ReadingProgress() {
   return <div className="reading-progress" style={{ transform: `scaleX(${scale})` }} aria-hidden="true" />;
 }
 
+function useCurrentHeading(ids: string[]) {
+  const key = ids.join("|");
+  const [current, setCurrent] = useState(ids[0] ?? "");
+  useEffect(() => {
+    const nodes = ids
+      .map((id) => document.getElementById(id))
+      .filter((node): node is HTMLElement => node instanceof HTMLElement);
+    if (!nodes.length) return;
+    let frame = 0;
+    const update = () => {
+      const line = Math.max(160, window.innerHeight * 0.33);
+      let active = nodes[0].id;
+      for (const node of nodes) {
+        if (node.getBoundingClientRect().top - line <= 0) active = node.id;
+      }
+      setCurrent(active);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [key, ids]);
+  return current;
+}
+
+function TocLinks({ headings, current }: { headings: { id: string; text: string }[]; current: string }) {
+  return (
+    <ol>
+      {headings.map((heading) => {
+        const selected = heading.id === current;
+        return (
+          <li key={heading.id}>
+            <a href={`#${heading.id}`} className={selected ? "is-current" : undefined} aria-current={selected ? "location" : undefined}>
+              {heading.text}
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 function Title({ title }: { title: string }) {
   const split = title.indexOf(". ");
   if (split === -1) return title;
@@ -57,6 +107,9 @@ export function BlogArticle() {
   const { slug } = useParams();
   const post = postBySlug(slug);
   const headings = useMemo(() => (post ? headingsIn(post.blocks) : []), [post]);
+  const headingIds = useMemo(() => headings.map((heading) => heading.id), [headings]);
+  const currentHeading = useCurrentHeading(headingIds);
+  const currentText = headings.find((heading) => heading.id === currentHeading)?.text ?? "";
   const articleSeo = (post && articleSeoBySlug[post.slug]) || seo.article;
 
   usePageMeta(
@@ -144,24 +197,15 @@ export function BlogArticle() {
 
         <div className="article-layout mx-auto max-w-page px-6 pb-8 md:px-10">
           <nav className="article-toc" aria-label="On this page">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-tide">On this page</p>
-            <ol>
-              {headings.map((heading) => (
-                <li key={heading.id}>
-                  <a href={`#${heading.id}`}>{heading.text}</a>
-                </li>
-              ))}
-            </ol>
+            <p className="article-toc-label">On this page</p>
+            <TocLinks headings={headings} current={currentHeading} />
           </nav>
           <details className="article-toc-mobile">
-            <summary>On this page</summary>
-            <ol>
-              {headings.map((heading) => (
-                <li key={heading.id}>
-                  <a href={`#${heading.id}`}>{heading.text}</a>
-                </li>
-              ))}
-            </ol>
+            <summary>
+              <span className="article-toc-label">On this page</span>
+              {currentText ? <span className="article-toc-now">{currentText}</span> : null}
+            </summary>
+            <TocLinks headings={headings} current={currentHeading} />
           </details>
           <div id="article-body" className="article-body">
             <ArticleBlocks blocks={post.blocks} />

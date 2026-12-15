@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AnalyticsConsentBar } from "./components/AnalyticsConsent";
@@ -70,6 +70,16 @@ function GoogleAnalytics() {
   return null;
 }
 
+function BlogSurface() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    const blog = pathname === "/blog" || pathname.startsWith("/blog/");
+    if (blog) document.documentElement.dataset.blog = "dark";
+    else delete document.documentElement.dataset.blog;
+  }, [pathname]);
+  return null;
+}
+
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -112,6 +122,7 @@ export function App() {
         Skip to content
       </a>
       <Header />
+      <BlogSurface />
       <ScrollManager />
       <Routes>
         <Route path="/" element={<Home />} />
