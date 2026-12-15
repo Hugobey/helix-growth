@@ -303,7 +303,7 @@ function indexDocument(posts, blog) {
   const sections = categories
     .map((category) => {
       const withoutLatest = category.posts.filter((post) => post.slug !== latest?.slug);
-      const preview = (withoutLatest.length > 0 ? withoutLatest : category.posts).slice(0, 3);
+      const preview = (withoutLatest.length > 0 ? withoutLatest : category.posts).slice(0, 6);
       const cards = preview.map((post) => `<li>${essayCard(post, false)}</li>`).join("");
       return `<section class="blog-section" aria-labelledby="blog-${esc(category.slug)}"><header class="blog-cat-head"><h2 id="blog-${esc(category.slug)}"><a href="/blog?category=${esc(category.slug)}">${esc(category.name)}</a></h2><a class="blog-see" href="/blog?category=${esc(category.slug)}">See all</a></header><ul class="blog-grid">${cards}</ul></section>`;
     })

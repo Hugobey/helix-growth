@@ -19,17 +19,17 @@ describe("blog catalog", () => {
     assert.deepEqual(names, ["monetization", "paywall-optimization", "onboarding", "product-led-growth"]);
   });
 
-  it("pages a category one essay at a time", () => {
+  it("shows six essays before the next page", () => {
     const monetization = blogCategories(posts).find((category) => category.slug === "monetization");
     assert.ok(monetization);
-    assert.equal(CATEGORY_PAGE_SIZE, 1);
+    assert.equal(CATEGORY_PAGE_SIZE, 6);
     const first = categoryPage(monetization.posts, 1);
-    const second = categoryPage(monetization.posts, 2);
-    assert.equal(first.pages, 2);
-    assert.equal(first.posts[0].slug, "downloads-but-no-paying-users");
-    assert.equal(second.page, 2);
-    assert.equal(second.posts[0].slug, "hard-paywall-vs-freemium");
-    assert.equal(categoryPage(monetization.posts, 9).page, 2);
+    assert.equal(first.pages, 1);
+    assert.equal(first.posts.map((post) => post.slug).join(","), "downloads-but-no-paying-users,hard-paywall-vs-freemium");
+    const paged = categoryPage(monetization.posts, 2, 1);
+    assert.equal(paged.pages, 2);
+    assert.equal(paged.posts[0].slug, "hard-paywall-vs-freemium");
+    assert.equal(categoryPage(monetization.posts, 9, 1).page, 2);
     assert.equal(categoryPage(monetization.posts, Number.NaN).page, 1);
   });
 

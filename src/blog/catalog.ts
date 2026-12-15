@@ -1,10 +1,13 @@
 import { slugify, type Post } from "./parse.ts";
 
-/** Essays shown in a category row on the full index. */
-export const CATEGORY_PREVIEW = 3;
+/**
+ * Essays in one category block, and on one page of that category.
+ * The index grid is three columns. Six is two full rows: enough to read
+ * as a section, short enough that the next category still sits nearby.
+ */
+export const CATEGORY_PREVIEW = 6;
 
-/** Essays on one page of a category archive. One per page so the pager is real with the current catalog. */
-export const CATEGORY_PAGE_SIZE = 1;
+export const CATEGORY_PAGE_SIZE = 6;
 
 export type BlogCategory = {
   name: string;

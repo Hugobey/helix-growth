@@ -144,7 +144,7 @@ export function Blog() {
               <h2 id="blog-category-title">{active.name}</h2>
               <p className="blog-count">{active.posts.length === 1 ? "1 article" : `${active.posts.length} articles`}</p>
             </header>
-            <ul className="blog-archive">
+            <ul className="blog-grid">
               {archive.posts.map((post) => (
                 <li key={post.slug}>
                   <EssayCard post={post} />
@@ -189,7 +189,7 @@ export function Blog() {
         <StrandField tone="dark" />
         <div className="relative mx-auto max-w-page px-6 py-16 md:px-10 md:py-24">
           <HelixMark className="mb-8 w-full max-w-md text-ground/50" />
-          <h2 className="max-w-[12ch] font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.94]">Bring a live product.</h2>
+          <h2 className="max-w-[12ch] font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.94]">Take your app to the next level.</h2>
           <p className="mt-5 max-w-[36ch] text-[1.05rem] leading-relaxed text-foam">
             We'll read the behavior behind the numbers, and the product decision that follows.
           </p>
