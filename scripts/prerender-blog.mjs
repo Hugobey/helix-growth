@@ -256,7 +256,7 @@ function keepReadingHtml(post, posts) {
   const cards = reading
     .map((next) => {
       const coverSmall = next.cover.replace(/\.webp$/, "-800.webp");
-      return `<li><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="72px" width="1600" height="900" alt="" loading="lazy" /><span><p class="article-next-kicker">${esc(next.category)}</p><p class="article-next-title">${esc(next.title)}</p></span></a></li>`;
+      return `<li><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(next.coverAlt)}" loading="lazy" /><p class="article-next-title">${esc(next.title)}</p><p class="text-mute">${esc(next.excerpt)}</p></a></li>`;
     })
     .join("");
   return `<section class="article-next" aria-labelledby="keep-reading"><h2 id="keep-reading">Related reading</h2><ul class="article-next-list">${cards}</ul></section>`;

@@ -233,16 +233,14 @@ export function BlogArticle() {
                         <img
                           src={next.cover}
                           srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
-                          sizes="72px"
+                          sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)"
                           width={1600}
                           height={900}
-                          alt=""
+                          alt={next.coverAlt}
                           loading="lazy"
                         />
-                        <span>
-                          <p className="article-next-kicker">{next.category}</p>
-                          <p className="article-next-title">{next.title}</p>
-                        </span>
+                        <p className="article-next-title">{next.title}</p>
+                        <p className="text-mute">{next.excerpt}</p>
                       </Link>
                     </li>
                   ))}
