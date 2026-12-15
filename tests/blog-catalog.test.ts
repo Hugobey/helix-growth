@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { blogCategories, blogHref, CATEGORY_PAGE_SIZE, categoryPage } from "../src/blog/catalog.ts";
 import { parseBlogTheme } from "../src/lib/blog-theme.ts";
 import { parsePost } from "../src/blog/parse.ts";
+import { RELATED_LIMIT, relatedPosts } from "../src/blog/related.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const posts = readdirSync(join(root, "src/blog/posts"))
@@ -38,6 +39,27 @@ describe("blog catalog", () => {
     assert.equal(parseBlogTheme("dark"), "dark");
     assert.equal(parseBlogTheme("light"), "light");
     assert.equal(parseBlogTheme("sepia"), "dark");
+  });
+
+  it("recommends two essays that continue the one you finished", () => {
+    const bySlug = (slug: string) => posts.find((post) => post.slug === slug);
+    const downloads = bySlug("downloads-but-no-paying-users");
+    const onboarding = bySlug("how-long-should-app-onboarding-be");
+    const growth = bySlug("product-led-growth-mobile-apps");
+    assert.ok(downloads && onboarding && growth);
+    assert.equal(RELATED_LIMIT, 2);
+    assert.deepEqual(
+      relatedPosts(downloads, posts).map((post) => post.slug),
+      ["paywall-exposure-vs-conversion-rate", "hard-paywall-vs-freemium"],
+    );
+    assert.deepEqual(
+      relatedPosts(onboarding, posts).map((post) => post.slug),
+      ["paywall-exposure-vs-conversion-rate", "downloads-but-no-paying-users"],
+    );
+    const next = relatedPosts(growth, posts);
+    assert.equal(next.length, 2);
+    assert.equal(next.some((post) => post.slug === growth.slug), false);
+    assert.equal(next.some((post) => post.slug === "how-long-should-app-onboarding-be"), false);
   });
 
   it("builds filter and page links", () => {

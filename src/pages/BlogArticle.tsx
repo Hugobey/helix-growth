@@ -4,6 +4,7 @@ import seo from "../blog/seo.json";
 import { ArticleBlocks } from "../blog/markdown";
 import { formatDate, headingsIn } from "../blog/parse";
 import { allPosts, postBySlug } from "../blog/posts";
+import { relatedPosts } from "../blog/related";
 import { caseBySlug } from "../content";
 import { Reveal } from "../components/Reveal";
 import { usePageMeta } from "../lib/meta";
@@ -148,7 +149,7 @@ export function BlogArticle() {
   }
 
   const related = relatedFor(post.slug).map((item) => caseBySlug(item)).filter((item) => item !== undefined);
-  const others = allPosts().filter((item) => item.slug !== post.slug);
+  const reading = relatedPosts(post, allPosts());
 
   return (
     <main id="main">
@@ -222,24 +223,26 @@ export function BlogArticle() {
                 ))}
               </ul>
             </section>
-            {others.length > 0 ? (
+            {reading.length > 0 ? (
               <section className="article-next" aria-labelledby="keep-reading">
-                <h2 id="keep-reading">Keep reading</h2>
+                <h2 id="keep-reading">Related reading</h2>
                 <ul className="article-next-list">
-                  {others.map((next) => (
+                  {reading.map((next) => (
                     <li key={next.slug}>
                       <Link to={`/blog/${next.slug}`}>
                         <img
                           src={next.cover}
                           srcSet={`${next.cover.replace(/\.webp$/, "-800.webp")} 800w, ${next.cover} 1600w`}
-                          sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)"
+                          sizes="72px"
                           width={1600}
                           height={900}
-                          alt={next.coverAlt}
+                          alt=""
                           loading="lazy"
                         />
-                        <p className="article-next-title">{next.title}</p>
-                        <p className="text-mute">{next.excerpt}</p>
+                        <span>
+                          <p className="article-next-kicker">{next.category}</p>
+                          <p className="article-next-title">{next.title}</p>
+                        </span>
                       </Link>
                     </li>
                   ))}

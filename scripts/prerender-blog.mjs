@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { lexer } from "marked";
+import { relatedPosts } from "../src/blog/related.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const origin = "https://www.helixgrowth.io";
@@ -250,15 +251,15 @@ function relatedHtml(slug, studies) {
 }
 
 function keepReadingHtml(post, posts) {
-  const others = posts.filter((item) => item.slug !== post.slug);
-  if (others.length === 0) return "";
-  const cards = others
+  const reading = relatedPosts(post, posts);
+  if (reading.length === 0) return "";
+  const cards = reading
     .map((next) => {
       const coverSmall = next.cover.replace(/\.webp$/, "-800.webp");
-      return `<li><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="(min-width: 640px) 40rem, calc(100vw - 3rem)" width="1600" height="900" alt="${esc(next.coverAlt)}" loading="lazy" /><p class="article-next-title">${esc(next.title)}</p><p class="text-mute">${esc(next.excerpt)}</p></a></li>`;
+      return `<li><a href="/blog/${esc(next.slug)}"><img src="${esc(next.cover)}" srcset="${esc(coverSmall)} 800w, ${esc(next.cover)} 1600w" sizes="72px" width="1600" height="900" alt="" loading="lazy" /><span><p class="article-next-kicker">${esc(next.category)}</p><p class="article-next-title">${esc(next.title)}</p></span></a></li>`;
     })
     .join("");
-  return `<section class="article-next" aria-labelledby="keep-reading"><h2 id="keep-reading">Keep reading</h2><ul class="article-next-list">${cards}</ul></section>`;
+  return `<section class="article-next" aria-labelledby="keep-reading"><h2 id="keep-reading">Related reading</h2><ul class="article-next-list">${cards}</ul></section>`;
 }
 
 function articleDocument(post, posts, studies, cal) {
@@ -789,13 +790,13 @@ for (const post of posts) {
       "The loop: acquisition, activation, retention, referral.",
       "What is product-led growth for a mobile app?",
       'href="/methodology"',
-      "Keep reading",
+      "Related reading",
     ],
     "paywall-exposure-vs-conversion-rate": [
       "A conversion rate only measures the users who see the paywall.",
       "Conversion by usage: where to ask. Illustrative, not real data.",
       "What is paywall exposure?",
-      "Keep reading",
+      "Related reading",
     ],
     "how-long-should-app-onboarding-be": [
       "Short and long onboardings both reach high revenue. Source: Appllama, Nov 2026, estimates.",
@@ -803,7 +804,7 @@ for (const post of posts) {
       "What the data says about onboarding length",
       "How to decide: short or long?",
       'href="/blog/paywall-exposure-vs-conversion-rate"',
-      "Keep reading",
+      "Related reading",
       "Stop counting onboarding screens.",
     ],
     "good-paywall-conversion-rate": [
@@ -812,14 +813,14 @@ for (const post of posts) {
       "What is revenue per install?",
       'href="/blog/hard-paywall-vs-freemium"',
       'href="/blog/downloads-but-no-paying-users"',
-      "Keep reading",
+      "Related reading",
     ],
     "hard-paywall-vs-freemium": [
       "Median revenue per install, by access model. Source: RevenueCat, State of Subscription Apps 2026.",
       "Is a hard paywall better than freemium?",
       'href="/blog/good-paywall-conversion-rate"',
       'href="/growth-sprint"',
-      "Keep reading",
+      "Related reading",
     ],
     "downloads-but-no-paying-users": [
       "Illustrative diagnostic grid. Real apps often have more than one problem, but one is usually the largest.",
@@ -827,7 +828,7 @@ for (const post of posts) {
       "Why do I have downloads but no paying users?",
       'href="/blog/hard-paywall-vs-freemium"',
       'href="/growth-sprint"',
-      "Keep reading",
+      "Related reading",
     ],
   };
   const specific = checks[post.slug];
@@ -844,7 +845,7 @@ for (const post of posts) {
     'href="/case-studies/dating-app"',
     `href="${cal}"`,
     post.coverAlt,
-    ...posts.filter((item) => item.slug !== post.slug).map((item) => `href="/blog/${item.slug}"`),
+    ...relatedPosts(post, posts).map((item) => `href="/blog/${item.slug}"`),
   ]);
   assertNoApex(page, post.slug);
   if (!article.canonical.startsWith(`${origin}/blog/${post.slug}`)) {
