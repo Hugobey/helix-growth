@@ -63,13 +63,13 @@ const compareRows: { label: string; review: string; sprint: string; advisory: st
 ];
 
 const includeRows: { label: string; review: string; sprint: string; advisory: string }[] = [
-  { label: "App audit", review: "Light", sprint: "4 layers (age, time spent, etc.)", advisory: "Ongoing" },
-  { label: "UX and data audit of a core funnel", review: "Not included", sprint: "1 funnel", advisory: "Several funnels" },
-  { label: "Friction points, with competitor benchmarks", review: "3", sprint: "3–5", advisory: "5+" },
+  { label: "App audit", review: "Light", sprint: "4 layers analyzed (age, time spent, etc.)", advisory: "Ongoing" },
+  { label: "UX and data audit of a core funnel (e.g., onboarding, monetization, etc.)", review: "Not included", sprint: "1 funnel", advisory: "Several funnels" },
+  { label: "Growth opportunities", review: "3", sprint: "3–5", advisory: "5+" },
   { label: "Prioritized roadmap, including edge cases", review: "Not included", sprint: "Included", advisory: "Included" },
-  { label: "Segment breakdown", review: "Not included", sprint: "Included", advisory: "Included" },
+  { label: "App Benchmarks", review: "Light", sprint: "Included", advisory: "Included" },
   { label: "Format", review: "Annotated screenshots", sprint: "Full template", advisory: "Full template" },
-  { label: "Loom walkthrough", review: "Included", sprint: "Included", advisory: "Included" },
+  { label: "5 to 20 min Loom walkthrough", review: "Included", sprint: "Included", advisory: "Included" },
   { label: "Figma proposals", review: "Not included", sprint: "Included", advisory: "Included" },
   { label: "Ongoing iteration and support", review: "Not included", sprint: "Not included", advisory: "Included" },
 ];

@@ -201,7 +201,7 @@ export function Home() {
         <div className="relative mx-auto max-w-page px-6 section-pad md:px-10">
           <HelixMark className="mb-10 w-full max-w-md text-ground/50" />
           <h2 className="max-w-[14ch] font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.94]">
-            Let's make your app more profitable.
+            Take your app to the next level.
           </h2>
           <p className="mt-5 max-w-[36ch] text-[1.05rem] leading-relaxed text-foam">
             We'll read behind the numbers and the behaviors, to help you make the product decision that follows.
